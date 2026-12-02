@@ -205,7 +205,11 @@ function viewWrite(v) {
   if (!L.personas.some(p => p.id === d.personaId)) d.personaId = ME;
   const ch = charOf(d.characterId);
   const ws = works();
-  if (d.work === null || !ws.includes(d.work)) d.work = ch ? (ch.work || '') : ws[0];
+  const FAV = '__fav';
+  L.favs = (L.favs || []).filter(id => charOf(id));
+  const hasFav = L.favs.length > 0;
+  if (d.work === FAV && !hasFav) d.work = null;
+  if (d.work === null || (d.work !== FAV && !ws.includes(d.work))) d.work = hasFav ? FAV : (ch ? (ch.work || '') : ws[0]);
   const set = (k, val) => { d[k] = val; save(); render(); };
   const persona = personaOf(d.personaId);
 
@@ -219,14 +223,25 @@ function viewWrite(v) {
 
   // 받는 사람: 작품 → 캐릭터
   const sheet = h('div', { class: 'sheet' }, h('h2', {}, '누구에게 보낼까요'));
-  if (ws.length > 1 || ws[0]) sheet.append(h('div', { class: 'hscroll chips nowrap' }, ws.map(w =>
-    h('button', { class: 'chip', 'aria-pressed': String(d.work === w), onclick: () => set('work', w) }, '📚 ' + (w || '기타')))));
-  sheet.append(h('div', { class: 'hscroll people-row' }, info.characters.filter(c => (c.work || '') === d.work).map(c => {
+  sheet.append(h('div', { class: 'hscroll chips nowrap' },
+    hasFav ? h('button', { class: 'chip fav-chip', 'aria-pressed': String(d.work === FAV), onclick: () => set('work', FAV) }, `⭐ 즐겨찾기 ${L.favs.length}`) : null,
+    (ws.length > 1 || ws[0]) ? ws.map(w => h('button', { class: 'chip', 'aria-pressed': String(d.work === w), onclick: () => set('work', w) }, '📚 ' + (w || '기타'))) : null));
+  const shown = d.work === FAV ? L.favs.map(charOf).filter(Boolean) : info.characters.filter(c => (c.work || '') === d.work);
+  sheet.append(h('div', { class: 'hscroll people-row' }, shown.map(c => {
     const n = L.letters.filter(l => l.characterId === c.id && l.personaId === d.personaId).length;
-    return h('button', { class: 'person', 'aria-pressed': String(c.id === d.characterId), onclick: () => set('characterId', c.id) },
-      h('div', { class: 'nm' }, h('span', { class: 'emo' }, c.emoji), c.name), h('div', { class: 'in' }, c.intro),
-      n ? h('div', { class: 'cnt' }, `이 우편함 ${n}통`) : null);
+    const fav = L.favs.includes(c.id);
+    const star = h('span', { class: 'star' + (fav ? ' on' : ''), role: 'button', tabindex: '0', title: fav ? '즐겨찾기에서 빼기' : '즐겨찾기에 넣기', 'aria-label': fav ? '즐겨찾기에서 빼기' : '즐겨찾기에 넣기',
+      onclick: e => { e.stopPropagation(); L.favs = fav ? L.favs.filter(x => x !== c.id) : [...L.favs, c.id]; save(); toast(fav ? `${c.name}을(를) 즐겨찾기에서 뺐어요` : `${c.name}을(를) 즐겨찾기에 넣었어요`); render(); } }, fav ? '★' : '☆');
+    return h('div', { class: 'person-wrap' },
+      h('button', { class: 'person', 'aria-pressed': String(c.id === d.characterId), onclick: () => set('characterId', c.id) },
+        h('div', { class: 'nm' }, h('span', { class: 'emo' }, c.emoji), c.name),
+        d.work === FAV && c.work ? h('div', { class: 'wk' }, '📚 ' + c.work) : null,
+        h('div', { class: 'in' }, c.intro),
+        c.startDate ? h('div', { class: 'wd' }, '🕰 ' + c.startDate) : null,
+        n ? h('div', { class: 'cnt' }, `이 우편함 ${n}통`) : null),
+      star);
   })));
+  if (!hasFav) sheet.append(h('p', { class: 'small muted', style: 'margin:4px 0 0' }, '카드 오른쪽 위 ☆를 누르면 즐겨찾기에 모여요.'));
   v.append(sheet);
 
   // 편지 종류·편지지·글씨체
@@ -425,7 +440,7 @@ function mailItem(l) {
       h('div', { class: 'to' }, `To. ${l.personaName || ''}`),
       h('div', { class: 'body', style: 'margin-top:10px' }, r.letter),
       h('div', { class: 'from' }, `From. ${l.characterName}`),
-      h('div', { class: 'date' }, fmtTime(r.arrivedAt))));
+      h('div', { class: 'date' }, (l.digest?.date ? l.digest.date + ' · ' : '') + fmtTime(r.arrivedAt))));
     if (r.item) {
       const hasArt = r.image || safeSvg(r.doodle);
       const pic = h('button', { class: 'pic' + (hasArt ? ' zoomable' : ''), type: 'button', title: hasArt ? '눌러서 크게 보기' : '', onclick: () => hasArt && openLightbox(r, r.item.name) });
@@ -703,6 +718,8 @@ function viewGuide(v) {
         '여기 적지 않은 과거는 상대가 지어내지 않아요. 편지와 기억에 있는 것만 알고 있어요.')),
     card('g-people', 'people', '받는 사람 고르기',
       ul('작품(📚)을 먼저 고르고, 그 작품의 캐릭터를 골라요. 둘 다 옆으로 넘겨 볼 수 있어요.',
+        ['카드 오른쪽 위 ', h('strong', {}, '☆'), '를 누르면 ', h('strong', {}, '⭐ 즐겨찾기'), '에 모여요. 즐겨찾기는 작품 목록 맨 앞에 보이고, 이 기기에만 저장돼요.'],
+        ['카드 아래 ', h('strong', {}, '🕰 날짜'), '는 그 캐릭터 세계의 지금 날짜예요. 편지가 오갈 때마다 그쪽 시간도 조금씩 흘러가요.'],
         ['어떤 캐릭터는 여러 시기(연도)의 모습이 있어요. 평소엔 ', h('strong', {}, '기본 연도'), '로 답하고, 편지에서 다른 시기 이야기를 꺼내면 그때의 모습으로 답해요. 소개에 적힌 연도를 참고하세요.'],
         '상대는 자기 세계에 사는 사람이에요. 현대의 물건이나 말을 쓰면 신기해할 수 있어요.')),
     card('g-paper', 'paper', '편지 쓰기',

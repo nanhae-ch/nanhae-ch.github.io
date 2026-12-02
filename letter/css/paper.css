@@ -353,3 +353,13 @@ dialog .sheet { padding: 24px; }
 .nb-k { color: var(--ink-soft); font-size: .76rem; padding-top: 2px; }
 .nb-feel { font-family: 'Nanum Pen Script', cursive; font-size: 1.15rem; color: var(--accent); margin-top: 4px; line-height: 1.35; }
 .tl .tx { white-space: normal; }
+
+/* ───── 즐겨찾기 ───── */
+.person-wrap { position: relative; flex: none; scroll-snap-align: start; }
+.person-wrap .person { padding-right: 30px; height: 100%; }
+.person-wrap .star { position: absolute; top: 6px; right: 8px; font-size: 1.15rem; line-height: 1; cursor: pointer; color: var(--ink-soft); user-select: none; padding: 2px; }
+.person-wrap .star.on { color: #d9a441; }
+.person-wrap .star:hover { transform: scale(1.15); }
+.person .wk { font-size: .72rem; color: var(--ink-soft); margin-top: 2px; }
+.person .wd { font-size: .72rem; color: var(--ink-soft); margin-top: 6px; }
+.fav-chip[aria-pressed="true"] { border-color: #d9a441; background: color-mix(in srgb, #d9a441 22%, transparent); }
