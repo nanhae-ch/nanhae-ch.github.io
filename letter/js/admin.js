@@ -385,7 +385,8 @@ function vReply(v) {
       ? h('div', {}, range('transit', '건너가는 데'), range('writing', '받고 답장 쓰기까지'), range('returning', '답장이 건너오는 데'),
         h('p', { class: 'opt-note' }, '각 구간은 최소~최대 사이에서 무작위로 정해져요. 1440분 = 하루.'))
       : field('단계마다 걸리는 시간(초)', inp(r.instantSeconds, x => r.instantSeconds = +x, { type: 'number', min: 1, max: 120 }), '바로 도착이어도 진행 단계는 짧게 보여 줘요. 답장 생성 시간은 따로 더해져요.'),
-    field('지난 편지 원문 몇 통을 함께 보낼까요 (기본 2)', inp(D.historyCount, x => D.historyCount = +x, { type: 'number', min: 0, max: 20 }), '같은 캐릭터 × 같은 페르소나 우편함의 최근 편지만 원문으로 보내요. 그보다 오래된 편지는 한 줄 정리로 가요. 많을수록 맥락이 좋지만 비용이 늘어요.')));
+    field('지난 편지 원문 몇 통을 함께 보낼까요 (기본 2)', inp(D.historyCount, x => D.historyCount = +x, { type: 'number', min: 0, max: 20 }), '같은 캐릭터 × 같은 페르소나 우편함의 최근 편지만 원문으로 보내요. 그보다 오래된 편지는 한 줄 정리로 가요. 많을수록 맥락이 좋지만 비용이 늘어요.'),
+    h('div', { class: 'row end' }, h('button', { class: 'btn primary', onclick: () => saveSettings({ siteTitle: D.siteTitle, reply: D.reply, historyCount: D.historyCount, guide: D.guide, memory: D.memory, doodle: D.doodle, modelGuides: D.modelGuides }) }, '저장'))));
   v.append(h('div', { class: 'sheet' },
     h('h2', {}, '공통 지침'),
     h('p', { class: 'small muted' }, '모든 답장 프롬프트 앞에 붙어요. 캐릭터 정보·시즌 분위기·보낸 사람 정보는 따로 붙어요.'),
@@ -400,7 +401,7 @@ function vReply(v) {
     h('h3', {}, '동봉 물건 그림'),
     sw('그림 연결이 꺼져 있을 때 AI에게 SVG 낙서를 그리게 하기', D.doodle, x => D.doodle = x),
     h('p', { class: 'opt-note' }, '그림 연결(「연결」 탭)이 켜져 있으면 그림 모델이 우선이에요.'),
-    h('div', { class: 'row end', style: 'margin-top:14px' }, h('button', { class: 'btn primary', onclick: () => saveSettings({ siteTitle: D.siteTitle, reply: D.reply, historyCount: D.historyCount, guide: D.guide, memory: D.memory, doodle: D.doodle }) }, '저장'))));
+    h('div', { class: 'row end', style: 'margin-top:14px' }, h('button', { class: 'btn primary', onclick: () => saveSettings({ siteTitle: D.siteTitle, reply: D.reply, historyCount: D.historyCount, guide: D.guide, memory: D.memory, doodle: D.doodle, modelGuides: D.modelGuides }) }, '저장'))));
 }
 // 모델별 추가 지침: 글 모델 id가 조건(정규식)에 맞을 때만 답장 지침에 붙음
 function modelGuidesSheet(v) {
@@ -424,7 +425,7 @@ function modelGuidesSheet(v) {
       h('div', { class: 'row' },
         h('button', { class: 'btn small', onclick: () => { D.modelGuides.push({ name: '', match: '', enabled: true, guide: '' }); render2(); } }, '+ 규칙 추가'),
         h('button', { class: 'btn small', onclick: () => { D.modelGuides.push(structuredClone(S.recommended.koRule)); render2(); toast('한국어 자연화 규칙을 넣었어요. 「저장」을 눌러 주세요.'); } }, '한국어 자연화 규칙 넣기')),
-      h('button', { class: 'btn primary', onclick: () => saveSettings({ modelGuides: D.modelGuides }) }, '저장'))));
+      h('button', { class: 'btn primary', onclick: () => saveSettings({ siteTitle: D.siteTitle, reply: D.reply, historyCount: D.historyCount, guide: D.guide, memory: D.memory, doodle: D.doodle, modelGuides: D.modelGuides }) }, '저장'))));
 }
 
 // 편집 중인 값 유지한 채 다시 그리기
