@@ -168,7 +168,11 @@ async function usageSheet(v) {
       h('tr', {}, ['때', '종류', '코드', '받는 이', '보낸 글자', '답장 글자', '답장 토큰(입/출)', '요약 토큰', '그림', '비용'].map(t => h('th', {}, t))),
       u.records.map(r => h('tr', {},
         h('td', { class: 'small' }, fmtTime(r.t)),
-        h('td', { class: 'small' }, (r.kind === 'test' ? '시험' : '편지') + (r.ok ? '' : ' (실패)') + (r.season ? ' ✦' : '')),
+        h('td', { class: 'small' }, (r.kind === 'test' ? '시험' : '편지') + (r.ok ? '' : ' (실패)') + (r.season ? ' ✦' : ''),
+          r.ok ? null : h('div', { style: 'color:var(--accent)', title: r.reason || '' },
+            (r.failKind === 'blocked' ? '검열(내용 제한)' : r.failKind === 'error' ? '상태 문제' : '이유 없음(예전 기록)')
+            + (r.attempt ? ` · ${r.attempt}회째` : '') + (r.final ? (r.refunded ? ' · 최종, 우표 돌려줌' : r.kind === 'test' ? '' : ' · 최종, 우표 차감') : r.attempt ? ' · 다시 시도' : ''),
+            r.reason ? h('div', { class: 'muted', style: 'max-width:260px;white-space:normal' }, r.reason.slice(0, 140)) : null)),
         h('td', { class: 'mono small' }, r.code || '—'),
         h('td', { class: 'small' }, r.character),
         h('td', { class: 'small' }, r.letterChars.toLocaleString() + '자'),
@@ -194,7 +198,9 @@ async function vJobs(v) {
         h('td', { class: 'small' }, fmtTime(j.createdAt)),
         h('td', { class: 'mono small' }, j.code, j.memo ? h('div', { class: 'muted' }, j.memo) : null),
         h('td', {}, j.character, j.season ? h('div', { class: 'small muted' }, '✦ ' + j.season) : null),
-        h('td', {}, STAGE[j.stage] || j.stage, j.error ? h('div', { class: 'small', style: 'color:var(--accent)' }, `${j.attempts}회 실패: ${j.error}`) : null),
+        h('td', {}, STAGE[j.stage] || j.stage,
+          j.failLabel ? h('div', { class: 'small' }, h('strong', {}, `이유: ${j.failLabel}`), j.stage === 'failed' ? (j.refunded ? ' · 우표 돌려줌' : ' · 우표 차감') : ' · 다시 시도 중') : null,
+          j.error ? h('div', { class: 'small', style: 'color:var(--accent)' }, `${j.attempts}회 실패: ${j.error}`) : null),
         h('td', { class: 'small' }, j.arriveAt ? fmtTime(j.arriveAt) : (j.writeAt ? '답장 시작 ' + fmtTime(j.writeAt) : '')),
         h('td', {}, ['transit', 'received', 'writing', 'returning'].includes(j.stage)
           ? h('button', { class: 'btn small', title: '기다리지 않고 바로 진행 (시험용)', onclick: async () => { try { await call(`/api/admin/jobs/${j.id}/now`, { method: 'POST', body: {} }); toast('바로 진행해요'); setTimeout(render, 1500); } catch (e) { fail(e); } } }, '바로 진행') : null))))));

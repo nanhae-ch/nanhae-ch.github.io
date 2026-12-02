@@ -8,10 +8,13 @@ const NOTE = {
   writing: '답장을 쓰고 있어요',
   returning: '답장이 건너오고 있어요',
   arrived: '답장이 도착했어요',
-  failed: '답장을 받지 못했어요. 우표는 돌려드렸어요.',
+  failed: '우체국 사정(연결·서버 상태)이 좋지 않아 답장이 오지 못했어요. 우표는 돌려드렸어요.',
+  blocked: '편지 내용이 답장 서비스의 내용 제한(검열)에 걸려 답장이 오지 못했어요. 이 경우 우표는 돌려드리지 않아요.',
   gone: '우체국에서 이 편지를 더 찾을 수 없어요.',
 };
-const BADGE = { transit: '가는 중', received: '받음', writing: '답장 쓰는 중', returning: '오는 중', arrived: '도착', failed: '배달 실패', gone: '확인 불가' };
+const BADGE = { transit: '가는 중', received: '받음', writing: '답장 쓰는 중', returning: '오는 중', arrived: '도착', failed: '배달 실패', blocked: '검열로 반송', gone: '확인 불가' };
+// 실패 중에서도 검열(내용 제한)이면 따로 안내 — 서버가 failKind로 알려 줌
+const failKey = (l, st) => st === 'failed' && l.track?.failKind === 'blocked' ? 'blocked' : st;
 const ME = 'me'; // 「나 자신」(페르소나 없음)
 
 let info = null;   // 서버 정보 (코드·우표·캐릭터·시즌·제한)
@@ -409,7 +412,7 @@ function mailItem(l) {
     h('div', { class: 'grow', style: 'min-width:0' },
       h('div', { class: 'mail-title' }, fmtTime(l.sentAt), l.seasonName ? h('span', { class: 'small muted' }, ` · ✦ ${l.seasonName}`) : null),
       h('div', { class: 'mail-sub' }, l.body.split('\n')[0].slice(0, 70))),
-    h('span', { class: badgeCls }, fresh ? '새 답장' : BADGE[st]),
+    h('span', { class: badgeCls }, fresh ? '새 답장' : BADGE[failKey(l, st)]),
     h('button', { class: 'btn small fold-btn', type: 'button', 'aria-expanded': String(isOpen), onclick: e => { e.stopPropagation(); isOpen ? open.delete(l.id) : open.add(l.id); render(); } }, isOpen ? '접기 ▴' : '펼치기 ▾'));
   const wrapEl = h('div', { class: 'mail' + (isOpen ? ' open' : '') }, head);
   if (!isOpen) return wrapEl;
@@ -428,7 +431,7 @@ function mailItem(l) {
     }).catch(e => toast(e.message)),
   }, h('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>' }), '보낸 편지 이미지로 저장')));
 
-  if (st === 'failed' || st === 'gone') body.append(h('p', { class: 'notice' }, NOTE[st]));
+  if (st === 'failed' || st === 'gone') body.append(h('p', { class: 'notice' }, NOTE[failKey(l, st)]));
   if (l.reply && !l.read) {
     body.append(h('div', { class: 'sealed' },
       h('div', { class: 'big-env' }, h('div', { class: 'wax' })),
@@ -522,7 +525,7 @@ function track(l, st) {
   const el = h('div', {},
     h('div', { class: 'track' }, STAGES.map(([k, label], i) =>
       h('div', { class: 'st' + (i < idx || (i === idx && k === 'arrived') ? ' done' : i === idx ? ' now' : '') }, label))));
-  let note = NOTE[st] || '';
+  let note = NOTE[failKey(l, st)] || '';
   if (!l.reply && st !== 'failed' && st !== 'gone' && t.arriveAt) note += ` · 도착 예정 ${fromNow(t.arriveAt)}`;
   el.append(h('div', { class: 'track-note' }, note));
   return el;
@@ -695,7 +698,7 @@ function viewGuide(v) {
         ['반대로 ', h('strong', {}, '편지·페르소나·기억은 기기마다 따로'), '예요. 친구가 같은 코드로 보낸 편지는 내 우편함에 보이지 않아요.'],
         ['우표 한 장 = 편지 한 통 보내기 + 답장 한 통 받기. 지금 이 코드에 남은 우표는 ', h('strong', {}, `${info.stamps}장`), ` (처음 ${info.total}장)이에요. 위쪽 띠의 우표 그림에서 쓴 우표는 빛바래고 소인이 찍혀 있어요.`],
         '보내기 직전에 「남은 우표 ○ → ○」를 한 번 더 보여 드려요. 우표는 보내는 순간 줄어요.',
-        '답장을 받지 못하면(오류 등) 그 우표는 자동으로 돌려드려요.',
+        '답장을 받지 못하면(연결·서버 상태 문제) 그 우표는 자동으로 돌려드려요. 다만 편지 내용이 답장 서비스의 내용 제한(검열)에 걸려 답장이 오지 못한 경우에는 「검열로 반송」이라고 알려 드리고, 우표는 돌려드리지 않아요.',
         '우표를 다 쓰면 더 보낼 수 없어요. 받은 편지는 이 기기에서 계속 읽을 수 있어요. 우표가 더 필요하면 코드를 준 분께 문의해 주세요.',
         ['코드를 아는 사람은 누구나 우표를 쓸 수 있으니, ', h('strong', {}, '나만의 코드는 다른 사람과 나누지 마세요.'), ' 함께 쓰기로 한 코드라면 서로 몇 통씩 쓸지 미리 정해 두면 좋아요.'])),
     card('g-device', 'device', '기록은 이 기기(브라우저)에만 저장돼요',
@@ -781,6 +784,8 @@ async function poll(manual = false) {
         arrived++; changed = true;
         api(`/api/letters/${s.id}/ack`, { method: 'POST', code, body: {} }).catch(() => {});
       } else if (s.stage === 'failed') {
+        changed = true;
+        toast(s.failKind === 'blocked' ? '편지 한 통이 검열로 반송됐어요. 우편함에서 확인해 주세요.' : '답장을 받지 못한 편지가 있어요. 우표는 돌려드렸어요.');
         api(`/api/letters/${s.id}/ack`, { method: 'POST', code, body: {} }).catch(() => {});
       }
     }
