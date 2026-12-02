@@ -224,7 +224,7 @@ function viewWrite(v) {
   sheet.append(h('div', { class: 'hscroll people-row' }, info.characters.filter(c => (c.work || '') === d.work).map(c => {
     const n = L.letters.filter(l => l.characterId === c.id && l.personaId === d.personaId).length;
     return h('button', { class: 'person', 'aria-pressed': String(c.id === d.characterId), onclick: () => set('characterId', c.id) },
-      h('div', { class: 'emo' }, c.emoji), h('div', { class: 'nm' }, c.name), h('div', { class: 'in' }, c.intro),
+      h('div', { class: 'nm' }, h('span', { class: 'emo' }, c.emoji), c.name), h('div', { class: 'in' }, c.intro),
       n ? h('div', { class: 'cnt' }, `이 우편함 ${n}통`) : null);
   })));
   v.append(sheet);
@@ -298,6 +298,7 @@ async function sendLetter() {
         characterId: ch.id, seasonId: d.seasonId || '', body: d.body,
         persona: p.id === ME ? { mode: 'none' } : { mode: 'persona', name: p.name, desc: p.desc },
         memory: p.memory || '', summary: L.summaries[key] || '', history, timeline: timelineFor(key, hc),
+        lastWorldDate: (L.letters.find(x => boxKey(x.characterId, x.personaId) === key && x.digest?.date) || {}).digest?.date || '',
         enclosed: L.letters.filter(x => boxKey(x.characterId, x.personaId) === key && x.reply?.item).reverse().map(x => x.reply.item.name).slice(-30),
       },
     });
@@ -374,7 +375,12 @@ function viewBox(v, b) {
           character: { name: l0.characterName, emoji: l0.characterEmoji, work: l0.characterWork },
         }).catch(e => toast('저장하지 못했어요: ' + e.message)),
       }, h('span', { class: 'ico', html: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>' }), 'HTML 편지첩으로 저장'))));
-  v.append(h('div', { class: 'sheet' }, b.letters.map(mailItem)));
+  v.append(h('div', { class: 'sheet' },
+    h('div', { class: 'row between', style: 'margin-bottom:4px' }, h('h3', { style: 'margin:0' }, '편지'),
+      h('div', { class: 'row', style: 'gap:6px' },
+        h('button', { class: 'btn small', onclick: () => { b.letters.forEach(x => open.add(x.id)); render(); } }, '모두 펼치기 ▾'),
+        h('button', { class: 'btn small', onclick: () => { b.letters.forEach(x => open.delete(x.id)); render(); } }, '모두 접기 ▴'))),
+    b.letters.map(mailItem)));
   v.append(h('div', { class: 'sheet' }, h('h3', {}, '편지로 이어진 일들'), timelineEl(b.letters, l0.characterName)));
 }
 
@@ -388,8 +394,9 @@ function mailItem(l) {
     h('div', { class: 'grow', style: 'min-width:0' },
       h('div', { class: 'mail-title' }, fmtTime(l.sentAt), l.seasonName ? h('span', { class: 'small muted' }, ` · ✦ ${l.seasonName}`) : null),
       h('div', { class: 'mail-sub' }, l.body.split('\n')[0].slice(0, 70))),
-    h('span', { class: badgeCls }, fresh ? '새 답장' : BADGE[st]));
-  const wrapEl = h('div', { class: 'mail' }, head);
+    h('span', { class: badgeCls }, fresh ? '새 답장' : BADGE[st]),
+    h('button', { class: 'btn small fold-btn', type: 'button', 'aria-expanded': String(isOpen), onclick: e => { e.stopPropagation(); isOpen ? open.delete(l.id) : open.add(l.id); render(); } }, isOpen ? '접기 ▴' : '펼치기 ▾'));
+  const wrapEl = h('div', { class: 'mail' + (isOpen ? ' open' : '') }, head);
   if (!isOpen) return wrapEl;
 
   const body = h('div', { class: 'mail-body' });
@@ -420,11 +427,15 @@ function mailItem(l) {
       h('div', { class: 'from' }, `From. ${l.characterName}`),
       h('div', { class: 'date' }, fmtTime(r.arrivedAt))));
     if (r.item) {
-      const pic = h('div', { class: 'pic' });
+      const hasArt = r.image || safeSvg(r.doodle);
+      const pic = h('button', { class: 'pic' + (hasArt ? ' zoomable' : ''), type: 'button', title: hasArt ? '눌러서 크게 보기' : '', onclick: () => hasArt && openLightbox(r, r.item.name) });
       if (r.image) pic.append(h('img', { src: r.image, alt: r.item.name }));
       else { const s = safeSvg(r.doodle); pic.append(s || h('span', { style: 'font-size:2.2rem' }, '🎁')); }
       body.append(h('div', { class: 'item' }, pic,
-        h('div', {}, h('div', { class: 'small muted' }, '함께 들어 있던 것'), h('div', { class: 'nm' }, r.item.name), h('div', { class: 'small' }, r.item.desc))));
+        h('div', { class: 'grow' }, h('div', { class: 'small muted' }, '함께 들어 있던 것'), h('div', { class: 'nm' }, r.item.name), h('div', { class: 'small' }, r.item.desc),
+          hasArt ? h('div', { class: 'row', style: 'margin-top:8px;gap:6px' },
+            h('button', { class: 'btn small', onclick: () => openLightbox(r, r.item.name) }, '크게 보기'),
+            h('button', { class: 'btn small save-btn', onclick: () => saveItemImage(r, `${fileBase}-${r.item.name}`) }, h('span', { class: 'ico', html: DL_ICON }), '그림 저장')) : null)));
     }
     body.append(h('div', { class: 'row end' }, h('button', {
       class: 'btn small save-btn', onclick: () => saveLetterImage({
@@ -437,24 +448,57 @@ function mailItem(l) {
   return wrapEl;
 }
 
+const DL_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+// 동봉 그림 크게 보기: 누르면 열리고, 아무 데나 다시 누르면 닫힘
+function openLightbox(r, name) {
+  document.querySelector('.lightbox')?.remove();
+  const art = r.image ? h('img', { src: r.image, alt: name }) : safeSvg(r.doodle);
+  if (!art) return;
+  const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-label': name, onclick: () => close() },
+    h('figure', {}, art, h('figcaption', {}, name, h('span', { class: 'small' }, ' · 눌러서 닫기'))));
+  const esc = e => { if (e.key === 'Escape') close(); };
+  const close = () => { box.remove(); document.removeEventListener('keydown', esc); };
+  document.addEventListener('keydown', esc);
+  document.body.append(box);
+}
+// 동봉 그림 저장 (그림이면 그대로, 낙서 SVG면 SVG 파일로)
+function saveItemImage(r, base) {
+  const safe = base.replace(/[\\/:*?"<>|]/g, '_');
+  let href, ext;
+  if (r.image) { href = r.image; ext = (r.image.match(/^data:image\/(\w+)/) || [, 'png'])[1].replace('jpeg', 'jpg'); }
+  else { const s = safeSvg(r.doodle); if (!s) return; href = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: 'image/svg+xml' })); ext = 'svg'; }
+  const a = h('a', { href, download: `${safe}.${ext}` });
+  document.body.append(a); a.click(); a.remove();
+}
+
 // 「편지로 이어진 일들」: 오간 편지를 한 줄씩 (오래된 것부터)
 const shortDate = t => new Date(t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
 const firstLine = t => (t || '').replace(/\s+/g, ' ').trim().slice(0, 70);
+// 옛 형식(digest.sent/reply)과 새 형식(date/recv/back/feel) 모두 읽음
+const dg = l => {
+  const d = l.digest || {};
+  return { date: d.date || '', recv: d.recv || d.sent || '', back: d.back || d.reply || '', feel: d.feel || '' };
+};
 function timelineEl(letters, charName) {
-  const rows = [];
-  for (const l of [...letters].sort((a, b) => a.sentAt - b.sentAt)) {
-    rows.push({ t: l.sentAt, who: 'me', title: '내가 편지를 보냄' + (l.seasonName ? ` · ✦ ${l.seasonName}` : ''), text: l.digest?.sent || firstLine(l.body) });
-    if (l.reply) rows.push({ t: l.reply.arrivedAt, who: 'them', title: `${charName}의 편지가 닿음` + (l.reply.item ? ` · 동봉 ${l.reply.item.name}` : ''), text: l.digest?.reply || firstLine(l.reply.letter) });
-    else if (l.track?.stage === 'failed') rows.push({ t: l.sentAt, who: 'them', title: '답장을 받지 못함', text: '' });
-  }
-  if (!rows.length) return h('p', { class: 'muted small' }, '아직 없어요.');
-  return h('ol', { class: 'tl' }, rows.map(r => h('li', { class: r.who },
-    h('div', { class: 'when' }, shortDate(r.t)), h('div', { class: 'tt' }, r.title), r.text ? h('div', { class: 'tx' }, r.text) : null)));
+  const list = [...letters].sort((a, b) => a.sentAt - b.sentAt);
+  if (!list.length) return h('p', { class: 'muted small' }, '아직 없어요.');
+  return h('ol', { class: 'tl nb' }, list.map(l => {
+    const d = dg(l);
+    if (!l.reply) return h('li', { class: 'me' },
+      h('div', { class: 'when' }, shortDate(l.sentAt) + (l.seasonName ? ` · ✦ ${l.seasonName}` : '')),
+      h('div', { class: 'tt' }, l.track?.stage === 'failed' ? '보낸 편지 — 답장을 받지 못함' : '보낸 편지 — 답장 기다리는 중'),
+      h('div', { class: 'tx' }, firstLine(l.body)));
+    return h('li', { class: 'them' },
+      h('div', { class: 'when' }, (d.date ? d.date + ' · ' : '') + shortDate(l.reply.arrivedAt) + (l.seasonName ? ` · ✦ ${l.seasonName}` : '')),
+      h('div', { class: 'nb-row' }, h('span', { class: 'nb-k' }, '받은 편지'), h('span', {}, d.recv || firstLine(l.body))),
+      h('div', { class: 'nb-row' }, h('span', { class: 'nb-k' }, '보낸 답장'), h('span', {}, (d.back || firstLine(l.reply.letter)) + (l.reply.item && !(d.back || '').includes(l.reply.item.name) ? ` 동봉: ${l.reply.item.name}.` : ''))),
+      d.feel ? h('div', { class: 'nb-feel' }, '— ' + d.feel) : null);
+  }));
 }
 // 다음 편지에 함께 보낼 「오래된 편지」 요약 줄 (원문으로 보내는 최근 hc통은 빼고)
 function timelineFor(key, hc) {
   const done = L.letters.filter(x => boxKey(x.characterId, x.personaId) === key && x.reply?.letter);
-  return done.slice(hc).reverse().map(l => `${shortDate(l.sentAt)} sender: ${l.digest?.sent || firstLine(l.body)} / reply: ${l.digest?.reply || firstLine(l.reply.letter)}${l.reply.item ? ` (enclosed: ${l.reply.item.name})` : ''}`).slice(-40);
+  return done.slice(hc).reverse().map(l => { const d = dg(l); return `${d.date || shortDate(l.sentAt)} — received: ${d.recv || firstLine(l.body)} / replied: ${d.back || firstLine(l.reply.letter)}${l.reply.item ? ` (enclosed: ${l.reply.item.name})` : ''}${d.feel ? ` — felt: ${d.feel}` : ''}`; }).slice(-40);
 }
 
 function track(l, st) {

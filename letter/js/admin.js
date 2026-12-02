@@ -250,7 +250,7 @@ function charForm(c) {
     h('div', { class: 'grid2' },
       field('이름', inp(c.name, x => c.name = x, { maxlength: 40 })),
       field('이모지 (목록에 보임)', inp(c.emoji, x => c.emoji = x, { maxlength: 8 }))),
-    field('소개 (게스트에게 보임)', area(c.intro, x => c.intro = x, 300, 2)),
+    field('소개 (게스트에게 보임 · 60~120자 권장, 카드에 최대 6줄)', area(c.intro, x => c.intro = x, 300, 3, '예) 북쪽 바다가 보이는 성의 자작. 투구를 벗지 않지만 꽃병 하나도 조심스레 바로잡는 사람.'), '카드에서는 6줄을 넘으면 잘려요. 첫 문장에 가장 중요한 인상을 담아 주세요.'),
     field('인물 정보 (비공개 — 답장할 때 참고)', area(c.profile, x => c.profile = x, 12000, 10, '세계관, 나이, 성격, 말투, 사는 곳, 요즘 일, 보낸 사람과의 관계 등')),
     field('편지 문체 (비공개)', area(c.style, x => c.style = x, 3000, 4, '예) 존댓말, 짧은 문장, 날씨 이야기로 시작, 끝에 추신을 붙임')),
     pickMany(c),
