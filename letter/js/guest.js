@@ -12,6 +12,7 @@ const NOTE = {
   blocked: '편지 내용이 답장 서비스의 내용 제한(검열)에 걸려 답장이 오지 못했어요. 이 경우 우표는 돌려드리지 않아요.',
   gone: '우체국에서 이 편지를 더 찾을 수 없어요.',
 };
+const SLOW_NOTE = '편지가 몰리면 좀 느려질 수도 있어요. 편지는 천천히 도착합니다.';
 const BADGE = { transit: '가는 중', received: '받음', writing: '답장 쓰는 중', returning: '오는 중', arrived: '도착', failed: '배달 실패', blocked: '검열로 반송', gone: '확인 불가' };
 // 실패 중에서도 검열(내용 제한)이면 따로 안내 — 서버가 failKind로 알려 줌
 const failKey = (l, st) => st === 'failed' && l.track?.failKind === 'blocked' ? 'blocked' : st;
@@ -331,7 +332,7 @@ async function sendLetter() {
     save(true);
     open.add(res.letter.id);
     view = 'mail'; box = key; render(); window.scrollTo(0, 0);
-    toast('편지를 보냈어요');
+    toast(`편지를 보냈어요 · 도착 예정 ${fromNow(res.letter.arriveAt)}. ${SLOW_NOTE}`, 5000);
     startPoll();
   } catch (e) {
     toast(e.message, 5000);
@@ -526,8 +527,10 @@ function track(l, st) {
     h('div', { class: 'track' }, STAGES.map(([k, label], i) =>
       h('div', { class: 'st' + (i < idx || (i === idx && k === 'arrived') ? ' done' : i === idx ? ' now' : '') }, label))));
   let note = NOTE[failKey(l, st)] || '';
-  if (!l.reply && st !== 'failed' && st !== 'gone' && t.arriveAt) note += ` · 도착 예정 ${fromNow(t.arriveAt)}`;
+  const waiting = !l.reply && st !== 'failed' && st !== 'gone';
+  if (waiting && t.arriveAt) note += ` · 도착 예정 ${fromNow(t.arriveAt)}`;
   el.append(h('div', { class: 'track-note' }, note));
+  if (waiting) el.append(h('div', { class: 'track-note small muted' }, SLOW_NOTE));
   return el;
 }
 
@@ -734,7 +737,8 @@ function viewGuide(v) {
       ul(['우편함은 ', h('strong', {}, '받는 사람 × 보내는 사람(페르소나)'), '마다 따로예요. 같은 캐릭터라도 다른 페르소나로 보내면 다른 우편함이 돼요.'],
         `상대는 같은 우편함의 최근 편지 ${hc}통을 원문으로, 그보다 오래된 편지는 짧게 정리된 기록으로 기억해요.`,
         delayed ? '편지는 실제 시간을 들여 오가요 — 건너가고, 읽고, 답장을 쓰고, 건너오기까지 몇 시간이 걸릴 수 있어요.' : '답장은 금방 도착해요.',
-        '편지마다 진행 단계(보냄 → 건너가는 중 → 받음 → 답장 쓰는 중 → 오는 중 → 도착)를 볼 수 있어요. 페이지를 열어 두면 도착하는 대로 알려 드려요.',
+        '편지마다 진행 단계(보냄 → 건너가는 중 → 받음 → 답장 쓰는 중 → 오는 중 → 도착)와 도착 예정 시간을 볼 수 있어요. 페이지를 열어 두면 도착하는 대로 알려 드려요.',
+        '우체국은 답장을 한 통씩 차례로 써요. 편지가 몰리면 좀 느려질 수도 있어요. 편지는 천천히 도착합니다.',
         '우편함 아래 「편지로 이어진 일들」에 오간 편지가 한 줄씩 정리돼 쌓여요.')),
     card('g-gift', 'gift', '동봉 물건',
       ul('답장에는 상대가 고른 작은 물건이 하나씩 함께 와요. 그림으로도 보여요.',
