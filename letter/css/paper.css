@@ -363,3 +363,7 @@ dialog .sheet { padding: 24px; }
 .person .wk { font-size: .72rem; color: var(--ink-soft); margin-top: 2px; }
 .person .wd { font-size: .72rem; color: var(--ink-soft); margin-top: 6px; }
 .fav-chip[aria-pressed="true"] { border-color: #d9a441; background: color-mix(in srgb, #d9a441 22%, transparent); }
+
+/* 받는 이 카드: 이름·소개를 항상 위에서 시작 (button 기본 세로 가운데 정렬 끔) */
+.person { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; }
+.person > * { flex: none; }
