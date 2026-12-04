@@ -402,7 +402,7 @@ function vReply(v) {
     h('hr', { class: 'sep' }),
     h('h3', {}, '편지로 쌓이는 기억 (자동 압축 요약)'),
     sw('답장마다 요약 만들기 (글 생성 1번 더)', D.memory.enabled, x => D.memory.enabled = x),
-    field('요약 최대 글자 수', inp(D.memory.maxChars, x => D.memory.maxChars = +x, { type: 'number', min: 100, max: 4000 })),
+    field('수첩 최대 글자 수 (지난 이야기 포함, 기본 3000)', inp(D.memory.maxChars, x => D.memory.maxChars = +x, { type: 'number', min: 100, max: 6000 })),
     field('요약 지침 (덧붙임)', area(D.memory.guide, x => D.memory.guide = x, 4000, 3)),
     h('hr', { class: 'sep' }),
     h('h3', {}, '동봉 물건 그림'),

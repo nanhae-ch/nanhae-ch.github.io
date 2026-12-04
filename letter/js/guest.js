@@ -516,9 +516,10 @@ function timelineEl(letters, charName) {
   }));
 }
 // 다음 편지에 함께 보낼 「오래된 편지」 요약 줄 (원문으로 보내는 최근 hc통은 빼고)
+const HISTORY_NOTES = 5; // 원문 편지 바로 앞의 몇 통만 한 줄 기록으로 (그보다 오래된 건 수첩이 기억)
 function timelineFor(key, hc) {
   const done = L.letters.filter(x => boxKey(x.characterId, x.personaId) === key && x.reply?.letter);
-  return done.slice(hc).reverse().map(l => { const d = dg(l); return `${d.date || shortDate(l.sentAt)} — received: ${d.recv || firstLine(l.body)} / replied: ${d.back || firstLine(l.reply.letter)}${l.reply.item ? ` (enclosed: ${l.reply.item.name})` : ''}${d.feel ? ` — felt: ${d.feel}` : ''}`; }).slice(-40);
+  return done.slice(hc).reverse().map(l => { const d = dg(l); return `${d.date || shortDate(l.sentAt)} — received: ${d.recv || firstLine(l.body)} / replied: ${d.back || firstLine(l.reply.letter)}${l.reply.item ? ` (enclosed: ${l.reply.item.name})` : ''}${d.feel ? ` — felt: ${d.feel}` : ''}`; }).slice(-HISTORY_NOTES);
 }
 
 function track(l, st) {
@@ -546,20 +547,21 @@ function viewMe(v) {
 
   const sumBox = h('div', { class: 'sheet' }, h('h2', {}, '편지로 쌓인 기억'),
     h('p', { class: 'small muted' }, info.memory.enabled
-      ? '우편함마다 주고받은 편지가 한 줄씩 짧게 정리돼 쌓여요. 오래된 편지는 이 줄들로, 최근 편지는 원문으로 다음 편지와 함께 보내져요.'
+      ? '우편함마다 주고받은 편지가 한 줄씩 짧게 정리돼 쌓여요. 다음 편지를 보낼 때 최근 편지는 원문으로, 그 앞의 5통은 이 한 줄 기록으로, 그보다 오래된 일은 아래 「수첩」으로 함께 보내져요.'
       : '지금은 자동 정리가 꺼져 있어요. 정리되지 않은 편지는 첫 줄로 대신 보여요.'));
   const boxes = mailboxes();
   if (!boxes.length) sumBox.append(h('p', { class: 'muted' }, '아직 쌓인 기억이 없어요.'));
   for (const b of boxes) {
     const l0 = b.letters[0], pp = L.personas.find(x => x.id === b.personaId);
     const label = `${l0.characterName} × ${pp ? personaLabel(pp) : (l0.personaName || '지운 페르소나')}`;
-    const a = h('textarea', { class: 'ink-area', rows: 4 }); a.value = L.summaries[b.key] || '';
+    const a = h('textarea', { class: 'ink-area', rows: 8 }); a.value = L.summaries[b.key] || '';
     const sb = h('button', { class: 'btn primary small', disabled: true, onclick: () => { L.summaries[b.key] = a.value; save(true); sb.disabled = true; toast('저장했어요'); } }, '저장하기');
     sumBox.append(h('details', { class: 'mem-box' },
       h('summary', {}, h('strong', {}, label), h('span', { class: 'small muted' }, ` · ${b.letters.length}통`)),
       timelineEl(b.letters, l0.characterName),
       h('div', { class: 'field', style: 'margin-top:14px' },
-        h('span', { class: 'small muted' }, '상대가 참고하는 전체 요약 (고칠 수 있어요)'),
+        h('span', { class: 'small muted' }, '수첩 — 상대가 참고하는 지난 이야기와 기억 (고칠 수 있어요)'),
+        h('p', { class: 'notice small' }, '이곳은 오래된 기억이 모이는 곳이에요. 잘못된 정보가 있으면 직접 고쳐 주세요. 고친 내용대로 상대가 기억해요.'),
         counted(a, info.memory.maxChars + 400, val => { sb.disabled = val === (L.summaries[b.key] || ''); }),
         h('div', { class: 'row end' }, sb))));
   }
@@ -739,7 +741,8 @@ function viewGuide(v) {
         '보낸 편지는 고칠 수 없어요. 보내기 전에 한 번 더 확인해 주세요.')),
     card('g-mailbox', 'mailbox', '우편함과 답장',
       ul(['우편함은 ', h('strong', {}, '받는 사람 × 보내는 사람(페르소나)'), '마다 따로예요. 같은 캐릭터라도 다른 페르소나로 보내면 다른 우편함이 돼요.'],
-        `상대는 같은 우편함의 최근 편지 ${hc}통을 원문으로, 그보다 오래된 편지는 짧게 정리된 기록으로 기억해요.`,
+        `상대는 같은 우편함의 최근 편지 ${hc}통을 원문으로, 그 앞의 5통은 한 줄 기록으로, 더 오래된 일은 「나」 탭의 수첩(지난 이야기·알게 된 것·약속 등)으로 기억해요.`,
+        ['수첩은 오래된 기억이 모이는 곳이에요. 「나」 탭에서 보고 ', h('strong', {}, '잘못된 내용은 직접 고쳐'), ' 주세요. 고친 대로 상대가 기억해요.'],
         delayed ? '편지는 실제 시간을 들여 오가요 — 건너가고, 읽고, 답장을 쓰고, 건너오기까지 몇 시간이 걸릴 수 있어요.' : '답장은 금방 도착해요.',
         '편지마다 진행 단계(보냄 → 건너가는 중 → 받음 → 답장 쓰는 중 → 오는 중 → 도착)와 도착 예정 시간을 볼 수 있어요. 페이지를 열어 두면 도착하는 대로 알려 드려요.',
         '우체국은 답장을 한 통씩 차례로 써요. 편지가 몰리면 좀 느려질 수도 있어요. 편지는 천천히 도착합니다.',
