@@ -168,10 +168,10 @@ async function usageSheet(v) {
       h('tr', {}, ['때', '종류', '코드', '받는 이', '보낸 글자', '답장 글자', '답장 토큰(입/출)', '요약 토큰', '그림', '비용'].map(t => h('th', {}, t))),
       u.records.map(r => h('tr', {},
         h('td', { class: 'small' }, fmtTime(r.t)),
-        h('td', { class: 'small' }, (r.kind === 'test' ? '시험' : '편지') + (r.ok ? '' : ' (실패)') + (r.season ? ' ✦' : ''),
+        h('td', { class: 'small' }, (r.kind === 'test' ? '시험' : r.kind === 'enclosure' ? '동봉·그림 다시 받기' : '편지') + (r.ok ? '' : ' (실패)') + (r.season ? ' ✦' : ''),
           r.ok ? null : h('div', { style: 'color:var(--accent)', title: r.reason || '' },
             (r.failKind === 'blocked' ? '검열(내용 제한)' : r.failKind === 'error' ? '상태 문제' : '이유 없음(예전 기록)')
-            + (r.attempt ? ` · ${r.attempt}회째` : '') + (r.final ? (r.refunded ? ' · 최종, 우표 돌려줌' : r.kind === 'test' ? '' : ' · 최종, 우표 차감') : r.attempt ? ' · 다시 시도' : ''),
+            + (r.attempt ? ` · ${r.attempt}회째` : '') + (r.final ? (r.refunded ? ' · 최종, 우표 돌려줌' : r.kind === 'test' || r.kind === 'enclosure' ? ' · 최종' : ' · 최종, 우표 차감') : r.attempt ? ' · 다시 시도' : ''),
             r.reason ? h('div', { class: 'muted', style: 'max-width:260px;white-space:normal' }, r.reason.slice(0, 140)) : null)),
         h('td', { class: 'mono small' }, r.code || '—'),
         h('td', { class: 'small' }, r.character),

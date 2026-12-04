@@ -457,6 +457,7 @@ function mailItem(l) {
             h('button', { class: 'btn small', onclick: () => openLightbox(r, r.item.name) }, '크게 보기'),
             h('button', { class: 'btn small save-btn', onclick: () => saveItemImage(r, `${fileBase}-${r.item.name}`) }, h('span', { class: 'ico', html: DL_ICON }), '그림 저장')) : null)));
     }
+    const eb = enclBox(l); if (eb) body.append(eb);
     body.append(h('div', { class: 'row end' }, h('button', {
       class: 'btn small save-btn', onclick: () => saveLetterImage({
         paper: r.paper || l.characterPaper || 'cream', font: r.font || l.characterFont || 'gowun', to: `To. ${l.personaName || ''}`, body: r.letter, from: `From. ${l.characterName}`, date: fmtTime(r.arrivedAt),
@@ -520,6 +521,44 @@ const HISTORY_NOTES = 5; // 원문 편지 바로 앞의 몇 통만 한 줄 기�
 function timelineFor(key, hc) {
   const done = L.letters.filter(x => boxKey(x.characterId, x.personaId) === key && x.reply?.letter);
   return done.slice(hc).reverse().map(l => { const d = dg(l); return `${d.date || shortDate(l.sentAt)} — received: ${d.recv || firstLine(l.body)} / replied: ${d.back || firstLine(l.reply.letter)}${l.reply.item ? ` (enclosed: ${l.reply.item.name})` : ''}${d.feel ? ` — felt: ${d.feel}` : ''}`; }).slice(-HISTORY_NOTES);
+}
+
+// 동봉·그림 상태: 빠졌거나 그림을 못 그렸으면 이유와 「다시 받기」 버튼
+function enclNeed(r) {
+  if (!r) return '';
+  if (!r.item) return 'noitem';
+  // 서버가 알려 준 상태가 우선. 상태가 없는 예전 편지는 그림이 꺼져 있던 때의 낙서(svg)가 있으면 그대로 둠
+  if (info.image && !r.image && (r.encl === 'noimage' || (!r.encl && !r.doodle))) return 'noimage';
+  return '';
+}
+function enclBox(l) {
+  const r = l.reply, need = enclNeed(r);
+  if (!need) return null;
+  const msg = need === 'noitem'
+    ? '이번 답장에는 동봉 물건이 빠져 있었어요. 상대가 봉투에 넣는 걸 깜빡했나 봐요.'
+    : '동봉 물건의 그림을 그리지 못했어요. 그림 서비스 사정(연결·서버 상태) 때문일 수 있어요.';
+  const status = h('div', { class: 'small muted', style: 'margin-top:6px' },
+    r.enclGone ? '이 편지는 더는 다시 받을 수 없어요.' : r.enclTriesLeft === 0 ? '다시 받기를 모두 썼어요.' : '우표는 들지 않아요. 편지 한 통에 3번까지 다시 받을 수 있어요.');
+  const btn = h('button', { class: 'btn small primary', disabled: !!r.enclGone || r.enclTriesLeft === 0, onclick: async () => {
+    btn.disabled = true; btn.textContent = need === 'noitem' ? '동봉 물건 받는 중… (최대 1분)' : '그림 그리는 중… (최대 1분)';
+    status.textContent = '우체국에서 다시 준비하고 있어요. 이 화면을 닫아도 괜찮아요.';
+    try {
+      const res = await api(`/api/letters/${l.id}/enclosure`, { method: 'POST', code, body: {} });
+      const x = res.reply || {};
+      if (x.item) r.item = x.item;
+      if (x.image) r.image = await shrinkImage(x.image);
+      if (x.doodle !== undefined && !x.image) r.doodle = x.doodle;
+      r.encl = x.encl || ''; r.enclTriesLeft = res.triesLeft;
+      save(true); render();
+      toast(enclNeed(r) ? (enclNeed(r) === 'noimage' ? '동봉 물건은 받았지만 그림은 아직이에요. 잠시 뒤 다시 시도해 주세요.' : '이번에도 받지 못했어요. 잠시 뒤 다시 시도해 주세요.') : (need === 'noitem' ? '동봉 물건이 도착했어요' : '그림이 도착했어요'));
+    } catch (e) {
+      if (e.status === 404) { r.enclGone = true; save(true); render(); }
+      else { btn.disabled = false; btn.textContent = need === 'noitem' ? '동봉 물건 다시 받기' : '그림 다시 그리기'; status.textContent = e.message; }
+      toast(e.message, 5000);
+    }
+  } }, need === 'noitem' ? '동봉 물건 다시 받기' : '그림 다시 그리기');
+  return h('div', { class: 'notice small', style: 'margin-top:12px' },
+    h('div', {}, msg), status, h('div', { class: 'row', style: 'margin-top:8px' }, btn));
 }
 
 function track(l, st) {
@@ -789,7 +828,7 @@ async function poll(manual = false) {
       l.track = { ...l.track, ...s }; delete l.track.reply;
       if (s.stage === 'arrived' && s.reply) {
         const r = s.reply;
-        l.reply = { letter: r.letter, item: r.item, doodle: r.doodle, image: await shrinkImage(r.image), paper: r.paper || null, font: r.font || null, arrivedAt: s.arriveAt };
+        l.reply = { letter: r.letter, item: r.item, doodle: r.doodle, image: await shrinkImage(r.image), paper: r.paper || null, font: r.font || null, arrivedAt: s.arriveAt, encl: r.encl || '', imageError: r.imageError || '' };
         if (r.digest) l.digest = r.digest;
         if (r.summary) L.summaries[boxKey(l.characterId, l.personaId)] = r.summary;
         arrived++; changed = true;
