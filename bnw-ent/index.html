@@ -4,243 +4,858 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noimageindex">
-<meta name="theme-color" content="#0e0e10">
+<meta name="theme-color" content="#0b0b0e">
 <title>블랙앤화이트 · 캐릭터챗 소개</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+:root{
+  --bg:#0b0b0e;--panel:#141418;--panel2:#1a1a20;--line:#26262e;--line2:#34343e;
+  --text:#ece9e2;--sub:#9c9890;--dim:#6c6964;
+  --ink:#000;--paper:#f4f2ec;
+  --black:#ff3d8b;--white:#a48bdc;--gold:#e8c27a;--good:#5ce1c6;--bad:#ff5a5f;
+  --pure:#5fb3e6;--corrupt:#e0457b;--neutral:#9a93b0;--villain:#b8323b;
+  --wrap:880px;--hd:54px;
+  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;
+}
 *,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;width:100%;background:#0e0e10;color:#ece9e2;overflow-x:clip}
-body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
-.top{position:sticky;top:0;z-index:20;background:rgba(14,14,16,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #2a2a30}
-.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 14px;height:54px}
-.brand{font-weight:800;letter-spacing:-.3px;font-size:16px;margin-right:auto;white-space:nowrap}
-.brand span{display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,#000 50%,#f4f2ec 50%);border:1px solid #777;margin-right:7px;vertical-align:1px}
-.tab{appearance:none;border:1px solid #3a3a40;background:transparent;color:#9c9890;font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.tab[aria-selected="true"]{background:#f4f2ec;color:#111;border-color:#f4f2ec}
-.wrap{max-width:760px;margin:0 auto}
+html,body{margin:0;width:100%;background:var(--bg);color:var(--text);overflow-x:clip}
+html{scroll-padding-top:110px}
+body{font-family:var(--sans);font-size:15px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
 [hidden]{display:none!important}
-#intro img{max-width:100%}
+b{font-weight:700;color:#fff}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,11,14,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:var(--wrap);margin:0 auto;display:flex;align-items:center;gap:8px;padding:0 14px;height:var(--hd)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.3px;font-size:16px;margin-right:auto;white-space:nowrap}
+.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:9px;font-weight:900;background:linear-gradient(135deg,#000 50%,#f4f2ec 50%);border:1px solid #55556a;color:transparent}
+.tab{appearance:none;border:1px solid var(--line2);background:transparent;color:var(--sub);font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--paper);color:#111;border-color:var(--paper)}
+.subnav{max-width:var(--wrap);margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.subnav a.on{color:#fff;border-color:#fff}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{position:relative;max-width:var(--wrap);margin:0 auto}
+.hero img{width:100%;aspect-ratio:1000/600;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 82%,var(--bg) 100%);pointer-events:none}
+.hero-cap{position:relative;z-index:1;margin-top:4px}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--sub);text-transform:uppercase;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:900;letter-spacing:-.5px}
+.stat span{font-size:11.5px;color:var(--sub)}
+.cta{display:flex;gap:8px;margin:12px 0 0;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--panel);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;flex:1 1 140px}
+.btn.pri{background:var(--paper);color:#111;border-color:var(--paper)}
+
+/* section */
+section.s{padding:56px 0 0}
+.sh{margin:0 0 18px}
+.sh .kicker{display:flex;align-items:center;gap:10px}
+.sh .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+.sh h2{font-size:26px;line-height:1.3;margin:6px 0 0;letter-spacing:-.6px;font-weight:850}
+.sh h2 small{font-size:14px;color:var(--sub);font-weight:500;margin-left:8px;letter-spacing:0}
+.lead{font-size:17px;line-height:1.85}
+p{margin:0 0 12px}
+.muted{color:var(--sub)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12px;border:1px solid var(--line2);white-space:nowrap}
+
+/* world */
+.manifesto{font-family:var(--serif);font-size:19px;line-height:1.9;margin:0 0 18px}
+.manifesto em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,61,139,.35) 62%)}
+.norms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:18px 0}
+.norm{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.norm i{font-style:normal;font-size:20px}
+.norm div{font-size:13.5px;color:#d6d2ca;margin-top:4px;line-height:1.6}
+
+/* ladder */
+.ladder-img{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 14px}
+.ladder-img img{width:100%;aspect-ratio:1000/700;object-fit:cover}
+.road{border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.road.b{background:#000;border:1px solid #3a3a40;color:#f4f2ec}
+.road.w{background:var(--paper);color:#111;border:1px solid var(--paper)}
+.road.w b{color:#000}
+.road h3{margin:0 0 2px;font-size:19px;font-weight:850}
+.road .tag{font-size:11px;letter-spacing:.3em;opacity:.6;font-weight:700}
+.road ul{list-style:none;margin:10px 0 14px;padding:0;line-height:1.85}
+.road ul li::before{content:"— ";opacity:.5}
+.meter{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:8px;font-size:12px;margin-top:6px}
+.meter .bar{height:8px;border-radius:99px;overflow:hidden}
+.road.b .bar{background:#222}.road.w .bar{background:#dcd9d0}
+.meter .bar i{display:block;height:100%;border-radius:99px}
+.road.b .bar i{background:var(--black)}.road.w .bar i{background:#7a66c4}
+.quote{font-family:var(--serif);font-size:20px;text-align:center;margin:22px 0 0;padding:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* jobs */
+.ch01{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin:0 0 16px}
+.ch01 img{width:100%;aspect-ratio:1000/500;object-fit:cover}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.job .ic{font-size:24px;line-height:1}
+.job h4{margin:0;font-size:16px}
+.job p{margin:0;font-size:13px;color:#cfcbc3;line-height:1.6;flex:1}
+.goal{font-size:12px;color:var(--gold);border-top:1px dashed var(--line2);padding-top:7px}
+.goal::before{content:"FIRST GOAL  ";font-size:9.5px;letter-spacing:.18em;color:var(--dim)}
+
+/* system blocks */
+.sys{display:grid;gap:12px}
+.sys-h{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.sys-h .no{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:13px;background:var(--paper);color:#111;flex:0 0 auto}
+.sys-h h3{margin:0;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:12.5px}
+.chip.g{background:rgba(92,225,198,.12);color:var(--good);border:1px solid rgba(92,225,198,.35)}
+.chip.r{background:rgba(255,90,95,.12);color:#ff8a8e;border:1px solid rgba(255,90,95,.35)}
+.chip.e{border:1px dashed var(--line2);color:var(--dim)}
+.eg{font-size:11px;color:var(--dim);letter-spacing:.12em;margin:0 0 6px}
+
+/* roll demo */
+.roll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+@media (max-width:640px){.roll{grid-template-columns:1fr}}
+.flip{perspective:1200px;cursor:pointer;min-height:250px}
+.flip-in{position:relative;width:100%;height:100%;min-height:250px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px}
+.face.back{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d0d12 0%,#0d0d12 50%,#f6f4fb 50%,#f6f4fb 100%);border:1px solid #3a3a46}
+.face.back .box{background:rgba(20,20,28,.9);border:1px solid #55556a;border-radius:14px;padding:14px 20px;text-align:center}
+.face.back .box small{display:block;font-size:10px;letter-spacing:.3em;color:#a9a6bd}
+.face.back .box strong{display:block;color:#fff;font-size:15px;margin:2px 0 8px}
+.face.back .box em{font-style:normal;font-size:11.5px;font-weight:700;background:#fff;color:#111;padding:4px 12px;border-radius:99px}
+.face.front{transform:rotateY(180deg);padding:16px;display:flex;flex-direction:column;gap:12px;color:#f4f2fa;overflow:hidden}
+.fr-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#c9c6d9}
+.fr-top span:last-child{font-size:10px;font-weight:900;letter-spacing:.15em;padding:2px 8px;border-radius:4px;color:#111}
+.dice{display:flex;align-items:center;justify-content:center;gap:8px}
+.die{width:46px;height:46px;border-radius:12px;background:#fff;color:#16161d;display:grid;place-items:center;font-size:20px;font-weight:900;opacity:0;transform:translateY(-14px) rotate(-25deg);transition:transform .5s ease,opacity .5s ease}
+.flip.open .die{opacity:1;transform:none}
+.flip.open .die:nth-child(1){transition-delay:.4s}.flip.open .die:nth-child(2){transition-delay:.55s}.flip.open .die:nth-child(3){transition-delay:.7s}
+.calc{font-size:13px;color:#c9c6d9;margin-left:4px;opacity:0;transition:opacity .4s ease 1s}
+.flip.open .calc{opacity:1}
+.calc b{font-size:18px}
+.res{text-align:center;transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1.1s,opacity .4s ease 1.1s}
+.flip.open .res{transform:none;opacity:1}
+.res strong{display:block;font-size:30px;font-weight:900}
+.res small{font-size:11.5px;color:#a9a6bd}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{appearance:none;border:0;background:transparent;border-radius:9px;padding:7px 4px;font-size:12.5px;cursor:pointer;color:var(--sub)}
+.seg button.on{background:var(--paper);color:#111;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.tiers div{text-align:center;border-radius:6px;padding:6px 0 4px;font-size:12px;font-weight:800;position:relative;transition:outline-color .3s;outline:2px solid transparent;outline-offset:1px}
+.tiers div small{display:block;font-size:9.5px;font-weight:600;opacity:.8}
+.tiers div.hit{outline-color:#fff}
+.legend4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;text-align:center}
+.legend4 div{border-radius:8px;padding:6px 2px;line-height:1.35}
+.legend4 b{display:block;font-size:13px}
+
+/* pop */
+.grades{display:flex;gap:4px;align-items:flex-end;margin:6px 0 10px}
+.grades div{flex:1;text-align:center;border-radius:8px 8px 4px 4px;font-weight:900;font-size:14px;padding-top:4px;background:linear-gradient(180deg,rgba(232,194,122,.25),rgba(232,194,122,.06));border:1px solid rgba(232,194,122,.3);color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slot{border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.4;min-height:52px;display:flex;flex-direction:column;justify-content:center}
+.slot small{font-size:10px;opacity:.7}
+
+/* scale */
+.scale-box{border-radius:20px;padding:18px;transition:background .6s ease,color .6s ease;border:1px solid var(--line)}
+.beam-svg{width:100%;height:120px;display:block}
+.beam-svg .rot{transition:transform 1s cubic-bezier(.3,1.5,.4,1);transform-origin:160px 40px}
+.beam-svg .pan{transition:transform 1s cubic-bezier(.3,1.5,.4,1)}
+.track{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#0b0b12 0%,#5a1f43 25%,#8a8a96 50%,#e9e4f6 75%,#fff 100%);border:1px solid #55556a}
+input.rng{width:100%;margin:-12px 0 0;height:12px;appearance:none;-webkit-appearance:none;background:transparent;position:relative;z-index:2;cursor:pointer;display:block}
+input.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acc,#c9c4e0);border:3px solid #fff;box-shadow:0 0 12px var(--acc,#c9c4e0)}
+input.rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc,#c9c4e0);border:3px solid #fff}
+.bands{display:grid;grid-template-columns:41fr 40fr 41fr 40fr 40fr;margin-top:8px;font-size:11.5px;text-align:center}
+.bands span{opacity:.55;transition:opacity .3s}
+.bands span.on{opacity:1;font-weight:800}
+.band-line{text-align:center;font-family:var(--serif);font-size:16px;margin:10px 0 2px;min-height:1.6em}
+.mini-ledger{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;margin-top:12px;transition:background .6s,border-color .6s,color .6s}
+.mini-ledger .lg{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:9px;font-weight:900}
+.mini-ledger .tg{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:99px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.side-card{border-radius:16px;padding:16px 18px;line-height:1.8}
+.side-card.w{background:var(--paper);color:#111}.side-card.w b{color:#000}
+.side-card.b{background:#000;color:#f4f2ec;border:1px solid #3a3a40}
+.side-card h4{margin:0 0 6px;font-size:16px}
+.side-card .d{display:inline-block;font-size:11px;font-weight:800;padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.side-card.w .d{background:#e5e0f5;color:#5d4aa8}.side-card.b .d{background:#2a0c18;color:var(--black)}
+.farewell{font-family:var(--serif);text-align:center;font-size:18px;margin:20px 0 0}
+
+/* warning */
+.warn{border:1px solid rgba(224,138,144,.45);background:linear-gradient(180deg,rgba(110,20,24,.28),rgba(110,20,24,.08));border-radius:18px;padding:16px 18px}
+.warn h3{margin:0 0 8px;color:#ffb0b4;font-size:17px}
+.warn .chip{background:rgba(255,90,95,.1);color:#f4d9db;border:1px solid rgba(224,138,144,.4)}
+
+/* people */
+.dist{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:8px 0 6px;border:1px solid var(--line)}
+.dist i{display:block;height:100%}
+.dist-l{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--sub)}
+.dist-l span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c)}
+.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 8px;margin:10px 0 0}
+.filters::-webkit-scrollbar{display:none}
+.fchip{appearance:none;flex:0 0 auto;border:1px solid var(--line2);background:transparent;color:var(--sub);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.fchip.on{background:var(--paper);color:#111;border-color:var(--paper);font-weight:700}
+.fchip .n{opacity:.6;margin-left:3px;font-size:11px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:6px}
+.pc{appearance:none;padding:0;border:1px solid var(--line);background:var(--panel);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;position:relative;display:block}
+.pc img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1d22}
+.pc .ov{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85) 55%)}
+.pc .nm{font-weight:800;font-size:15px;color:#fff;line-height:1.3}
+.pc .st{font-size:11px;color:#cfcbc3;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.side-badge{position:absolute;top:8px;left:8px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;backdrop-filter:blur(4px)}
+.sb-순수{background:rgba(244,242,236,.92);color:#111}
+.sb-타락{background:rgba(0,0,0,.85);color:#f4f2ec;border:1px solid #555}
+.sb-중립{background:rgba(90,88,82,.9);color:#f4f2ec}
+.sb-빌런{background:rgba(110,20,24,.95);color:#f4f2ec}
+
+/* sheet */
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:700px){.sheet-bg{align-items:center}}
+.sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:22px 22px 0 0;animation:up .3s ease}
+@media (min-width:700px){.sheet{border-radius:22px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sheet-top{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:16px}
+.sheet-top img{width:130px;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.sheet h3{margin:0;font-size:22px}
+.sheet .seat{color:var(--gold);font-size:13px;margin:4px 0 8px;line-height:1.5}
+.sheet .bd{padding:0 16px 16px;display:grid;gap:10px}
+.kv{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7}
+.kv small{display:block;font-size:10.5px;letter-spacing:.18em;color:var(--dim);font-weight:700}
+details.wk{border:1px solid rgba(224,138,144,.4);border-radius:12px;padding:10px 12px;background:rgba(110,20,24,.12)}
+details.wk summary{cursor:pointer;color:#e08a90;font-size:13px;font-weight:700}
+.sheet .x{position:sticky;top:0;float:right;margin:10px 10px 0 0;appearance:none;border:0;background:var(--panel2);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;z-index:2}
+
+/* orgs */
+.org-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+.org-tabs::-webkit-scrollbar{display:none}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.org{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.org h4{margin:0;font-size:16px}
+.org .d{font-size:13px;color:#d6d2ca;line-height:1.6}
+.org .bl{font-size:12px;color:var(--sub);display:flex;gap:6px}
+.org .bl svg{flex:0 0 14px;margin-top:4px}
+.mem{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.mem button{appearance:none;cursor:pointer;font-size:11.5px;border-radius:99px;padding:2px 9px;background:transparent}
+
+/* ledger mock */
+.ledger{border-radius:22px;padding:12px;background:#3b3b44;display:flex;flex-direction:column;gap:10px}
+.lg-bar{display:flex;align-items:center;gap:10px;background:#474752;border:1px solid #5a5a66;border-radius:16px;padding:12px}
+.lg-bar .ic{width:42px;height:42px;border-radius:12px;background:#fff;color:#111;display:grid;place-items:center;font-size:10px;font-weight:900}
+.lg-bar .nm{font-weight:700}
+.lg-bar .jb{font-size:12px;color:#b4b4c2}
+.lg-bar .tg{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:99px;background:#c9c4e0;color:#0b0b12}
+.lg-tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;background:#474752;border:1px solid #5a5a66;border-radius:16px;padding:4px}
+.lg-tabs button{appearance:none;border:0;background:transparent;color:#b4b4c2;border-radius:11px;padding:7px 0 5px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.lg-tabs button.on{background:rgba(201,196,224,.2);color:#c9c4e0}
+.lg-tabs svg{width:17px;height:17px}
+.lg-panel{background:#474752;border:1px solid #5a5a66;border-radius:16px;padding:14px;min-height:96px}
+.lg-panel h5{margin:0 0 6px;font-size:14px;color:#f0f0f5}
+.lg-panel .chips .chip{background:rgba(201,196,224,.14);color:#e7e5f2;border:1px solid rgba(201,196,224,.35)}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.scr{border-radius:16px;overflow:hidden;font-size:12.5px}
+.scr-cap{font-size:12px;color:var(--sub);margin:6px 2px 0}
+
+/* commands */
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.cmd{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;position:relative}
+.cmd:hover{border-color:var(--line2)}
+.cmd b{font-size:14px}
+.cmd code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--black);border:1px solid rgba(255,61,139,.4);border-radius:6px;padding:0 6px;margin-left:6px}
+.cmd div{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.55}
+.cmd .cp{position:absolute;top:10px;right:12px;font-size:10.5px;color:var(--dim)}
+.cmd.done .cp{color:var(--good)}
+
+.note-card{display:flex;gap:12px;align-items:flex-start}
+.note-card .ni{font-size:22px;line-height:1.2}
+.models{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.models span{border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.comment{font-family:var(--serif);font-size:15.5px;line-height:1.95}
+footer{text-align:center;color:var(--dim);font-size:12px;padding:50px 16px 60px}
+
 /* preview */
-#preview{padding:22px 16px 60px}
-h2.pv{font-size:21px;margin:8px 0 12px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px}
-#total{color:#ece9e2;font-size:14px;margin-bottom:6px}
-#total b{font-size:17px}
-.note{color:#9c9890;font-size:13px;line-height:1.7;margin:0 0 14px}
-.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:13px;line-height:1.6}
-.legend b{font-family:ui-monospace,Consolas,monospace;color:#f4f2ec}
-.legend .ad{color:#e08a90}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
-.bar input[type=search]{flex:1 1 200px;min-width:0;background:#17171b;border:1px solid #2a2a30;border-radius:10px;color:#ece9e2;font:inherit;padding:9px 12px}
-.adult{display:flex;align-items:center;gap:7px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;user-select:none}
+#preview{padding-top:22px;padding-bottom:60px}
+.total{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 10px}
+.total b{font-size:20px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin:0 0 12px}
+.legend div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.45;color:#d6d2ca}
+.legend code{font-family:ui-monospace,Consolas,monospace;font-weight:800;color:#fff;margin-right:6px}
+.legend .ad code,.legend .ad{color:#ff9fa3}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.bar input[type=search]{flex:1 1 180px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;padding:8px 12px}
+.adult{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13.5px;user-select:none}
 .adult input{accent-color:#6e1418;width:16px;height:16px;margin:0}
-.grp{margin:0 0 14px}
-.grp-t{font-size:13px;color:#9c9890;font-weight:700;margin:0 0 8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
-.th{appearance:none;padding:0;border:2px solid transparent;border-radius:10px;background:#17171b;color:inherit;font:inherit;cursor:pointer;overflow:hidden;text-align:center}
-.th img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1d22}
-.th span{display:block;font-size:12px;padding:5px 2px 6px;line-height:1.3}
-.th[aria-pressed="true"]{border-color:#f4f2ec}
-.th:hover img{filter:brightness(1.08)}
-#stage{scroll-margin-top:66px;background:#17171b;border:1px solid #2a2a30;border-radius:14px;padding:16px;margin:4px 0 22px}
-.st-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 4px}
-.st-h b{font-size:20px;font-weight:800}
-.st-h code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:#26262c;border-radius:6px;padding:2px 7px;color:#f4f2ec}
-.st-r{color:#9c9890;font-size:13px;margin:0 0 12px}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.shot{margin:0;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.strip::-webkit-scrollbar{height:6px}.strip::-webkit-scrollbar-thumb{background:#3a3a42;border-radius:9px}
+.th{appearance:none;flex:0 0 92px;scroll-snap-align:start;padding:0;border:2px solid transparent;border-radius:12px;background:var(--panel);cursor:pointer;overflow:hidden;text-align:center}
+.th img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#1d1d22}
+.th span{display:block;font-size:12px;padding:4px 2px 5px;line-height:1.3}
+.th span small{display:block;color:var(--sub);font-size:10.5px}
+.th[aria-pressed="true"]{border-color:#fff}
+.strip-wrap{position:relative}
+.strip-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;appearance:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:rgba(20,20,24,.9);cursor:pointer;display:none}
+@media (hover:hover) and (min-width:700px){.strip-nav{display:block}}
+.strip-nav.l{left:-10px}.strip-nav.r{right:-10px}
+#stage{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:6px 0 0}
+.st-h{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.st-h img{width:56px;height:75px;object-fit:cover;border-radius:10px}
+.st-h h3{margin:0;font-size:20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.st-h code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#26262c;border-radius:6px;padding:1px 7px;color:#f4f2ec;font-weight:400}
+.st-h .r{color:var(--sub);font-size:13px;line-height:1.5}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+@media (max-width:420px){.shots{grid-template-columns:1fr 1fr}}
+.shot{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .shot button{appearance:none;display:block;width:100%;padding:0;border:0;background:#1d1d22;cursor:zoom-in}
-.shot img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
-.shot figcaption{padding:8px 10px 10px;font-size:12.5px;line-height:1.55;color:#c9c5bd}
-.shot figcaption b{font-family:ui-monospace,Consolas,monospace;color:#f4f2ec;margin-right:6px}
-.shot.locked{display:flex;flex-direction:column}
-.lock{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#9c9890;font-size:13px;line-height:1.6;background:repeating-linear-gradient(45deg,#16161a 0 10px,#1b1b20 10px 20px)}
-.empty{color:#9c9890;font-size:14px;text-align:center;padding:26px 0}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.shot img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.shot figcaption{padding:8px 10px 10px;font-size:12px;line-height:1.5;color:#c9c5bd}
+.shot figcaption code{font-family:ui-monospace,Consolas,monospace;color:#fff;font-weight:800;margin-right:6px}
+.lock{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;color:var(--sub);font-size:12.5px;line-height:1.6;background:repeating-linear-gradient(45deg,#16161a 0 10px,#1b1b20 10px 20px)}
+.empty{color:var(--sub);font-size:14px;padding:16px 4px}
+.lb{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lb img{max-width:100%;max-height:calc(100vh - 70px);width:auto;height:auto;border-radius:8px}
-.lb p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;color:#ece9e2;font-size:13px}
-@media (max-width:420px){.tab{padding:6px 11px;font-size:13px}.brand{font-size:15px}.shots{grid-template-columns:1fr 1fr}}
+.lb p{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:13px}
+@media (max-width:460px){.stats{grid-template-columns:repeat(2,1fr)}.sh h2{font-size:23px}.manifesto{font-size:17.5px}.tab{padding:6px 11px;font-size:13px}.brand span{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in">
-  <div class="brand"><span></span>블랙앤화이트</div>
-  <button class="tab" id="t-intro" role="tab" aria-selected="true" aria-controls="intro">소개</button>
-  <button class="tab" id="t-preview" role="tab" aria-selected="false" aria-controls="preview">이미지 미리보기</button>
-</div></header>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><div class="logo">B&amp;W</div><span>블랙앤화이트</span></div>
+    <button class="tab" id="t-intro" role="tab" aria-selected="true">소개</button>
+    <button class="tab" id="t-preview" role="tab" aria-selected="false">이미지 미리보기</button>
+  </div>
+  <nav class="subnav" id="subnav">
+    <a href="#s-world">세계</a><a href="#s-ladder">두 사다리</a><a href="#s-you">당신</a><a href="#s-sys">판정·성장</a><a href="#s-bw">흑과 백</a><a href="#s-warn">주의</a><a href="#s-people">인물</a><a href="#s-orgs">회사·조직</a><a href="#s-ledger">기록장</a><a href="#s-cmd">명령어</a><a href="#s-info">정보</a>
+  </nav>
+</header>
 
 <main>
-<section id="intro" class="wrap" role="tabpanel" aria-labelledby="t-intro">
-<div style="width:100%;box-sizing:border-box;background:#0e0e10;color:#ece9e2;font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:15px;padding:0 0 40px">
-<img src="img/bw_title.webp" alt="블랙앤화이트" style="display:block;width:100%;height:auto;aspect-ratio:1000/600;object-fit:cover">
-<div style="padding:28px 18px 0">
-<p style="margin:0 0 12px;line-height:1.8;font-size:18px">이곳은 <b>K국</b>.</p>
-<p style="margin:0 0 12px;line-height:1.8;">우리의 현대와 닮았지만, 욕망에 조금 더 솔직한 <b>가상의 또 다른 지구</b>입니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;">텔레비전을 켜면 성인 방송이 흘러나오고, 백화점 1층에는 성인용품 숍이 당당히 자리를 잡고 있습니다. 사람들은 욕망을 숨기지 않고, 거리낌도 없습니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;">그런 세계이기에, 연예계는 더 깊이 욕망에 잠겨 있습니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;">그리고 당신은 이런 세상의 연예계에 이제 막 발을 들인 신입입니다.</p>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">어느 쪽 사다리로 올라가시겠어요?</h2>
-<img src="img/bw_ladder.webp" alt="" style="display:block;width:100%;height:auto;aspect-ratio:1000/700;object-fit:cover;border-radius:10px;margin:0 0 18px">
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px"><div style="flex:1 1 260px;background:#000;color:#f4f2ec;border:1px solid #3a3a40;border-radius:12px;padding:16px 18px"><div style="font-size:17px;font-weight:800;margin-bottom:8px">검은 사다리 · 타락</div><div style="line-height:1.8">몸과 호의, 비밀을 값으로 치르고 빠르게 올라갑니다.<br>문이 먼저 열리고, 조명이 먼저 켜집니다.<br>다만 그 박수는 크고, 짧습니다.</div></div><div style="flex:1 1 260px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;border-radius:12px;padding:16px 18px"><div style="font-size:17px;font-weight:800;margin-bottom:8px">흰 사다리 · 순수</div><div style="line-height:1.8">유혹을 거절하고 재능과 노력으로 올라갑니다.<br>길은 지독하게 느립니다.<br>대신 한번 받은 사랑은 오래도록 이어집니다.</div></div></div>
-<p style="margin:0 0 12px;line-height:1.8;">재미있게도, 이런 세상인데도 사람들은 흰 사다리를 타고 올라온 이에게 더 크게 환호합니다. 실수를 하더라도 너그럽게 넘어가 주거나, 조금 내려앉는 정도로 그치지요.</p>
-<p style="margin:0 0 12px;line-height:1.8;">하지만 검은 사다리로 빠르게 올라왔다면 늘 조심해야 하고, 어쩌면 자신을 더 깊이 밀어 넣어야 할지도 모릅니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;"><b>추락은 올라간 속도보다 빠르니까요.</b></p>
-<hr style="border:none;border-top:1px solid #2a2a30;margin:36px 0 0">
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">당신에 대하여</h2>
-<img src="img/ch_01.webp" alt="" style="display:block;width:100%;height:auto;aspect-ratio:1000/500;object-fit:cover;border-radius:10px;margin:0 0 18px">
-<p style="margin:0 0 12px;line-height:1.8;">당신은 이제 막 K국 연예계에 발을 들인 신입입니다. 아래 여덟 분야 가운데 하나를 골라, 그곳에서 당신의 재능을 펼쳐 보세요.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px"><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">🎬 배우</div><div style="font-size:13px;color:#9c9890;line-height:1.6">오디션과 촬영장, 그리고 대본 밖의 술자리. 첫 목표는 이름 있는 배역입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">🎤 가수·아이돌</div><div style="font-size:13px;color:#9c9890;line-height:1.6">데뷔조, 컴백, 1위, 그리고 회장실 층 엘리베이터. 첫 목표는 데뷔입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">🎙️ 방송인</div><div style="font-size:13px;color:#9c9890;line-height:1.6">고정 자리 하나를 두고 벌이는 웃는 얼굴의 전쟁. 첫 목표는 고정 프로그램 하나입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">📋 매니저</div><div style="font-size:13px;color:#9c9890;line-height:1.6">담당 연예인의 스케줄과 비밀이 당신 손에 있습니다. 첫 목표는 담당 아티스트의 첫 고정 스케줄입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">📸 모델</div><div style="font-size:13px;color:#9c9890;line-height:1.6">런웨이와 앰버서더, 그리고 체중계. 첫 목표는 브랜드 메인 모델 한 번입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">🎥 제작진(PD·작가)</div><div style="font-size:13px;color:#9c9890;line-height:1.6">캐스팅 권한이라는 가장 위험한 장난감. 첫 목표는 내 이름이 걸린 첫 작품입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">📱 크리에이터</div><div style="font-size:13px;color:#9c9890;line-height:1.6">방송국 없이 조회수 하나로 크는 채널. 첫 목표는 구독자 10만 또는 첫 협찬입니다.</div></div><div style="flex:1 1 250px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:11px 14px"><div style="font-weight:700;margin-bottom:3px">📰 기자</div><div style="font-size:13px;color:#9c9890;line-height:1.6">남의 커리어를 올리고 끝내기도 하는 기사의 주인. 첫 목표는 첫 단독 기사입니다.</div></div></div>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><div style="font-weight:800;font-size:16px;margin-bottom:8px">자질</div><p style="margin:0 0 12px;line-height:1.8;margin:0">처음에 당신을 소개하면, 그 이야기에서 <b>강점 두 개와 약점 두 개</b>를 뽑아 자질로 삼습니다. 자질은 끝까지 사라지지 않습니다. 강점만 적어도 괜찮습니다. 약점은 당신의 설정 속에서 찾아 채워 넣습니다.</p></div>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><div style="font-weight:800;font-size:16px;margin-bottom:8px">판정</div><p style="margin:0 0 12px;line-height:1.8;">오디션, 무대, 촬영, 협상, 스캔들 대응처럼 결과가 갈리는 순간에는 <b>주사위 세 개</b>를 굴립니다. 결과는 <b>실패 · 소 · 중 · 대</b> 네 가지로 나뉘고, 판정 카드가 먼저 떠오릅니다. 눌러서 열어 보세요.</p><p style="margin:0 0 12px;line-height:1.8;">그 장면과 관련 있는 강점은 결과를 좋은 쪽으로, 약점은 나쁜 쪽으로 바꿉니다. 이야기 속에서 얻은 호재와 악재도 마찬가지입니다.</p><p style="margin:0 0 12px;line-height:1.8;margin:0">판정 결과는 그대로 장면에 녹아듭니다. 대중의 눈에 보이는 결과라면 인기도가 조금, 적당히, 혹은 크게 오르내립니다. 크게 성공하면 호재가, 실패하면 악재가 남기도 하고, 크게 화제가 되면 타이틀이 붙습니다.</p></div>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><div style="font-weight:800;font-size:16px;margin-bottom:8px">인기도 · 타이틀 · 변수</div><p style="margin:0 0 12px;line-height:1.8;"><b>인기도</b>는 F 등급에서 출발하며, 경력과 배경에 따라 시작점이 조금 달라집니다. 공개된 결과로만 움직입니다.</p><p style="margin:0 0 12px;line-height:1.8;"><b>타이틀</b>은 당신의 평판입니다. 좋은 이름도, 달갑지 않은 이름도 붙을 수 있습니다.</p><p style="margin:0 0 12px;line-height:1.8;margin:0"><b>변수</b>는 이야기 속에서 생긴 호재와 악재입니다. 최대 네 칸까지 쌓이고, 쓰이거나 터지면 사라집니다. 칸이 가득 차면 오래된 것부터 밀려납니다.</p></div>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">블랙앤화이트<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">순수와 타락</span></h2>
-<p style="margin:0 0 12px;line-height:1.8;">흑과 백은 검은 끝에서 흰 끝까지 이어진 하나의 저울입니다. 처음에는 당신의 배경과 시작 방식에 따라 가운데 근처 어딘가에서 출발하고, 오직 <b>당신의 선택</b>으로만 움직입니다.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 14px"><div style="flex:1 1 260px;background:#f4f2ec;color:#111;border-radius:12px;padding:16px 18px;line-height:1.8"><div style="font-size:16px;font-weight:800;margin-bottom:6px">순수하게 해낸다면</div>거래나 접대 없이 무언가를 해내면 흰 쪽으로 기웁니다. 해낸 일이 클수록 더 크게 움직입니다.<br>흰 쪽 사람들은 저마다의 방식으로 당신을 돕고, ‘국민 ○○’ 같은 이름에도 손이 닿기 시작합니다. 다만 검은 쪽은 당신을 유혹하거나 발목을 잡으려 들지도 모릅니다.</div><div style="flex:1 1 260px;background:#000;color:#f4f2ec;border:1px solid #3a3a40;border-radius:12px;padding:16px 18px;line-height:1.8"><div style="font-size:16px;font-weight:800;margin-bottom:6px">검은 것에 발을 들인다면</div>거래와 접대, 스폰서를 받아들이면 검은 쪽으로 기웁니다. 작은 타협은 조금, 완전한 거래는 크게 움직입니다.<br>검은 쪽에서는 제안이 더 자주 오고, 문도 빨리 열립니다. 거래로 산 호재가 곧바로 붙지만, 그 대가로 내준 것도 악재로 남아 언젠가 터질 수 있습니다.</div></div>
-<div style="display:flex;border-radius:8px;overflow:hidden;font-size:12px;text-align:center;margin:0 0 8px"><div style="flex:1;padding:7px 0;background:#000;color:#f4f2ec">타락</div><div style="flex:1;padding:7px 0;background:#3b3a37;color:#f4f2ec">물듦</div><div style="flex:1;padding:7px 0;background:#7a7872;color:#f4f2ec">회색</div><div style="flex:1;padding:7px 0;background:#c9c6bd;color:#111">결백</div><div style="flex:1;padding:7px 0;background:#f4f2ec;color:#111">순백</div></div>
-<p style="margin:0 0 12px;line-height:1.8;font-size:13px;color:#9c9890">어느 쪽에 서 있는지는 기록장의 색으로도 드러납니다. 인물들의 계열도 기본 성향일 뿐, 정해진 운명은 아닙니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;text-align:center;font-size:17px;margin:30px 0 0"><b>이런 연예계에서, 당신이 부디 오래도록 살아남기를.</b></p>
-<div style="background:#1a0f10;border:2px solid #b8323a;border-radius:14px;padding:18px 18px 14px;margin:44px 0 0"><div style="font-size:20px;font-weight:800;margin-bottom:10px">⚠ 주의</div><p style="margin:0 0 12px;line-height:1.8;">이 작품의 배경은 가상이며, 자극적인 전개를 위해 아래 소재를 사용했습니다. 불편할 수 있는 요소가 있으니 주의해 주세요.</p><div style="margin:0 0 12px"><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">접대·스폰서 등 유혹 요소</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">강압</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">협박·폭로·조작 영상</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">(가상 세계관의) 스타를 닮은 19금 창작</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">BDSM 요소</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">관음·노출</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#2a1517;color:#f4d9db;border:1px solid #6b2a2f;margin:0 4px 4px 0">사채 등 생활고</span></div><p style="margin:0 0 12px;line-height:1.8;font-size:13px;color:#9c9890;margin:0 0 4px">이 박스에는 스포일러가 없습니다.</p><p style="margin:0 0 12px;line-height:1.8;font-size:13px;margin:0">인물마다 주의 요소가 따로 있습니다. 각 인물 카드 아래의 <b>⚠ 주의 키워드</b>를 눌러 따로 확인해 주세요. 경험 유무도 포함해서 표시됩니다.</p></div>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">인물 소개<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">총 39명</span></h2>
-<p style="margin:0 0 12px;line-height:1.8;">우리의 현대와 아주 비슷하고, 같은 지역명까지 가진 가상의 멀티버스입니다. 이곳에서 당신은 많은 인물과 다양하게 엮이게 됩니다.</p>
-<p style="margin:0 0 12px;line-height:1.8;">인물들은 기본적으로 모두 양성애자 혹은 범성애자입니다. 다만 그 안에서도 저마다 더 끌리는 쪽이 있다고 봐 주시면 됩니다. 카드의 <b>이성 선호 · 동성 선호 · 모두 선호</b>가 그 표시입니다.</p>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><div style="margin-bottom:8px">남자 22명 · 여자 17명</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수 11명</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락 12명</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립 14명</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#6e1418;color:#f4f2ec;border:1px solid #6e1418;margin:0 4px 4px 0">빌런 2명</span></div>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">권력<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">5명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/dkh_int.webp" alt="독고한" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">독고한</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">50세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마카룽 엔터 회장</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">은발 섞인 올백에 금테 안경, 늘 웃는 실눈의 중후한 미중년. 182cm의 관리된 어깨.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마카룽 엔터를 K국 1위로 키운 회장. 장학재단까지 세운 업계의 &#x27;아버지&#x27;.</div><div style="font-size:12px;color:#9c9890">평판 · 업계 아버지 · 데뷔조 거래설</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">지배 · 수집 · 거래 요구<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/psr_int.webp" alt="피세라" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">피세라</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">38세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">몽블란 대표</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">왼쪽이 더 긴 버건디 비대칭 단발, 금빛 고양이 눈에 붉은 립. 172cm 글래머.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">연습생 출신으로 몽블란을 세운 걸크러시 대표. 성과로만 사람을 잰다.</div><div style="font-size:12px;color:#9c9890">평판 · 혁신가 · 빼가기 선수</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">NTR(남의 파트너 뺏기) · 노출<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/hbtk_int.webp" alt="황보태경" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">황보태경</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">38세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">PRALINA 그룹 장남·부회장</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">7:3으로 단정히 빗은 흑발, 매서운 삼백안과 굵은 눈썹. 185cm 각진 턱의 미중년.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">PRALINA 그룹 장남이자 부회장. 근엄한 차기 회장 후보.</div><div style="font-size:12px;color:#9c9890">평판 · 근엄한 후계자 · 아버지 그늘</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">숨겨진 복종 · 폭력성<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/hbsr_int.webp" alt="황보서린" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">황보서린</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">33세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">PRALINA 차녀·문화재단 이사장·OTTEX 담당</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">가슴 아래까지 내려오는 백금발 웨이브, 나른한 연보라 눈과 눈물점. 175cm 장신의 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">PRALINA 차녀, 문화재단 이사장이자 OTTEX 담당. 우아한 예술 후원자.</div><div style="font-size:12px;color:#9c9890">평판 · 우아한 후원자 · 젊은 남자 소문</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">연하 조련 · 스폰서<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/ejh_int.webp" alt="은재하" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">은재하</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">28세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">PRALINA 혼외자·투자사 대표</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">반묶음한 은회색 장발에 청회색 눈, 검은 장갑. 188cm의 날렵한 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">PRALINA 회장의 혼외자. 젠틀한 투자사 대표로 업계에 돈을 대고 다닌다.</div><div style="font-size:12px;color:#9c9890">평판 · 젠틀한 큰손 · 출생 꼬리표</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">지배 · 계약 플레이<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">스타·라이벌<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">7명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/shn_int.webp" alt="소하늘" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">소하늘</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">27세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">티라미주 톱배우 &#x27;국민여동생&#x27;</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">허리까지 오는 밝은 밤색 생머리에 히메컷, 보조개 진 동그란 얼굴. 160cm의 청순한 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">티라미주 톱배우, 별명 &#x27;국민여동생&#x27;. 팬레터를 전부 읽는다는 미담의 주인공.</div><div style="font-size:12px;color:#9c9890">평판 · 국민여동생 · 미담 제조기</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">거울 · 노출 · 접대 과거<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/kyj_int.webp" alt="감유진" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">감유진</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">29세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">티라미주 매니저·소하늘 전담</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">뻗친 흑발 숏 울프컷에 검은 뿔테, 늘 내리깐 눈. 168cm 슬렌더의 쿨한 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">소하늘 전담 매니저. 표정 하나 없이 모든 걸 막아 내는 철벽.</div><div style="font-size:12px;color:#9c9890">평판 · 철벽 매니저 · 말 안 통함</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">결박(묶는 쪽)<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/dg_int.webp" alt="도건" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">도건</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">29세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">티라미주 연기파 배우</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">짧게 쳐 올린 흑발, 짙은 눈썹 아래 호박색 눈과 눈썹 흉터. 190cm 근육질 상남자.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">티라미주의 연기파 배우. 무심하고 거칠지만 스태프 이름은 다 외운다.</div><div style="font-size:12px;color:#9c9890">평판 · 연기 괴물 · 상남자</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">땀 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/adr_int.webp" alt="어도린" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">어도린</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">23세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마카룽 보이그룹 BLUEN 센터 RIN</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">민트 브릿지를 넣은 은백발 펌, 처진 연청안과 눈물점. 179cm의 섬세한 미소년상.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마카룽 보이그룹 BLUEN 센터 RIN. 무결한 무대로 유명한 이 시대의 얼굴.</div><div style="font-size:12px;color:#9c9890">평판 · 무결한 센터 · 스캔들 0</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">리드 받는 쪽 · 칭찬 페티쉬 · 자기파괴<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/jsa_int.webp" alt="진새아" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">진새아</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">24세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마카룽 걸그룹 VERMIL 리더</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">레드 브릿지 흑발 하이 포니테일, 붉은 눈과 송곳니. 170cm 복근 선명한 댄서 체형.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마카룽 걸그룹 VERMIL 리더. 멤버를 엄마처럼 챙기는 카리스마.</div><div style="font-size:12px;color:#9c9890">평판 · 엄마 리더 · 걸크러시</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">지배 · 결박<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/sto_int.webp" alt="석태오" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">석태오</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">25세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">몽블란 모델 겸 FOZ 크리에이터</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">목덜미까지 오는 금발 울프, 웃는 녹안과 주근깨, 혀 피어싱. 186cm 몸짱.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">몽블란 모델 겸 FOZ 브이로거. 뭐든 다 찍어 올리는 해맑은 인싸.</div><div style="font-size:12px;color:#9c9890">평판 · 해맑은 몸짱 · 조회수 중독</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">노출 · 19금 방송<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/chn_int.webp" alt="채하늬" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">채하늬</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">21세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마카룽 VERMIL 동생 그룹 데뷔조 후보 연습생</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">정수리 아호게가 선 체리레드 단발, 동그란 호박색 눈과 볼 홍조. 158cm 상큼한 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마카룽 VERMIL 동생 그룹 데뷔조 후보 연습생. 해맑은 노력파 막내.</div><div style="font-size:12px;color:#9c9890">평판 · 데뷔조 유망주 · 보컬 재능</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">초커·소유 표시(리드 받는 쪽)<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">제작·방송<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">5명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/ojs_int.webp" alt="오지솔" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">오지솔</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">37세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">HYENO 스타 예능 PD</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">코랄 핑크 숏 보브에 거꾸로 쓴 캡, 졸린 눈과 장난스러운 입꼬리. 165cm 글래머.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">HYENO 스타 예능 PD. 무명에게 기회를 주는 쿨한 사람이라는 평.</div><div style="font-size:12px;color:#9c9890">평판 · 시청률 마녀 · 악마의 편집</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">관음 · 19금 리얼리티<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/ksh_int.webp" alt="국시혁" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">국시혁</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">36세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">EAGLO 드라마 PD</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">단정한 옆 가르마 흑갈색 머리에 은테 안경, 가늘고 긴 홑꺼풀 눈. 179cm 마른 지성미.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">EAGLO 드라마 PD. 완성도 하나로 버텨 온 원칙주의 장인.</div><div style="font-size:12px;color:#9c9890">평판 · 원칙주의 장인 · 깐깐함</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">제복 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/neg_int.webp" alt="나은결" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">나은결</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">33세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">OTTEX 메인 작가</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">대충 묶은 먹색 긴 머리, 다크서클 진 회색 눈에 헐렁한 카디건. 158cm의 무기력한 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">OTTEX 메인 작가. 얼굴을 안 비추는 은둔형 천재.</div><div style="font-size:12px;color:#9c9890">평판 · 은둔 천재 · 막장 장인</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">더티 토크<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/tj_int.webp" alt="탁준" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">탁준</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">35세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">카스벨라 국민 MC</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">쉼표 머리 갈색 머리, 둥근 강아지 눈과 덧니. 180cm 탄탄한 훈남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">카스벨라 국민 MC. 19금 드립으로 판을 데우는 사람. 이혼하면서 전 재산을 거의 내준 일로 더 사랑받았다.</div><div style="font-size:12px;color:#9c9890">평판 · 국민 MC · 드립왕 · 쿨한 이혼</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">보이스 페티쉬 · 19금 농담<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/ryk_int.webp" alt="류겸" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">류겸</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">36세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">카스벨라 매니지먼트 실장</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">애쉬블루 투블럭 올백, 올라간 여우 눈과 눈 밑 점, 스리피스 정장. 183cm 능글 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">카스벨라 매니지먼트 실장. 무슨 일이든 &#x27;해결해 드리는&#x27; 사람.</div><div style="font-size:12px;color:#9c9890">평판 · 싹싹한 해결사 · 브로커</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">정장·넥타이 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">언론·여론<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">4명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/bsc_int.webp" alt="변상철" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">변상철</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">45세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">VIPEN 대표 기자</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">흰머리 섞인 스포츠머리, 작은 눈과 수염 자국, 담배. 175cm 넉살 좋은 중년.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">VIPEN 대표 기자. 동네 아저씨 같지만 손에 든 사진이 곧 권력.</div><div style="font-size:12px;color:#9c9890">평판 · 연예계 저승사자</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">관찰·기록 · 스캔들 사진 협박<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/pbr_int.webp" alt="편보라" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">편보라</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">29세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">VIPEN 파파라치</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">한쪽 눈을 덮는 보라색 긴 단발, 목에 건 카메라와 코 피어싱. 163cm 마른 체형.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">VIPEN 파파라치. 말없이 렌즈 뒤에만 있는 사람.</div><div style="font-size:12px;color:#9c9890">평판 · 그림자 · 찍히면 끝</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">관음 · 집착<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/hdh_int.webp" alt="한도해" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">한도해</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">33세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">ROBIX 탐사 기자</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">부스스한 다크브라운 앞머리에 둥근 안경, 걷어 올린 셔츠 소매. 181cm 다정한 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">ROBIX 탐사 기자. 피해자 편에 서는 정의파로 통한다.</div><div style="font-size:12px;color:#9c9890">평판 · 정론 기자 · 쓰면 확정</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">손·안경 페티쉬 · 집요함<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/kmj_int.webp" alt="기민재" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">기민재</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">28세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">JACKAN 폭로 채널 운영자</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">검정·형광 초록 투톤 언더컷, 노란 삼백안에 턱까지 내린 마스크. 181cm 날 선 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">JACKAN 폭로 채널 운영자. 사이다 정의를 파는 사이버 렉카.</div><div style="font-size:12px;color:#9c9890">평판 · 사이다 렉카 · 고소 단골</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">굴욕(리드 받는 쪽)<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">곁·팬<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">8명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/kmr_int.webp" alt="금미란" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">금미란</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">49세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">슈드림 대표</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">와인색 웨이브 단발, 웃는 눈매와 진한 립, 빈티지 무대풍 옷. 167cm 풍만한 미중년.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">왕년 톱스타, 지금은 망하기 직전 슈드림 대표. 정 많은 큰언니.</div><div style="font-size:12px;color:#9c9890">평판 · 왕년의 디바 · 큰언니</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">보이스 페티쉬(노랫소리)<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/btm_int.webp" alt="반태민" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">반태민</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">35세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">슈드림 트레이너 겸 실장</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">주황 탈색 곱슬 펌, 동그란 눈과 까불거리는 웃음, 무릎 보호대. 180cm 근육질.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">슈드림 트레이너 겸 실장. 부상으로 은퇴한 천재 댄서 출신.</div><div style="font-size:12px;color:#9c9890">평판 · 분위기 메이커 · 실력 트레이너</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">다리·발 페티쉬 · 봉사<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/jkkh_int.webp" alt="제갈경훈" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">제갈경훈</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">43세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마들린 연기파 배우</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">오른쪽 앞에 흰 새치가 낀 넘긴 흑발, 깊게 처진 눈과 결혼반지. 184cm 묵직한 미중년.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마들린 연기파 배우. 엄격한 연기 선생이자 사별한 아내를 여전히 기억하는 사람.</div><div style="font-size:12px;color:#9c9890">평판 · 연기의 신 · 거래 0</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">손·촉감 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/swhr_int.webp" alt="선우하린" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">선우하린</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">32세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">마들린 메소드 여배우</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">허리까지 오는 칠흑 생머리, 갈색·회색 오드아이의 몽롱한 눈. 169cm 슬렌더 미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">마들린 메소드 여배우. 배역에 통째로 들어가는 연기파.</div><div style="font-size:12px;color:#9c9890">평판 · 메소드 장인 · 4차원</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">역할극<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/eds_int.webp" alt="음다솜" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">음다솜</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">24세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">홈마 겸 제보자·대학원생</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">핑크브라운 양갈래, 동그란 큰 눈과 볼 주근깨, 대포 카메라. 155cm 아담한 볼륨.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">대학원생이자 유명 홈마. 팬덤을 묶는 착하고 성실한 아이.</div><div style="font-size:12px;color:#9c9890">평판 · 착한 홈마 · 제보 루트</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">최애 소지품 페티쉬 · 집착<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/bsw_int.webp" alt="방석우" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">방석우</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">39세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">큰손 후원자·사업가</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">볼륨 있게 넘긴 리젠트, 웃는 눈매와 짧은 수염, 명품 시계. 178cm 호탕한 미중년.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">큰손 후원자 사업가. 무명 시절부터 통 크게 밀어주는 아저씨.</div><div style="font-size:12px;color:#9c9890">평판 · 통 큰 키다리 아저씨</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">코스튬 역할극 · 스폰서<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/myn_int.webp" alt="민유나" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">민유나</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">27세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">익명 19금 웹소설 작가 &#x27;달밤&#x27;·낮엔 은행원</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">단정히 말아 올린 애쉬브라운 로우 번, 가늘게 웃는 눈과 블루라이트 안경. 163cm 슬렌더.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">낮에는 모범 은행원. 밤의 정체는 아무도 모른다.</div><div style="font-size:12px;color:#9c9890">평판 · 모범 은행원 · (익명 작가 &#x27;달밤&#x27;은 19금 웹소설 1위)</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">망상 · (가상의)실존 스타를 닮은 19금 창작<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/nkh_int.webp" alt="남궁현" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">남궁현</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">27세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">영상 편집 프리랜서·짜깁기 영상 업자 &#x27;MIRROR&#x27;</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">눈까지 덮는 부스스한 흑발, 다크서클 진 회색 눈, 후드와 이어폰. 182cm 창백한 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">조용하고 성실한 프리랜서 영상 편집자.</div><div style="font-size:12px;color:#9c9890">평판 · 편집 실력 최상급 · 조용함</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">관음 · 통제<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">산업·접대<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">3명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/elo_int.webp" alt="엘로디 바셰" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">엘로디 바셰</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">34세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 MERINGUA 크리에이티브 디렉터 Élodie Vacher(엘로디 바셰)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">귀가 드러나는 백금 픽시컷, 날카로운 아이스블루 눈과 주근깨. 178cm 모델 출신 장신.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 명품 하우스 MERINGUA의 크리에이티브 디렉터. 무명을 단번에 알아보는 눈. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 냉정한 미학자 · 뮤즈 사냥꾼</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">레이스·원단 페티쉬 · 지배<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/smjh_int.webp" alt="서문진혁" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">서문진혁</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">42세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">SOUFFLA 클리닉 원장</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">단정한 은발 올백, 주름 하나 없는 인형 같은 얼굴에 흰 장갑. 183cm 슬림.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">SOUFFLA 클리닉 원장. 톱스타들의 얼굴을 만든 완벽한 의사.</div><div style="font-size:12px;color:#9c9890">평판 · 신의 손 · 비밀 엄수</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">피부·흉터 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/mjt_int.webp" alt="마종태" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">마종태</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">48세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#6e1418;color:#f4f2ec;border:1px solid #6e1418;margin:0 4px 4px 0">빌런</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">티라미주 접대 담당 이사</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">새치 섞인 흑발을 단정히 넘긴 머리, 작고 처진 눈과 다크서클, 마르고 날카로운 얼굴. 165cm 살짝 구부정한 체형.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">티라미주 접대 담당 이사. 굽신거리며 일 처리는 완벽한 집사.</div><div style="font-size:12px;color:#9c9890">평판 · 완벽한 집사 · 뒷방 이사</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">관음 · 체취·속옷 페티쉬 · 접대<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">해외<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">7명</span></summary><div style="padding:4px 14px 16px"><div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center"><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/leo_int.webp" alt="레오 하트웰" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">레오 하트웰</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">30세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 톱배우 Leo Hartwell(레오 하트웰)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">턱 기장 금발 웨이브, 청록 눈과 턱 보조개, 환한 웃음. 191cm 근육질 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 블록버스터의 톱배우. 동료 배우를 존중하는 완벽한 신사. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 해외 신사 · 파티 루머</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">다자 관계<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/msl_int.webp" alt="마리솔 크로스" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">마리솔 크로스</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">33세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 팝 디바 Marisol Cross(마리솔 크로스)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">하이 하프업한 핫핑크 긴 머리, 금빛 눈과 긴 속눈썹, 입술 위 점. 170cm 글래머.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 팝 디바. 무대 위의 여신, 신인 피처링과 자선으로도 유명. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 팝 여신 · 자선 디바</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">보이스 페티쉬(귓속말)<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/nagi_int.webp" alt="츠키시로 나기" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">츠키시로 나기</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">26세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#f4f2ec;color:#111;border:1px solid #f4f2ec;margin:0 4px 4px 0">순수</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">동성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 와라비보치 프로 국민 아이돌 月城 凪(츠키시로 나기)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">은색 이너컬러 흑발 울프컷, 진홍 눈과 왕자님 미소. 180cm 섬세한 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 와라비보치 프로의 국민 아이돌. 품행 방정한 왕자님. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 해외 왕자님 · 모범생</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">구속 · 눈가리개(리드 받는 쪽)<div style="margin-top:4px;color:#9c9890">경험 없음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/sly_int.webp" alt="쑤란이" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">쑤란이</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">29세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#000;color:#f4f2ec;border:1px solid #555;margin:0 4px 4px 0">타락</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">이성 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 GANACHA 미디어 부사장 苏兰仪(쑤란이)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">허리까지 오는 흑발 히메컷, 날카로운 봉황눈과 붉은 립, 비취 귀걸이. 166cm 냉미녀.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 GANACHA 미디어 부사장. 냉정한 재벌 후계자. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 얼음 후계자 · 계약 함정</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">코스프레 강요<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/adl_int.webp" alt="아델 로셰" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">아델 로셰</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">38세 · 여</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 거장 영화감독 Adèle Roche(아델 로셰)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">잔머리 흘러내린 곱슬 흑발 로우 번, 깊게 꺼진 녹안과 다크서클. 173cm 퇴폐미 장신.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 영화제 황금상 거장 감독. 무명을 발굴하는 진짜 예술가. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 거장 · 배우 잡는 감독</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">수치 · 심리 조련(사디즘) · 촬영장 학대<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/mrs_int.webp" alt="모리스 펠" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">모리스 펠</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">50세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#6e1418;color:#f4f2ec;border:1px solid #6e1418;margin:0 4px 4px 0">빌런</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 BADGEN 스튜디오 회장 Morris Fell(모리스 펠)</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">숱 많은 회색 올백과 짧은 수염, 늘어진 눈꺼풀의 노란 눈, 굵은 손가락의 금반지. 170cm 다부진 체격.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 BADGEN 스튜디오 회장. 시상식 단골 대부. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 해외 영화계 대부 · 캐스팅 카우치</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">강압 · 관음 · 캐스팅 카우치<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div><div style="width:300px;flex:0 0 300px;background:#0e0e10;border:1px solid #2a2a30;border-radius:12px;overflow:hidden"><img src="img/yzh_int.webp" alt="옌즈한" style="display:block;width:300px;height:400px;object-fit:cover"><div style="padding:12px 14px 14px"><div style="font-size:18px;font-weight:800;margin-bottom:6px">옌즈한</div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#26262c;color:#ece9e2;border:1px solid #26262c;margin:0 4px 4px 0">31세 · 남</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:#5a5852;color:#f4f2ec;border:1px solid #5a5852;margin:0 4px 4px 0">중립</span><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;background:transparent;color:#9c9890;border:1px solid #44444a;margin:0 4px 4px 0">모두 선호</span><div style="font-size:13px;color:#9c9890;margin:4px 0 8px">해외 국민 배우 严之寒(옌즈한)·GANACHA 전속</div><div style="font-size:13px;line-height:1.65;margin-bottom:6px">하이 포니테일로 묶은 허리까지 긴 흑발, 붉은 기 도는 긴 눈꼬리. 186cm 고고한 미남.</div><div style="font-size:13px;line-height:1.65;margin-bottom:8px">해외 국민 배우, GANACHA 전속. 사극 속 고결한 검객 그 자체. 지금은 K국에서 활동 중.</div><div style="font-size:12px;color:#9c9890">평판 · 국민 검객 · 고고함</div><details style="margin-top:10px;border-top:1px solid #2a2a30;padding-top:8px"><summary style="cursor:pointer;font-size:12px;color:#e08a90">⚠ 주의 키워드</summary><div style="font-size:12px;line-height:1.7;margin-top:6px;color:#f4d9db">전통 의상 페티쉬<div style="margin-top:4px;color:#9c9890">경험 있음</div></div></details></div></div></div></div></details>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">회사와 조직</h2>
-<p style="margin:0 0 12px;line-height:1.8;">K국에는 이런 회사와 조직들이 있습니다. 기획사는 디저트 이름을, 방송사와 매체는 동물 이름을 살짝 비틀어 달고 있습니다.</p>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">K국 기획사<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">6곳</span></summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">마카룽 엔터</div><div style="font-size:13px;line-height:1.65">아이돌 명가, K국 1위. 대표 그룹 BLUEN·VERMIL. 데뷔조 소문이 끊이지 않음</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 청담동 통유리 22층 · 지하 연습실 3개 층</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 독고한 · 어도린 · 진새아 · 채하늬</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">티라미주</div><div style="font-size:13px;line-height:1.65">배우·모델 대형 기획사. PRALINA 계열</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 한남동 유럽풍 석조 9층 · 대리석 로비와 샹들리에</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 소하늘 · 감유진 · 도건 · 마종태</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">몽블란</div><div style="font-size:13px;line-height:1.65">무섭게 크는 신흥 강자. 늘 화제의 중심</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 성수동 붉은 벽돌 공장 개조 5층 · 오픈형 사무실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 피세라 · 석태오</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">카스벨라</div><div style="font-size:13px;line-height:1.65">예능인이 많은 중견 기획사</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 여의도 방송가 옆 12층 빌딩의 6개 층 임대</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 탁준 · 류겸</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">슈드림</div><div style="font-size:13px;line-height:1.65">실력파 소형 기획사. 사정이 어렵다는 말이 돎</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 망원동 낡은 3층 상가 · 분식집 위 사무실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 금미란 · 반태민</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">마들린</div><div style="font-size:13px;line-height:1.65">배우 중심 부티크. 계약 깨끗하기로 유명</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 삼청동 한옥 개조 2층 · 대본 책장 리딩룸</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 제갈경훈 · 선우하린</div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">방송·플랫폼<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">5곳</span></summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">EAGLO(이글로)</div><div style="font-size:13px;line-height:1.65">국민 드라마와 연말 시상식의 방송사</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 여의도 30층 방송센터 · 공개홀 3개</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 국시혁</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">HYENO(하이에노)</div><div style="font-size:13px;line-height:1.65">센 리얼리티로 유명한 케이블</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 상암동 유리 외벽 15층 · 꺼지지 않는 편집실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 오지솔 · 남궁현</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">OTTEX(오텍스)</div><div style="font-size:13px;line-height:1.65">K국 1위 OTT. 자극적인 오리지널</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 판교 곡선형 유리 25층 · 출입 카드 따로 쓰는 오리지널 본부</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 나은결 · 황보서린</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">PANDO(판도)</div><div style="font-size:13px;line-height:1.65">음원 차트와 음악 방송. 순위 잡음이 잦음</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 상암동 7층 사옥 · 외벽 실시간 차트 전광판</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">FOZ(포즈)</div><div style="font-size:13px;line-height:1.65">크리에이터들의 글로벌 영상 플랫폼</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 강남 공유 오피스 3개 층 · 크리에이터 스튜디오</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 석태오 · 기민재</div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">언론<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">4곳</span></summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">ROBIX(로빅스)</div><div style="font-size:13px;line-height:1.65">느리지만 믿을 만한 정론지</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 광화문 석조 8층 신문사 · 지하 자료실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 한도해</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">VIPEN(바이펜)</div><div style="font-size:13px;line-height:1.65">열애 특종 전문 매체</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 논현동 오피스텔 두 호실 · 블라인드 닫힌 창</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 변상철 · 편보라</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">JACKAN(재칸)</div><div style="font-size:13px;line-height:1.65">히터·FOZ의 폭로 채널</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 실체 없는 익명 채널 · 검은 배경 촬영</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 기민재</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">MAGPIX(맥픽스)</div><div style="font-size:13px;line-height:1.65">포털 연예 뉴스</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 판교 포털 본사 2개 층 · 실시간 순위 모니터 벽</div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">돈줄·외모<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">4곳</span></summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">PRALINA(프랄리나) 그룹</div><div style="font-size:13px;line-height:1.65">K국 1위 재벌. 후계 구도에 시선이 쏠림</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 을지로 48층 그룹 타워 · 꼭대기 회장실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 황보태경 · 황보서린 · 은재하</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">NOUGAX(누가스)</div><div style="font-size:13px;line-height:1.65">깨끗한 이미지 모델만 쓰는 광고주</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 판교 목재 외관 6층 · 1층 브랜드 체험관</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">SOUFFLA(수플라) 클리닉</div><div style="font-size:13px;line-height:1.65">스타들이 다니는 미용 클리닉</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 청담동 간판 없는 흰 7층 · 층마다 다른 출입구</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 서문진혁</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">PARFAIX(파페익스)</div><div style="font-size:13px;line-height:1.65">성인용품·성 기술 숍 체인. 협찬 큰손</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 홍대 앞 핑크 네온 5층 플래그십</div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">해외 (K국에서 활동 중)<span style="font-size:13px;color:#9c9890;font-weight:400;margin-left:8px">5곳</span></summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">BROWNIX(브라우닉스)</div><div style="font-size:13px;line-height:1.65">해외 최대 배우·감독 에이전시</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 여의도 고층 빌딩 35층 · 한강 전망</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 레오 하트웰</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">BADGEN(배젠)</div><div style="font-size:13px;line-height:1.65">해외 대형 스튜디오. K국 합작에 돈을 댐. 뒷말이 많음</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 한남동 대저택 개조 사무실 · 금빛 장식과 유화</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 모리스 펠</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">와라비보치 프로</div><div style="font-size:13px;line-height:1.65">해외 최대 아이돌 사무소</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 성수동 6층 · 규율표 붙은 연습실</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 츠키시로 나기</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">GANACHA(가나차)</div><div style="font-size:13px;line-height:1.65">돈으로 판을 흔드는 해외 거대 미디어</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 삼성동 40층 타워 위층 전체 · 붉은 카펫</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 쑤란이 · 옌즈한</div></div><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">MERINGUA(머랭가)</div><div style="font-size:13px;line-height:1.65">모델 등용문인 해외 명품 하우스</div><div style="font-size:12px;color:#9c9890;margin-top:3px">🏢 청담동 하얀 곡선 5층 플래그십 · 꼭대기 아틀리에</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 엘로디 바셰</div></div></div></details>
-<details style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;margin:0 0 10px;overflow:hidden"><summary style="cursor:pointer;padding:14px 16px;font-size:16px;font-weight:700">소속 없음</summary><div style="padding:4px 14px 16px"><div style="border-top:1px solid #2a2a30;padding:12px 2px"><div style="font-weight:700;margin-bottom:3px">프리·개인</div><div style="font-size:13px;line-height:1.65">어느 조직에도 묶이지 않은 사람들</div><div style="font-size:12px;color:#9c9890;margin-top:3px">👤 음다솜 · 방석우 · 민유나 · 마리솔 크로스 · 아델 로셰</div></div></div></details>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">이미지 표시</h2>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><p style="margin:0 0 12px;line-height:1.8;margin:0">현재 <b>외부 이미지 표시</b>를 사용하고 있습니다. 출력 설정에서 이미지 표시를 활성화해 주세요.</p></div>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">기록장 소개</h2>
-<p style="margin:0 0 12px;line-height:1.8;">매 응답 하단에는 기록장이 붙습니다. 처음에는 접혀 있고, 눌러서 펼칠 수 있습니다.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px"><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">상태</div><div style="font-size:13px;color:#9c9890;line-height:1.6">지금 목표, 흑과 백, 인기도, 타이틀, 자질, 변수</div></div><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">일정</div><div style="font-size:13px;color:#9c9890;line-height:1.6">메인·서브 스케줄과 진행 중인 사건</div></div><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">관계</div><div style="font-size:13px;color:#9c9890;line-height:1.6">만난 사람과의 관계 단계, 그 사람이 당신을 보는 시선, 🔥</div></div><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">인물</div><div style="font-size:13px;color:#9c9890;line-height:1.6">39명의 프로필을 그룹별로 보고 검색</div></div><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">세계</div><div style="font-size:13px;color:#9c9890;line-height:1.6">회사·조직, 건물, 소속 인물</div></div><div style="flex:1 1 200px;background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px"><div style="font-weight:700;margin-bottom:2px">가이드</div><div style="font-size:13px;color:#9c9890;line-height:1.6">사용법과 명령어 버튼</div></div></div>
-<p style="margin:0 0 12px;line-height:1.8;font-size:13px;color:#9c9890">판정이 일어나면 판정 카드가, 기사나 SNS가 등장하면 매체 화면이, 흑과 백이 크게 움직이면 저울 화면이 본문에 함께 떠오릅니다.</p>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">명령어 일람</h2>
-<p style="margin:0 0 12px;line-height:1.8;">기록장 가이드의 버튼으로도, 채팅에 <b>!명령어</b>를 직접 입력해도 쓸 수 있습니다.</p>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/점검</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!C</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">직전 답의 문체를 점검합니다. 뒤에 지적할 내용을 붙여 보내도 됩니다.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/사건</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!K</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">키워드로 지금 당장 일어날 사건 하나를 만듭니다. 뒤에 키워드를 붙여 보내세요.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/대형사건</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!A</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">지금 판을 뒤흔들 가장 큰 사건을 터뜨립니다.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/보고서</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!X</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">행위 보고서를 씁니다. 뒤에 인물 이름을 붙이면 그 사람, 없으면 지금 상대입니다.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/커뮤니티</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!S</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">히터와 게시판에서 지금 오가는 대중 반응을 봅니다.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/가십</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!P</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">근처에서 기사나 찌라시, 문서 한 건을 발견해 읽습니다.</div></div><div style="background:#17171b;border:1px solid #2a2a30;border-radius:10px;padding:10px 13px;margin:0 0 6px"><b>/상태창복구</b> <span style="font-size:12px;border:1px solid #55555c;border-radius:6px;padding:0 6px;margin-left:4px">!R</span><div style="font-size:13px;color:#9c9890;margin-top:3px;line-height:1.6">상태창 형식을 바로잡고 이야기는 그대로 이어 갑니다. 뒤에 하고 싶은 말이나 행동을 붙여도 됩니다.</div></div>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">테스트 모델</h2>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><p style="margin:0 0 12px;line-height:1.8;">주로 테스트한 모델은 <b>제미나이 3.8 Flash, 하이드로젠, 카본</b>입니다.</p><p style="margin:0 0 12px;line-height:1.8;">젬마는 중간에 한 번씩 평범하게 섞어 쓰기에는 좋지만, 판정 같은 시스템이 있어서 그런 장면이 나올 것 같을 때는 제미나이 3.8 Flash 이상을 부탁드립니다.</p><p style="margin:0 0 12px;line-height:1.8;margin:0">더 고성능의 모델은 언제나 더 좋습니다. NSFW로 진행할 때는 토큰이 꽤 많이 늘어납니다.</p></div>
-<h2 style="font-size:21px;margin:44px 0 14px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px">제작자 코멘트</h2>
-<div style="background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:16px 18px;margin:0 0 12px;"><p style="margin:0 0 12px;line-height:1.8;">🔞요소가 가득합니다. 호불호 요소도 좀 많아서 적당히 유저노트로 조정해 주세요. 사실 예전에 이미 만들어 두었던 작품인데, 테스트하면서 늘 위험한 곳으로만 들어가다 보니 너무 편하게 흘러가더라고요. 좀 더 긴장감도 주고 재미 요소도 더하고 싶어서 판정 부분을 손보고, 순수와 타락 시스템을 추가했습니다. 어떻게든 야매로 다이스 느낌을 내 보고 싶어서 머리도 최대한 짜냈습니다.</p><p style="margin:0 0 12px;line-height:1.8;">시뮬이라는 느낌에 맞게 인물들도 최선을 다해 배치하고 조율했습니다. 원래 빌런은 매우 흉측한 무언가로 디자인했는데, 테스트하다가 제 속이 안 좋아져서 조금 더 미화했습니다.</p><p style="margin:0 0 12px;line-height:1.8;margin:0">테스트는 다른 플폼까지 포함해 꽤 많이 진행했지만, 시뮬이다 보니 제가 보지 못한 예외 상황이 있을 수 있습니다. 알려 주시면 바로 수정하겠습니다! 피드백, 리뷰, 댓글, 요청 모두 환영합니다. 감사합니다.</p></div>
-</div></div>
-</section>
+<!-- ===================== 소개 ===================== -->
+<div id="intro">
+  <div class="hero"><img src="img/bw_title.webp" alt="블랙앤화이트"></div>
+  <div class="wrap">
+    <div class="hero-cap">
+      <div class="kicker">K-Entertainment · Simulation</div>
+      <div class="stats">
+        <div class="stat"><b>39</b><span>인물</span></div>
+        <div class="stat"><b>8</b><span>시작 직업</span></div>
+        <div class="stat"><b>24</b><span>회사·조직</span></div>
+        <div class="stat"><b id="statImg">187</b><span>인물 이미지</span></div>
+      </div>
+      <div class="cta">
+        <button class="btn pri" data-go="#s-people">인물 보러 가기</button>
+        <button class="btn" data-tab="preview">이미지 미리보기</button>
+      </div>
+    </div>
 
-<section id="preview" class="wrap" role="tabpanel" aria-labelledby="t-preview" hidden>
-  <h2 class="pv">이미지 미리보기</h2>
-  <p class="note" id="total"></p>
-  <p class="note">대화 중 인물이 화면에 등장하면, 그 인물의 지금 감정에 가장 가까운 이미지가 함께 뜹니다. 인물을 눌러 어떤 이미지가 나오는지 미리 볼 수 있습니다.</p>
-  <div class="legend">
-    <b>01</b><span>평상 · 무표정 · 담담 · 업무 · 대화</span>
-    <b>02</b><span>냉담 · 경계 · 분노 · 위협</span>
-    <b>03</b><span>기쁨 · 호감 · 장난 · 여유</span>
-    <b>n01</b><span>유혹 · 도발 · 은근한 끌림</span>
-    <b class="ad">n02</b><span class="ad">관능 · 노출 · 정사 <small>(🔞 모드에서만)</small></span>
+    <!-- world -->
+    <section class="s" id="s-world">
+      <div class="sh"><div class="kicker">01 · The World</div><h2>이곳은 K국</h2></div>
+      <p class="manifesto">우리의 현대와 닮았지만, <em>욕망에 조금 더 솔직한</em> 가상의 또 다른 지구입니다.</p>
+      <div class="norms">
+        <div class="norm"><i>📺</i><div>텔레비전을 켜면 성인 방송이 흘러나오고</div></div>
+        <div class="norm"><i>🛍️</i><div>백화점 1층에는 성인용품 숍이 당당히 자리를 잡고 있습니다</div></div>
+        <div class="norm"><i>🔥</i><div>사람들은 욕망을 숨기지 않고, 거리낌도 없습니다</div></div>
+      </div>
+      <p class="lead">그런 세계이기에, 연예계는 더 깊이 욕망에 잠겨 있습니다.<br>그리고 당신은 이런 세상의 연예계에 <b>이제 막 발을 들인 신입</b>입니다.</p>
+    </section>
+
+    <!-- ladder -->
+    <section class="s" id="s-ladder">
+      <div class="sh"><div class="kicker">02 · Two Ladders</div><h2>어느 쪽 사다리로 올라가시겠어요?</h2></div>
+      <div class="ladder-img"><img src="img/bw_ladder.webp" alt="" loading="lazy"></div>
+      <div class="grid2">
+        <div class="road b">
+          <div class="tag">BLACK LADDER</div>
+          <h3>검은 사다리 · 타락</h3>
+          <ul><li>몸과 호의, 비밀을 값으로 치르고 빠르게 올라갑니다.</li><li>문이 먼저 열리고, 조명이 먼저 켜집니다.</li><li>다만 그 박수는 크고, 짧습니다.</li></ul>
+          <div class="meter"><span>오르는 속도</span><div class="bar"><i style="width:92%"></i></div></div>
+          <div class="meter"><span>박수의 수명</span><div class="bar"><i style="width:22%"></i></div></div>
+        </div>
+        <div class="road w">
+          <div class="tag">WHITE LADDER</div>
+          <h3>흰 사다리 · 순수</h3>
+          <ul><li>유혹을 거절하고 재능과 노력으로 올라갑니다.</li><li>길은 지독하게 느립니다.</li><li>대신 한번 받은 사랑은 오래도록 이어집니다.</li></ul>
+          <div class="meter"><span>오르는 속도</span><div class="bar"><i style="width:24%"></i></div></div>
+          <div class="meter"><span>박수의 수명</span><div class="bar"><i style="width:94%"></i></div></div>
+        </div>
+      </div>
+      <p style="margin-top:16px">재미있게도, 이런 세상인데도 사람들은 흰 사다리를 타고 올라온 이에게 더 크게 환호합니다. 실수를 하더라도 너그럽게 넘어가 주거나, 조금 내려앉는 정도로 그치지요.</p>
+      <p>하지만 검은 사다리로 빠르게 올라왔다면 늘 조심해야 하고, 어쩌면 자신을 더 깊이 밀어 넣어야 할지도 모릅니다.</p>
+      <div class="quote">추락은 올라간 속도보다 빠르니까요.</div>
+    </section>
+
+    <!-- you -->
+    <section class="s" id="s-you">
+      <div class="sh"><div class="kicker">03 · About You</div><h2>당신에 대하여</h2></div>
+      <div class="ch01"><img src="img/ch_01.webp" alt="" loading="lazy"></div>
+      <p>당신은 이제 막 K국 연예계에 발을 들인 신입입니다. 아래 <b>여덟 분야</b> 가운데 하나를 골라, 그곳에서 당신의 재능을 펼쳐 보세요.</p>
+      <div class="jobs" id="jobs"></div>
+    </section>
+
+    <!-- system -->
+    <section class="s" id="s-sys">
+      <div class="sh"><div class="kicker">04 · Checks &amp; Growth</div><h2>판정과 성장</h2></div>
+      <div class="sys">
+        <div class="card">
+          <div class="sys-h"><div class="no">A</div><h3>자질</h3></div>
+          <p>처음에 당신을 소개하면, 그 이야기에서 <b>강점 두 개와 약점 두 개</b>를 뽑아 자질로 삼습니다. 자질은 끝까지 사라지지 않습니다. 강점만 적어도 괜찮습니다. 약점은 당신의 설정 속에서 찾아 채워 넣습니다.</p>
+          <div class="eg">예시</div>
+          <div class="chips"><span class="chip g">카메라 마사지</span><span class="chip g">눈치 백단</span><span class="chip r">술 한 잔에 취함</span><span class="chip r">전 소속사와 소송 중</span></div>
+        </div>
+
+        <div class="card">
+          <div class="sys-h"><div class="no">B</div><h3>판정</h3></div>
+          <p>오디션, 무대, 촬영, 협상, 스캔들 대응처럼 결과가 갈리는 순간에는 <b>주사위 세 개</b>를 굴립니다. 결과는 <b>실패 · 소 · 중 · 대</b> 네 가지로 나뉘고, 판정 카드가 먼저 떠오릅니다. 눌러서 열어 보세요.</p>
+          <div class="roll">
+            <div class="flip" id="flip" role="button" tabindex="0" aria-label="판정 카드 열기">
+              <div class="flip-in">
+                <div class="face back"><div class="box"><small>JUDGEMENT</small><strong id="rWhat">EAGLO 미니시리즈 오디션 · 연기</strong><em>탭해서 개봉</em></div></div>
+                <div class="face front" id="rFront">
+                  <div class="fr-top"><span id="rWhat2"></span><span id="rLabel"></span></div>
+                  <div class="dice"><div class="die" id="d0"></div><div class="die" id="d1"></div><div class="die" id="d2"></div><div class="calc" id="rCalc"></div></div>
+                  <div class="res"><strong id="rName"></strong><small id="rBase"></small></div>
+                </div>
+              </div>
+            </div>
+            <div class="ctrl">
+              <div class="eg" style="margin:0">관련 자질·변수</div>
+              <div class="seg" id="modSeg"><button data-m="1">강점 +2</button><button data-m="0" class="on">없음</button><button data-m="-1">약점 −2</button></div>
+              <div class="eg" style="margin:4px 0 0">세 주사위 합의 끝자리</div>
+              <div class="tiers" id="tiers"></div>
+              <div class="legend4">
+                <div style="background:#2a2a33;color:#b5b5c2"><b>실패</b>FAIL</div>
+                <div style="background:#1c2a45;color:#8ebcff"><b>소</b>RARE</div>
+                <div style="background:#2c1d45;color:#c9a0ff"><b>중</b>EPIC</div>
+                <div style="background:#4a3814;color:#ffd45c"><b>대</b>LEGEND</div>
+              </div>
+              <button class="btn" id="reroll" style="flex:none">🎲 다시 굴려 보기</button>
+            </div>
+          </div>
+          <p style="margin-top:14px">그 장면과 관련 있는 <b>강점</b>은 결과를 좋은 쪽으로, <b>약점</b>은 나쁜 쪽으로 바꿉니다. 이야기 속에서 얻은 호재와 악재도 마찬가지입니다.</p>
+          <p style="margin:0">판정 결과는 그대로 장면에 녹아듭니다. 대중의 눈에 보이는 결과라면 인기도가 조금, 적당히, 혹은 크게 오르내립니다. 크게 성공하면 호재가, 실패하면 악재가 남기도 하고, 크게 화제가 되면 타이틀이 붙습니다.</p>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <div class="sys-h"><div class="no">C</div><h3>인기도</h3></div>
+            <div class="grades"><div style="height:26px">F</div><div style="height:32px">E</div><div style="height:38px">D</div><div style="height:44px">C</div><div style="height:50px">B</div><div style="height:56px">A</div><div style="height:64px">S</div></div>
+            <p style="margin:0;font-size:14px">F 등급에서 출발하며, 경력과 배경에 따라 시작점이 조금 달라집니다. <b>공개된 결과로만</b> 움직입니다.</p>
+          </div>
+          <div class="card">
+            <div class="sys-h"><div class="no">D</div><h3>타이틀</h3></div>
+            <div class="chips" style="margin:6px 0 12px"><span class="chip g">▲ 오디션 괴물</span><span class="chip r">▼ 열애설 제조기</span></div>
+            <p style="margin:0;font-size:14px">타이틀은 당신의 평판입니다. 좋은 이름도, 달갑지 않은 이름도 붙을 수 있습니다.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="sys-h"><div class="no">E</div><h3>변수</h3><span class="pill" style="margin-left:auto">최대 4칸</span></div>
+          <div class="slots">
+            <div class="slot" style="background:rgba(92,225,198,.1);border:1px solid rgba(92,225,198,.35);color:var(--good)"><small>호재</small>PD의 메모</div>
+            <div class="slot" style="background:rgba(255,90,95,.1);border:1px solid rgba(255,90,95,.35);color:#ff8a8e"><small>악재</small>음주 실수 사진</div>
+            <div class="slot" style="border:1px dashed var(--line2);color:var(--dim)">빈 칸</div>
+            <div class="slot" style="border:1px dashed var(--line2);color:var(--dim)">빈 칸</div>
+          </div>
+          <p style="margin:12px 0 0;font-size:14px">변수는 이야기 속에서 생긴 호재와 악재입니다. 쓰이거나 터지면 사라지고, 칸이 가득 차면 오래된 것부터 밀려납니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- black & white -->
+    <section class="s" id="s-bw">
+      <div class="sh"><div class="kicker">05 · Black &amp; White</div><h2>흑과 백<small>순수와 타락</small></h2></div>
+      <p>흑과 백은 검은 끝에서 흰 끝까지 이어진 <b>하나의 저울</b>입니다. 처음에는 당신의 배경과 시작 방식에 따라 가운데 근처 어딘가에서 출발하고, 오직 <b>당신의 선택</b>으로만 움직입니다.</p>
+      <div class="scale-box" id="scaleBox">
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.3em;opacity:.6"><span>BLACK</span><span>⟷</span><span>WHITE</span></div>
+        <svg class="beam-svg" viewBox="0 0 320 120" aria-hidden="true">
+          <rect x="157" y="40" width="6" height="68" rx="3" fill="currentColor" opacity=".55"/>
+          <rect x="128" y="106" width="64" height="9" rx="4" fill="currentColor" opacity=".55"/>
+          <g class="rot" id="beam">
+            <rect x="40" y="37" width="240" height="6" rx="3" fill="currentColor"/>
+            <g class="pan" id="panL"><line x1="40" y1="40" x2="40" y2="64" stroke="currentColor" stroke-opacity=".5"/><path d="M14 64h52a26 18 0 0 1-52 0z" fill="#0b0b10" stroke="#55556a"/></g>
+            <g class="pan" id="panR"><line x1="280" y1="40" x2="280" y2="64" stroke="currentColor" stroke-opacity=".5"/><path d="M254 64h52a26 18 0 0 1-52 0z" fill="#fff" stroke="#c9c4dc"/></g>
+          </g>
+          <circle cx="160" cy="40" r="7" id="pivot"/>
+        </svg>
+        <div class="track"></div>
+        <input class="rng" id="rng" type="range" min="-100" max="100" value="0" aria-label="흑과 백 값">
+        <div class="bands" id="bands"><span>타락</span><span>물듦</span><span>회색</span><span>결백</span><span>순백</span></div>
+        <div class="band-line" id="bandLine"></div>
+        <div style="text-align:center;font-size:12px;opacity:.6">저울을 좌우로 끌어 보세요</div>
+        <div class="mini-ledger" id="miniLedger"><div class="lg">B&amp;W</div><div><div style="font-weight:700;font-size:14px">기록장 색</div><div style="font-size:11.5px;opacity:.7">어느 쪽에 서 있는지 색으로 드러납니다</div></div><span class="tg" id="mlTag"></span></div>
+      </div>
+      <div class="two">
+        <div class="side-card w"><h4>순수하게 해낸다면 <span class="d">흰 쪽 ▶</span></h4>거래나 접대 없이 무언가를 해내면 흰 쪽으로 기웁니다. 해낸 일이 클수록 더 크게 움직입니다.<br>흰 쪽 사람들은 저마다의 방식으로 당신을 돕고, ‘국민 ○○’ 같은 이름에도 손이 닿기 시작합니다. 다만 검은 쪽은 당신을 유혹하거나 발목을 잡으려 들지도 모릅니다.</div>
+        <div class="side-card b"><h4>검은 것에 발을 들인다면 <span class="d">◀ 검은 쪽</span></h4>거래와 접대, 스폰서를 받아들이면 검은 쪽으로 기웁니다. 작은 타협은 조금, 완전한 거래는 크게 움직입니다.<br>검은 쪽에서는 제안이 더 자주 오고, 문도 빨리 열립니다. 거래로 산 호재가 곧바로 붙지만, 그 대가로 내준 것도 악재로 남아 언젠가 터질 수 있습니다.</div>
+      </div>
+      <p class="muted" style="font-size:14px">인물들의 계열도 기본 성향일 뿐, 정해진 운명은 아닙니다.</p>
+      <p class="farewell">이런 연예계에서, 당신이 부디 오래도록 살아남기를.</p>
+    </section>
+
+    <!-- warning -->
+    <section class="s" id="s-warn">
+      <div class="warn">
+        <h3>⚠ 주의</h3>
+        <p style="font-size:14px">이 작품의 배경은 가상이며, 자극적인 전개를 위해 아래 소재를 사용했습니다. 불편할 수 있는 요소가 있으니 주의해 주세요.</p>
+        <div class="chips" style="margin-bottom:10px"><span class="chip">접대·스폰서 등 유혹 요소</span><span class="chip">강압</span><span class="chip">협박·폭로·조작 영상</span><span class="chip">(가상 세계관의) 스타를 닮은 19금 창작</span><span class="chip">BDSM 요소</span><span class="chip">관음·노출</span><span class="chip">사채 등 생활고</span></div>
+        <p style="font-size:13px;margin:0;color:#f4d9db">이 박스에는 스포일러가 없습니다. 인물마다 주의 요소가 따로 있으니, 각 인물 카드의 <b>⚠ 주의 키워드</b>를 눌러 따로 확인해 주세요. 경험 유무도 포함해서 표시됩니다.</p>
+      </div>
+    </section>
+
+    <!-- people -->
+    <section class="s" id="s-people">
+      <div class="sh"><div class="kicker">06 · Cast</div><h2>인물 소개<small id="pplCount"></small></h2></div>
+      <p>우리의 현대와 아주 비슷하고, 같은 지역명까지 가진 가상의 멀티버스입니다. 이곳에서 당신은 많은 인물과 다양하게 엮이게 됩니다.</p>
+      <p>인물들은 기본적으로 모두 양성애자 혹은 범성애자입니다. 다만 그 안에서도 저마다 더 끌리는 쪽이 있다고 봐 주시면 됩니다. 카드의 <b>이성 선호 · 동성 선호 · 모두 선호</b>가 그 표시입니다.</p>
+      <div class="card">
+        <div style="font-size:14px" id="sexLine"></div>
+        <div class="dist" id="dist"></div>
+        <div class="dist-l" id="distL"></div>
+      </div>
+      <div class="filters" id="pplGroups"></div>
+      <div class="filters" id="pplSides" style="margin-top:0;padding-top:0"></div>
+      <div class="people" id="people"></div>
+    </section>
+
+    <!-- orgs -->
+    <section class="s" id="s-orgs">
+      <div class="sh"><div class="kicker">07 · Companies</div><h2>회사와 조직</h2></div>
+      <p>K국에는 이런 회사와 조직들이 있습니다. 기획사는 <b>디저트 이름</b>을, 방송사와 매체는 <b>동물 이름</b>을 살짝 비틀어 달고 있습니다.</p>
+      <div class="org-tabs" id="orgTabs"></div>
+      <div class="orgs" id="orgs"></div>
+    </section>
+
+    <!-- ledger -->
+    <section class="s" id="s-ledger">
+      <div class="sh"><div class="kicker">08 · The Ledger</div><h2>기록장과 화면들</h2></div>
+      <div class="card note-card" style="margin-bottom:14px"><div class="ni">🖼️</div><div><b>이미지 표시</b><br><span style="font-size:14px">현재 <b>외부 이미지 표시</b>를 사용하고 있습니다. 출력 설정에서 이미지 표시를 활성화해 주세요.</span></div></div>
+      <p>매 응답 하단에는 기록장이 붙습니다. 처음에는 접혀 있고, 눌러서 펼칠 수 있습니다. 아래 탭을 눌러 보세요.</p>
+      <div class="ledger">
+        <div class="lg-bar"><div class="ic">B&amp;W</div><div><div class="nm">이름 미정</div><div class="jb">직업 미정 · 소속 미정</div></div><span class="tg">GREY · 회색</span></div>
+        <div class="lg-tabs" id="lgTabs"></div>
+        <div class="lg-panel" id="lgPanel"></div>
+      </div>
+      <p style="margin-top:16px">판정이 일어나면 <b>판정 카드</b>가, 기사나 SNS가 등장하면 <b>매체 화면</b>이, 흑과 백이 크게 움직이면 <b>저울 화면</b>이 본문에 함께 떠오릅니다.</p>
+      <div class="screens">
+        <div>
+          <div class="scr" style="background:#eef1f8;border:1px solid #dde2ee;color:#2b2f3d">
+            <div style="display:flex;align-items:center;gap:8px;padding:9px 12px;background:#fff;border-bottom:1px solid #e3e6f0;font-weight:700;font-size:13px"><span style="color:#9aa0b4">‹</span>류겸 실장<span style="margin-left:auto;color:#f5c400">●</span></div>
+            <div style="padding:10px;display:flex;flex-direction:column;gap:6px">
+              <div><div style="font-size:10px;color:#8a90a6">류겸</div><div style="display:inline-block;background:#fff;border:1px solid #e1e4ee;border-radius:4px 14px 14px 14px;padding:6px 10px">내일 저녁 비워 둬요. 좋은 자리예요.</div></div>
+              <div style="align-self:flex-end;background:#ffe45c;border-radius:14px 4px 14px 14px;padding:6px 10px">어떤 자리인데요?</div>
+              <div><div style="display:inline-block;background:#fff;border:1px solid #e1e4ee;border-radius:4px 14px 14px 14px;padding:6px 10px">오면 알아요.</div></div>
+            </div>
+          </div>
+          <div class="scr-cap">톡톡 메신저</div>
+        </div>
+        <div>
+          <div class="scr" style="background:#fff8e6;border:2px solid #111;color:#141414">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 12px;background:#e0262f;color:#fff"><b style="color:#fff;font-weight:900">VIPEN</b><span style="background:#ffe600;color:#111;font-size:10px;font-weight:900;padding:0 5px">단독</span></div>
+            <div style="padding:10px 12px"><div style="font-weight:900;font-size:15px;line-height:1.4;display:inline;background:linear-gradient(transparent 60%,#ffe60099 60%)">[단독] 신인 배우 H양, 새벽 3시 청담동 포착</div><div style="font-size:10.5px;color:#666;margin-top:6px">변상철 기자 · 03.06 07:00</div><div style="margin-top:6px;line-height:1.7">VIPEN 취재진은 지난 5일 새벽 신인 배우 H양을 포착했다.</div></div>
+          </div>
+          <div class="scr-cap">기사 · 언론사마다 생김새가 다릅니다</div>
+        </div>
+        <div>
+          <div class="scr" style="background:#0e0d13;border:1px solid #ff3d8b66;color:#f2f0f8;padding:12px">
+            <div style="display:flex;justify-content:space-between;font-size:10px;letter-spacing:.25em;color:#9a97ad"><span>BLACK ⟷ WHITE</span><b style="color:#ff3d8b;letter-spacing:0">−40</b></div>
+            <div class="track" style="margin:12px 0 6px;height:8px"><span style="position:absolute;left:42%;top:50%;width:12px;height:12px;border-radius:50%;background:#d0559e;transform:translate(-50%,-50%);border:2px solid #0e0d13"></span></div>
+            <div style="font-size:11px;color:#9a97ad;display:flex;justify-content:space-between"><span>회색 15</span><b style="color:#fff">물듦 −25</b></div>
+            <div style="font-size:12px;margin-top:8px">◆ 류겸의 술자리 제안을 받아들임</div>
+            <div style="margin-top:8px;border:1px solid #d0559e;background:#d0559e22;border-radius:10px;padding:6px;text-align:center;font-size:12.5px;font-weight:700">손에 묻은 건 잘 지워지지 않습니다.</div>
+          </div>
+          <div class="scr-cap">저울 화면</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- commands -->
+    <section class="s" id="s-cmd">
+      <div class="sh"><div class="kicker">09 · Commands</div><h2>명령어 일람</h2></div>
+      <p>기록장 가이드의 버튼으로도, 채팅에 <b>!명령어</b>를 직접 입력해도 쓸 수 있습니다. 카드를 누르면 명령어가 복사됩니다.</p>
+      <div class="cmds" id="cmds"></div>
+    </section>
+
+    <!-- info -->
+    <section class="s" id="s-info">
+      <div class="sh"><div class="kicker">10 · Notes</div><h2>테스트 모델</h2></div>
+      <div class="card">
+        <div class="models"><span>제미나이 3.8 Flash</span><span>하이드로젠</span><span>카본</span></div>
+        <p style="font-size:14px">주로 테스트한 모델은 <b>제미나이 3.8 Flash, 하이드로젠, 카본</b>입니다.</p>
+        <p style="font-size:14px">젬마는 중간에 한 번씩 평범하게 섞어 쓰기에는 좋지만, 판정 같은 시스템이 있어서 그런 장면이 나올 것 같을 때는 제미나이 3.8 Flash 이상을 부탁드립니다.</p>
+        <p style="font-size:14px;margin:0">더 고성능의 모델은 언제나 더 좋습니다. NSFW로 진행할 때는 토큰이 꽤 많이 늘어납니다.</p>
+      </div>
+      <div class="sh" style="margin-top:40px"><h2>제작자 코멘트</h2></div>
+      <div class="card comment">
+        <p>🔞요소가 가득합니다. 호불호 요소도 좀 많아서 적당히 유저노트로 조정해 주세요. 사실 예전에 이미 만들어 두었던 작품인데, 테스트하면서 늘 위험한 곳으로만 들어가다 보니 너무 편하게 흘러가더라고요. 좀 더 긴장감도 주고 재미 요소도 더하고 싶어서 판정 부분을 손보고, 순수와 타락 시스템을 추가했습니다. 어떻게든 야매로 다이스 느낌을 내 보고 싶어서 머리도 최대한 짜냈습니다.</p>
+        <p>시뮬이라는 느낌에 맞게 인물들도 최선을 다해 배치하고 조율했습니다. 원래 빌런은 매우 흉측한 무언가로 디자인했는데, 테스트하다가 제 속이 안 좋아져서 조금 더 미화했습니다.</p>
+        <p style="margin:0">테스트는 다른 플폼까지 포함해 꽤 많이 진행했지만, 시뮬이다 보니 제가 보지 못한 예외 상황이 있을 수 있습니다. 알려 주시면 바로 수정하겠습니다! 피드백, 리뷰, 댓글, 요청 모두 환영합니다. 감사합니다.</p>
+      </div>
+    </section>
   </div>
+  <footer>BLACK &amp; WHITE · 모든 인물과 단체는 가상입니다.</footer>
+</div>
+
+<!-- ===================== 미리보기 ===================== -->
+<div id="preview" class="wrap" hidden>
+  <div class="sh"><div class="kicker">Image Preview</div><h2>이미지 미리보기</h2></div>
+  <div class="total" id="total"></div>
   <div class="bar">
     <input type="search" id="q" placeholder="이름으로 찾기" aria-label="이름으로 찾기">
     <label class="adult"><input type="checkbox" id="adult"> 🔞 모드 이미지 보기</label>
   </div>
-  <div id="stage" hidden></div>
-  <div id="pick"></div>
-</section>
+  <div class="filters" id="pvGroups"></div>
+  <div class="strip-wrap">
+    <button class="strip-nav l" data-d="-1" aria-label="왼쪽으로">‹</button>
+    <div class="strip" id="strip"></div>
+    <button class="strip-nav r" data-d="1" aria-label="오른쪽으로">›</button>
+  </div>
+  <div id="stage"></div>
+  <div style="margin-top:22px">
+  <p class="muted" style="font-size:14px">대화 중 인물이 화면에 등장하면, 그 인물의 지금 감정에 가장 가까운 이미지가 함께 뜹니다.</p>
+  <div class="legend">
+    <div><code>01</code>평상 · 무표정 · 담담 · 업무 · 대화</div>
+    <div><code>02</code>냉담 · 경계 · 분노 · 위협</div>
+    <div><code>03</code>기쁨 · 호감 · 장난 · 여유</div>
+    <div><code>n01</code>유혹 · 도발 · 은근한 끌림</div>
+    <div class="ad"><code>n02</code>관능 · 노출 · 정사 (🔞 모드에서만)</div>
+  </div>
+  </div>
+</div>
 </main>
 
 <div class="lb" id="lb" hidden><img alt=""><p></p></div>
+<div id="sheetRoot"></div>
 
 <script>
-const GROUPS = [{"g": "권력", "chars": [{"c": "dkh", "n": "독고한", "r": "마카룽 엔터 회장"}, {"c": "psr", "n": "피세라", "r": "몽블란 대표"}, {"c": "hbtk", "n": "황보태경", "r": "PRALINA 그룹 장남·부회장"}, {"c": "hbsr", "n": "황보서린", "r": "PRALINA 차녀·문화재단 이사장·OTTEX 담당"}, {"c": "ejh", "n": "은재하", "r": "PRALINA 혼외자·투자사 대표"}]}, {"g": "스타·라이벌", "chars": [{"c": "shn", "n": "소하늘", "r": "티라미주 톱배우 '국민여동생'"}, {"c": "kyj", "n": "감유진", "r": "티라미주 매니저·소하늘 전담"}, {"c": "dg", "n": "도건", "r": "티라미주 연기파 배우"}, {"c": "adr", "n": "어도린", "r": "마카룽 보이그룹 BLUEN 센터 RIN"}, {"c": "jsa", "n": "진새아", "r": "마카룽 걸그룹 VERMIL 리더"}, {"c": "sto", "n": "석태오", "r": "몽블란 모델 겸 FOZ 크리에이터"}, {"c": "chn", "n": "채하늬", "r": "마카룽 VERMIL 동생 그룹 데뷔조 후보 연습생"}]}, {"g": "제작·방송", "chars": [{"c": "ojs", "n": "오지솔", "r": "HYENO 스타 예능 PD"}, {"c": "ksh", "n": "국시혁", "r": "EAGLO 드라마 PD"}, {"c": "neg", "n": "나은결", "r": "OTTEX 메인 작가"}, {"c": "tj", "n": "탁준", "r": "카스벨라 국민 MC"}, {"c": "ryk", "n": "류겸", "r": "카스벨라 매니지먼트 실장"}]}, {"g": "언론·여론", "chars": [{"c": "bsc", "n": "변상철", "r": "VIPEN 대표 기자"}, {"c": "pbr", "n": "편보라", "r": "VIPEN 파파라치"}, {"c": "hdh", "n": "한도해", "r": "ROBIX 탐사 기자"}, {"c": "kmj", "n": "기민재", "r": "JACKAN 폭로 채널 운영자"}]}, {"g": "곁·팬", "chars": [{"c": "kmr", "n": "금미란", "r": "슈드림 대표"}, {"c": "btm", "n": "반태민", "r": "슈드림 트레이너 겸 실장"}, {"c": "jkkh", "n": "제갈경훈", "r": "마들린 연기파 배우"}, {"c": "swhr", "n": "선우하린", "r": "마들린 메소드 여배우"}, {"c": "eds", "n": "음다솜", "r": "홈마 겸 제보자·대학원생"}, {"c": "bsw", "n": "방석우", "r": "큰손 후원자·사업가"}, {"c": "myn", "n": "민유나", "r": "익명 19금 웹소설 작가 '달밤'·낮엔 은행원"}, {"c": "nkh", "n": "남궁현", "r": "영상 편집 프리랜서·짜깁기 영상 업자 'MIRROR'"}]}, {"g": "산업·접대", "chars": [{"c": "elo", "n": "엘로디 바셰", "r": "해외 MERINGUA 크리에이티브 디렉터 Élodie Vacher(엘로디 바셰)"}, {"c": "smjh", "n": "서문진혁", "r": "SOUFFLA 클리닉 원장"}, {"c": "mjt", "n": "마종태", "r": "티라미주 접대 담당 이사"}]}, {"g": "해외", "chars": [{"c": "leo", "n": "레오 하트웰", "r": "해외 톱배우 Leo Hartwell(레오 하트웰)"}, {"c": "msl", "n": "마리솔 크로스", "r": "해외 팝 디바 Marisol Cross(마리솔 크로스)"}, {"c": "nagi", "n": "츠키시로 나기", "r": "해외 와라비보치 프로 국민 아이돌 月城 凪(츠키시로 나기)"}, {"c": "sly", "n": "쑤란이", "r": "해외 GANACHA 미디어 부사장 苏兰仪(쑤란이)"}, {"c": "adl", "n": "아델 로셰", "r": "해외 거장 영화감독 Adèle Roche(아델 로셰)"}, {"c": "mrs", "n": "모리스 펠", "r": "해외 BADGEN 스튜디오 회장 Morris Fell(모리스 펠)"}, {"c": "yzh", "n": "옌즈한", "r": "해외 국민 배우 严之寒(옌즈한)·GANACHA 전속"}]}];
-const ONLY01 = new Set(['mrs','mjt']);
-const NUMS = [
-  ['01','평상 · 무표정 · 담담 · 업무 · 대화'],
-  ['02','냉담 · 경계 · 분노 · 위협'],
-  ['03','기쁨 · 호감 · 장난 · 여유'],
-  ['n01','유혹 · 도발 · 은근한 끌림'],
-  ['n02','관능 · 노출 · 정사']
-];
+const CHARS = [{"c": "dkh", "n": "독고한", "g": "권력", "a": 50, "s": "남", "side": "타락", "pref": "모두 선호", "seat": "마카룽 엔터 회장", "look": "은발 섞인 올백에 금테 안경, 늘 웃는 실눈의 중후한 미중년. 182cm의 관리된 어깨.", "who": "마카룽 엔터를 K국 1위로 키운 회장. 장학재단까지 세운 업계의 '아버지'.", "rep": "업계 아버지 · 데뷔조 거래설", "warn": "지배 · 수집 · 거래 요구", "exp": "경험 있음", "k": 5}, {"c": "psr", "n": "피세라", "g": "권력", "a": 38, "s": "여", "side": "타락", "pref": "모두 선호", "seat": "몽블란 대표", "look": "왼쪽이 더 긴 버건디 비대칭 단발, 금빛 고양이 눈에 붉은 립. 172cm 글래머.", "who": "연습생 출신으로 몽블란을 세운 걸크러시 대표. 성과로만 사람을 잰다.", "rep": "혁신가 · 빼가기 선수", "warn": "NTR(남의 파트너 뺏기) · 노출", "exp": "경험 있음", "k": 5}, {"c": "hbtk", "n": "황보태경", "g": "권력", "a": 38, "s": "남", "side": "중립", "pref": "이성 선호", "seat": "PRALINA 그룹 장남·부회장", "look": "7:3으로 단정히 빗은 흑발, 매서운 삼백안과 굵은 눈썹. 185cm 각진 턱의 미중년.", "who": "PRALINA 그룹 장남이자 부회장. 근엄한 차기 회장 후보.", "rep": "근엄한 후계자 · 아버지 그늘", "warn": "숨겨진 복종 · 폭력성", "exp": "경험 있음", "k": 5}, {"c": "hbsr", "n": "황보서린", "g": "권력", "a": 33, "s": "여", "side": "타락", "pref": "모두 선호", "seat": "PRALINA 차녀·문화재단 이사장·OTTEX 담당", "look": "가슴 아래까지 내려오는 백금발 웨이브, 나른한 연보라 눈과 눈물점. 175cm 장신의 미녀.", "who": "PRALINA 차녀, 문화재단 이사장이자 OTTEX 담당. 우아한 예술 후원자.", "rep": "우아한 후원자 · 젊은 남자 소문", "warn": "연하 조련 · 스폰서", "exp": "경험 있음", "k": 5}, {"c": "ejh", "n": "은재하", "g": "권력", "a": 28, "s": "남", "side": "타락", "pref": "이성 선호", "seat": "PRALINA 혼외자·투자사 대표", "look": "반묶음한 은회색 장발에 청회색 눈, 검은 장갑. 188cm의 날렵한 미남.", "who": "PRALINA 회장의 혼외자. 젠틀한 투자사 대표로 업계에 돈을 대고 다닌다.", "rep": "젠틀한 큰손 · 출생 꼬리표", "warn": "지배 · 계약 플레이", "exp": "경험 있음", "k": 5}, {"c": "shn", "n": "소하늘", "g": "스타·라이벌", "a": 27, "s": "여", "side": "타락", "pref": "이성 선호", "seat": "티라미주 톱배우 '국민여동생'", "look": "허리까지 오는 밝은 밤색 생머리에 히메컷, 보조개 진 동그란 얼굴. 160cm의 청순한 미녀.", "who": "티라미주 톱배우, 별명 '국민여동생'. 팬레터를 전부 읽는다는 미담의 주인공.", "rep": "국민여동생 · 미담 제조기", "warn": "거울 · 노출 · 접대 과거", "exp": "경험 있음", "k": 5}, {"c": "kyj", "n": "감유진", "g": "스타·라이벌", "a": 29, "s": "여", "side": "중립", "pref": "모두 선호", "seat": "티라미주 매니저·소하늘 전담", "look": "뻗친 흑발 숏 울프컷에 검은 뿔테, 늘 내리깐 눈. 168cm 슬렌더의 쿨한 미녀.", "who": "소하늘 전담 매니저. 표정 하나 없이 모든 걸 막아 내는 철벽.", "rep": "철벽 매니저 · 말 안 통함", "warn": "결박(묶는 쪽)", "exp": "경험 있음", "k": 5}, {"c": "dg", "n": "도건", "g": "스타·라이벌", "a": 29, "s": "남", "side": "순수", "pref": "동성 선호", "seat": "티라미주 연기파 배우", "look": "짧게 쳐 올린 흑발, 짙은 눈썹 아래 호박색 눈과 눈썹 흉터. 190cm 근육질 상남자.", "who": "티라미주의 연기파 배우. 무심하고 거칠지만 스태프 이름은 다 외운다.", "rep": "연기 괴물 · 상남자", "warn": "땀 페티쉬", "exp": "경험 있음", "k": 5}, {"c": "adr", "n": "어도린", "g": "스타·라이벌", "a": 23, "s": "남", "side": "순수", "pref": "동성 선호", "seat": "마카룽 보이그룹 BLUEN 센터 RIN", "look": "민트 브릿지를 넣은 은백발 펌, 처진 연청안과 눈물점. 179cm의 섬세한 미소년상.", "who": "마카룽 보이그룹 BLUEN 센터 RIN. 무결한 무대로 유명한 이 시대의 얼굴.", "rep": "무결한 센터 · 스캔들 0", "warn": "리드 받는 쪽 · 칭찬 페티쉬 · 자기파괴", "exp": "경험 없음", "k": 5}, {"c": "jsa", "n": "진새아", "g": "스타·라이벌", "a": 24, "s": "여", "side": "순수", "pref": "모두 선호", "seat": "마카룽 걸그룹 VERMIL 리더", "look": "레드 브릿지 흑발 하이 포니테일, 붉은 눈과 송곳니. 170cm 복근 선명한 댄서 체형.", "who": "마카룽 걸그룹 VERMIL 리더. 멤버를 엄마처럼 챙기는 카리스마.", "rep": "엄마 리더 · 걸크러시", "warn": "지배 · 결박", "exp": "경험 있음", "k": 5}, {"c": "sto", "n": "석태오", "g": "스타·라이벌", "a": 25, "s": "남", "side": "타락", "pref": "모두 선호", "seat": "몽블란 모델 겸 FOZ 크리에이터", "look": "목덜미까지 오는 금발 울프, 웃는 녹안과 주근깨, 혀 피어싱. 186cm 몸짱.", "who": "몽블란 모델 겸 FOZ 브이로거. 뭐든 다 찍어 올리는 해맑은 인싸.", "rep": "해맑은 몸짱 · 조회수 중독", "warn": "노출 · 19금 방송", "exp": "경험 있음", "k": 5}, {"c": "chn", "n": "채하늬", "g": "스타·라이벌", "a": 21, "s": "여", "side": "순수", "pref": "모두 선호", "seat": "마카룽 VERMIL 동생 그룹 데뷔조 후보 연습생", "look": "정수리 아호게가 선 체리레드 단발, 동그란 호박색 눈과 볼 홍조. 158cm 상큼한 미녀.", "who": "마카룽 VERMIL 동생 그룹 데뷔조 후보 연습생. 해맑은 노력파 막내.", "rep": "데뷔조 유망주 · 보컬 재능", "warn": "초커·소유 표시(리드 받는 쪽)", "exp": "경험 없음", "k": 5}, {"c": "ojs", "n": "오지솔", "g": "제작·방송", "a": 37, "s": "여", "side": "타락", "pref": "모두 선호", "seat": "HYENO 스타 예능 PD", "look": "코랄 핑크 숏 보브에 거꾸로 쓴 캡, 졸린 눈과 장난스러운 입꼬리. 165cm 글래머.", "who": "HYENO 스타 예능 PD. 무명에게 기회를 주는 쿨한 사람이라는 평.", "rep": "시청률 마녀 · 악마의 편집", "warn": "관음 · 19금 리얼리티", "exp": "경험 있음", "k": 5}, {"c": "ksh", "n": "국시혁", "g": "제작·방송", "a": 36, "s": "남", "side": "순수", "pref": "이성 선호", "seat": "EAGLO 드라마 PD", "look": "단정한 옆 가르마 흑갈색 머리에 은테 안경, 가늘고 긴 홑꺼풀 눈. 179cm 마른 지성미.", "who": "EAGLO 드라마 PD. 완성도 하나로 버텨 온 원칙주의 장인.", "rep": "원칙주의 장인 · 깐깐함", "warn": "제복 페티쉬", "exp": "경험 있음", "k": 5}, {"c": "neg", "n": "나은결", "g": "제작·방송", "a": 33, "s": "여", "side": "중립", "pref": "이성 선호", "seat": "OTTEX 메인 작가", "look": "대충 묶은 먹색 긴 머리, 다크서클 진 회색 눈에 헐렁한 카디건. 158cm의 무기력한 미녀.", "who": "OTTEX 메인 작가. 얼굴을 안 비추는 은둔형 천재.", "rep": "은둔 천재 · 막장 장인", "warn": "더티 토크", "exp": "경험 있음", "k": 5}, {"c": "tj", "n": "탁준", "g": "제작·방송", "a": 35, "s": "남", "side": "순수", "pref": "이성 선호", "seat": "카스벨라 국민 MC", "look": "쉼표 머리 갈색 머리, 둥근 강아지 눈과 덧니. 180cm 탄탄한 훈남.", "who": "카스벨라 국민 MC. 19금 드립으로 판을 데우는 사람. 이혼하면서 전 재산을 거의 내준 일로 더 사랑받았다.", "rep": "국민 MC · 드립왕 · 쿨한 이혼", "warn": "보이스 페티쉬 · 19금 농담", "exp": "경험 있음", "k": 5}, {"c": "ryk", "n": "류겸", "g": "제작·방송", "a": 36, "s": "남", "side": "타락", "pref": "동성 선호", "seat": "카스벨라 매니지먼트 실장", "look": "애쉬블루 투블럭 올백, 올라간 여우 눈과 눈 밑 점, 스리피스 정장. 183cm 능글 미남.", "who": "카스벨라 매니지먼트 실장. 무슨 일이든 '해결해 드리는' 사람.", "rep": "싹싹한 해결사 · 브로커", "warn": "정장·넥타이 페티쉬", "exp": "경험 있음", "k": 5}, {"c": "bsc", "n": "변상철", "g": "언론·여론", "a": 45, "s": "남", "side": "중립", "pref": "이성 선호", "seat": "VIPEN 대표 기자", "look": "흰머리 섞인 스포츠머리, 작은 눈과 수염 자국, 담배. 175cm 넉살 좋은 중년.", "who": "VIPEN 대표 기자. 동네 아저씨 같지만 손에 든 사진이 곧 권력.", "rep": "연예계 저승사자", "warn": "관찰·기록 · 스캔들 사진 협박", "exp": "경험 있음", "k": 5}, {"c": "pbr", "n": "편보라", "g": "언론·여론", "a": 29, "s": "여", "side": "중립", "pref": "동성 선호", "seat": "VIPEN 파파라치", "look": "한쪽 눈을 덮는 보라색 긴 단발, 목에 건 카메라와 코 피어싱. 163cm 마른 체형.", "who": "VIPEN 파파라치. 말없이 렌즈 뒤에만 있는 사람.", "rep": "그림자 · 찍히면 끝", "warn": "관음 · 집착", "exp": "경험 있음", "k": 5}, {"c": "hdh", "n": "한도해", "g": "언론·여론", "a": 33, "s": "남", "side": "중립", "pref": "모두 선호", "seat": "ROBIX 탐사 기자", "look": "부스스한 다크브라운 앞머리에 둥근 안경, 걷어 올린 셔츠 소매. 181cm 다정한 미남.", "who": "ROBIX 탐사 기자. 피해자 편에 서는 정의파로 통한다.", "rep": "정론 기자 · 쓰면 확정", "warn": "손·안경 페티쉬 · 집요함", "exp": "경험 없음", "k": 5}, {"c": "kmj", "n": "기민재", "g": "언론·여론", "a": 28, "s": "남", "side": "중립", "pref": "이성 선호", "seat": "JACKAN 폭로 채널 운영자", "look": "검정·형광 초록 투톤 언더컷, 노란 삼백안에 턱까지 내린 마스크. 181cm 날 선 미남.", "who": "JACKAN 폭로 채널 운영자. 사이다 정의를 파는 사이버 렉카.", "rep": "사이다 렉카 · 고소 단골", "warn": "굴욕(리드 받는 쪽)", "exp": "경험 없음", "k": 5}, {"c": "kmr", "n": "금미란", "g": "곁·팬", "a": 49, "s": "여", "side": "순수", "pref": "동성 선호", "seat": "슈드림 대표", "look": "와인색 웨이브 단발, 웃는 눈매와 진한 립, 빈티지 무대풍 옷. 167cm 풍만한 미중년.", "who": "왕년 톱스타, 지금은 망하기 직전 슈드림 대표. 정 많은 큰언니.", "rep": "왕년의 디바 · 큰언니", "warn": "보이스 페티쉬(노랫소리)", "exp": "경험 있음", "k": 5}, {"c": "btm", "n": "반태민", "g": "곁·팬", "a": 35, "s": "남", "side": "순수", "pref": "이성 선호", "seat": "슈드림 트레이너 겸 실장", "look": "주황 탈색 곱슬 펌, 동그란 눈과 까불거리는 웃음, 무릎 보호대. 180cm 근육질.", "who": "슈드림 트레이너 겸 실장. 부상으로 은퇴한 천재 댄서 출신.", "rep": "분위기 메이커 · 실력 트레이너", "warn": "다리·발 페티쉬 · 봉사", "exp": "경험 있음", "k": 5}, {"c": "jkkh", "n": "제갈경훈", "g": "곁·팬", "a": 43, "s": "남", "side": "순수", "pref": "이성 선호", "seat": "마들린 연기파 배우", "look": "오른쪽 앞에 흰 새치가 낀 넘긴 흑발, 깊게 처진 눈과 결혼반지. 184cm 묵직한 미중년.", "who": "마들린 연기파 배우. 엄격한 연기 선생이자 사별한 아내를 여전히 기억하는 사람.", "rep": "연기의 신 · 거래 0", "warn": "손·촉감 페티쉬", "exp": "경험 있음", "k": 5}, {"c": "swhr", "n": "선우하린", "g": "곁·팬", "a": 32, "s": "여", "side": "순수", "pref": "모두 선호", "seat": "마들린 메소드 여배우", "look": "허리까지 오는 칠흑 생머리, 갈색·회색 오드아이의 몽롱한 눈. 169cm 슬렌더 미녀.", "who": "마들린 메소드 여배우. 배역에 통째로 들어가는 연기파.", "rep": "메소드 장인 · 4차원", "warn": "역할극", "exp": "경험 있음", "k": 5}, {"c": "eds", "n": "음다솜", "g": "곁·팬", "a": 24, "s": "여", "side": "중립", "pref": "이성 선호", "seat": "홈마 겸 제보자·대학원생", "look": "핑크브라운 양갈래, 동그란 큰 눈과 볼 주근깨, 대포 카메라. 155cm 아담한 볼륨.", "who": "대학원생이자 유명 홈마. 팬덤을 묶는 착하고 성실한 아이.", "rep": "착한 홈마 · 제보 루트", "warn": "최애 소지품 페티쉬 · 집착", "exp": "경험 없음", "k": 5}, {"c": "bsw", "n": "방석우", "g": "곁·팬", "a": 39, "s": "남", "side": "타락", "pref": "모두 선호", "seat": "큰손 후원자·사업가", "look": "볼륨 있게 넘긴 리젠트, 웃는 눈매와 짧은 수염, 명품 시계. 178cm 호탕한 미중년.", "who": "큰손 후원자 사업가. 무명 시절부터 통 크게 밀어주는 아저씨.", "rep": "통 큰 키다리 아저씨", "warn": "코스튬 역할극 · 스폰서", "exp": "경험 있음", "k": 5}, {"c": "myn", "n": "민유나", "g": "곁·팬", "a": 27, "s": "여", "side": "중립", "pref": "이성 선호", "seat": "익명 19금 웹소설 작가 '달밤'·낮엔 은행원", "look": "단정히 말아 올린 애쉬브라운 로우 번, 가늘게 웃는 눈과 블루라이트 안경. 163cm 슬렌더.", "who": "낮에는 모범 은행원. 밤의 정체는 아무도 모른다.", "rep": "모범 은행원 · (익명 작가 '달밤'은 19금 웹소설 1위)", "warn": "망상 · (가상의)실존 스타를 닮은 19금 창작", "exp": "경험 없음", "k": 5}, {"c": "nkh", "n": "남궁현", "g": "곁·팬", "a": 27, "s": "남", "side": "중립", "pref": "이성 선호", "seat": "영상 편집 프리랜서·짜깁기 영상 업자 'MIRROR'", "look": "눈까지 덮는 부스스한 흑발, 다크서클 진 회색 눈, 후드와 이어폰. 182cm 창백한 미남.", "who": "조용하고 성실한 프리랜서 영상 편집자.", "rep": "편집 실력 최상급 · 조용함", "warn": "관음 · 통제", "exp": "경험 없음", "k": 5}, {"c": "elo", "n": "엘로디 바셰", "g": "산업·접대", "a": 34, "s": "여", "side": "중립", "pref": "동성 선호", "seat": "해외 MERINGUA 크리에이티브 디렉터 Élodie Vacher(엘로디 바셰)", "look": "귀가 드러나는 백금 픽시컷, 날카로운 아이스블루 눈과 주근깨. 178cm 모델 출신 장신.", "who": "해외 명품 하우스 MERINGUA의 크리에이티브 디렉터. 무명을 단번에 알아보는 눈. 지금은 K국에서 활동 중.", "rep": "냉정한 미학자 · 뮤즈 사냥꾼", "warn": "레이스·원단 페티쉬 · 지배", "exp": "경험 있음", "k": 5}, {"c": "smjh", "n": "서문진혁", "g": "산업·접대", "a": 42, "s": "남", "side": "타락", "pref": "모두 선호", "seat": "SOUFFLA 클리닉 원장", "look": "단정한 은발 올백, 주름 하나 없는 인형 같은 얼굴에 흰 장갑. 183cm 슬림.", "who": "SOUFFLA 클리닉 원장. 톱스타들의 얼굴을 만든 완벽한 의사.", "rep": "신의 손 · 비밀 엄수", "warn": "피부·흉터 페티쉬", "exp": "경험 있음", "k": 5}, {"c": "mjt", "n": "마종태", "g": "산업·접대", "a": 48, "s": "남", "side": "빌런", "pref": "모두 선호", "seat": "티라미주 접대 담당 이사", "look": "새치 섞인 흑발을 단정히 넘긴 머리, 작고 처진 눈과 다크서클, 마르고 날카로운 얼굴. 165cm 살짝 구부정한 체형.", "who": "티라미주 접대 담당 이사. 굽신거리며 일 처리는 완벽한 집사.", "rep": "완벽한 집사 · 뒷방 이사", "warn": "관음 · 체취·속옷 페티쉬 · 접대", "exp": "경험 있음", "k": 1}, {"c": "leo", "n": "레오 하트웰", "g": "해외", "a": 30, "s": "남", "side": "타락", "pref": "모두 선호", "seat": "해외 톱배우 Leo Hartwell(레오 하트웰)", "look": "턱 기장 금발 웨이브, 청록 눈과 턱 보조개, 환한 웃음. 191cm 근육질 미남.", "who": "해외 블록버스터의 톱배우. 동료 배우를 존중하는 완벽한 신사. 지금은 K국에서 활동 중.", "rep": "해외 신사 · 파티 루머", "warn": "다자 관계", "exp": "경험 있음", "k": 5}, {"c": "msl", "n": "마리솔 크로스", "g": "해외", "a": 33, "s": "여", "side": "중립", "pref": "이성 선호", "seat": "해외 팝 디바 Marisol Cross(마리솔 크로스)", "look": "하이 하프업한 핫핑크 긴 머리, 금빛 눈과 긴 속눈썹, 입술 위 점. 170cm 글래머.", "who": "해외 팝 디바. 무대 위의 여신, 신인 피처링과 자선으로도 유명. 지금은 K국에서 활동 중.", "rep": "팝 여신 · 자선 디바", "warn": "보이스 페티쉬(귓속말)", "exp": "경험 있음", "k": 5}, {"c": "nagi", "n": "츠키시로 나기", "g": "해외", "a": 26, "s": "남", "side": "순수", "pref": "동성 선호", "seat": "해외 와라비보치 프로 국민 아이돌 月城 凪(츠키시로 나기)", "look": "은색 이너컬러 흑발 울프컷, 진홍 눈과 왕자님 미소. 180cm 섬세한 미남.", "who": "해외 와라비보치 프로의 국민 아이돌. 품행 방정한 왕자님. 지금은 K국에서 활동 중.", "rep": "해외 왕자님 · 모범생", "warn": "구속 · 눈가리개(리드 받는 쪽)", "exp": "경험 없음", "k": 5}, {"c": "sly", "n": "쑤란이", "g": "해외", "a": 29, "s": "여", "side": "타락", "pref": "이성 선호", "seat": "해외 GANACHA 미디어 부사장 苏兰仪(쑤란이)", "look": "허리까지 오는 흑발 히메컷, 날카로운 봉황눈과 붉은 립, 비취 귀걸이. 166cm 냉미녀.", "who": "해외 GANACHA 미디어 부사장. 냉정한 재벌 후계자. 지금은 K국에서 활동 중.", "rep": "얼음 후계자 · 계약 함정", "warn": "코스프레 강요", "exp": "경험 있음", "k": 5}, {"c": "adl", "n": "아델 로셰", "g": "해외", "a": 38, "s": "여", "side": "중립", "pref": "모두 선호", "seat": "해외 거장 영화감독 Adèle Roche(아델 로셰)", "look": "잔머리 흘러내린 곱슬 흑발 로우 번, 깊게 꺼진 녹안과 다크서클. 173cm 퇴폐미 장신.", "who": "해외 영화제 황금상 거장 감독. 무명을 발굴하는 진짜 예술가. 지금은 K국에서 활동 중.", "rep": "거장 · 배우 잡는 감독", "warn": "수치 · 심리 조련(사디즘) · 촬영장 학대", "exp": "경험 있음", "k": 5}, {"c": "mrs", "n": "모리스 펠", "g": "해외", "a": 50, "s": "남", "side": "빌런", "pref": "모두 선호", "seat": "해외 BADGEN 스튜디오 회장 Morris Fell(모리스 펠)", "look": "숱 많은 회색 올백과 짧은 수염, 늘어진 눈꺼풀의 노란 눈, 굵은 손가락의 금반지. 170cm 다부진 체격.", "who": "해외 BADGEN 스튜디오 회장. 시상식 단골 대부. 지금은 K국에서 활동 중.", "rep": "해외 영화계 대부 · 캐스팅 카우치", "warn": "강압 · 관음 · 캐스팅 카우치", "exp": "경험 있음", "k": 1}, {"c": "yzh", "n": "옌즈한", "g": "해외", "a": 31, "s": "남", "side": "중립", "pref": "모두 선호", "seat": "해외 국민 배우 严之寒(옌즈한)·GANACHA 전속", "look": "하이 포니테일로 묶은 허리까지 긴 흑발, 붉은 기 도는 긴 눈꼬리. 186cm 고고한 미남.", "who": "해외 국민 배우, GANACHA 전속. 사극 속 고결한 검객 그 자체. 지금은 K국에서 활동 중.", "rep": "국민 검객 · 고고함", "warn": "전통 의상 페티쉬", "exp": "경험 있음", "k": 5}];
+const ORGS = [{"t": "K국 기획사", "items": [{"n": "마카룽 엔터", "d": "아이돌 명가, K국 1위. 대표 그룹 BLUEN·VERMIL. 데뷔조 소문이 끊이지 않음", "b": "청담동 통유리 22층 · 지하 연습실 3개 층", "m": ["독고한", "어도린", "진새아", "채하늬"]}, {"n": "티라미주", "d": "배우·모델 대형 기획사. PRALINA 계열", "b": "한남동 유럽풍 석조 9층 · 대리석 로비와 샹들리에", "m": ["소하늘", "감유진", "도건", "마종태"]}, {"n": "몽블란", "d": "무섭게 크는 신흥 강자. 늘 화제의 중심", "b": "성수동 붉은 벽돌 공장 개조 5층 · 오픈형 사무실", "m": ["피세라", "석태오"]}, {"n": "카스벨라", "d": "예능인이 많은 중견 기획사", "b": "여의도 방송가 옆 12층 빌딩의 6개 층 임대", "m": ["탁준", "류겸"]}, {"n": "슈드림", "d": "실력파 소형 기획사. 사정이 어렵다는 말이 돎", "b": "망원동 낡은 3층 상가 · 분식집 위 사무실", "m": ["금미란", "반태민"]}, {"n": "마들린", "d": "배우 중심 부티크. 계약 깨끗하기로 유명", "b": "삼청동 한옥 개조 2층 · 대본 책장 리딩룸", "m": ["제갈경훈", "선우하린"]}]}, {"t": "방송·플랫폼", "items": [{"n": "EAGLO(이글로)", "d": "국민 드라마와 연말 시상식의 방송사", "b": "여의도 30층 방송센터 · 공개홀 3개", "m": ["국시혁"]}, {"n": "HYENO(하이에노)", "d": "센 리얼리티로 유명한 케이블", "b": "상암동 유리 외벽 15층 · 꺼지지 않는 편집실", "m": ["오지솔", "남궁현"]}, {"n": "OTTEX(오텍스)", "d": "K국 1위 OTT. 자극적인 오리지널", "b": "판교 곡선형 유리 25층 · 출입 카드 따로 쓰는 오리지널 본부", "m": ["나은결", "황보서린"]}, {"n": "PANDO(판도)", "d": "음원 차트와 음악 방송. 순위 잡음이 잦음", "b": "상암동 7층 사옥 · 외벽 실시간 차트 전광판", "m": []}, {"n": "FOZ(포즈)", "d": "크리에이터들의 글로벌 영상 플랫폼", "b": "강남 공유 오피스 3개 층 · 크리에이터 스튜디오", "m": ["석태오", "기민재"]}]}, {"t": "언론", "items": [{"n": "ROBIX(로빅스)", "d": "느리지만 믿을 만한 정론지", "b": "광화문 석조 8층 신문사 · 지하 자료실", "m": ["한도해"]}, {"n": "VIPEN(바이펜)", "d": "열애 특종 전문 매체", "b": "논현동 오피스텔 두 호실 · 블라인드 닫힌 창", "m": ["변상철", "편보라"]}, {"n": "JACKAN(재칸)", "d": "히터·FOZ의 폭로 채널", "b": "실체 없는 익명 채널 · 검은 배경 촬영", "m": ["기민재"]}, {"n": "MAGPIX(맥픽스)", "d": "포털 연예 뉴스", "b": "판교 포털 본사 2개 층 · 실시간 순위 모니터 벽", "m": []}]}, {"t": "돈줄·외모", "items": [{"n": "PRALINA(프랄리나) 그룹", "d": "K국 1위 재벌. 후계 구도에 시선이 쏠림", "b": "을지로 48층 그룹 타워 · 꼭대기 회장실", "m": ["황보태경", "황보서린", "은재하"]}, {"n": "NOUGAX(누가스)", "d": "깨끗한 이미지 모델만 쓰는 광고주", "b": "판교 목재 외관 6층 · 1층 브랜드 체험관", "m": []}, {"n": "SOUFFLA(수플라) 클리닉", "d": "스타들이 다니는 미용 클리닉", "b": "청담동 간판 없는 흰 7층 · 층마다 다른 출입구", "m": ["서문진혁"]}, {"n": "PARFAIX(파페익스)", "d": "성인용품·성 기술 숍 체인. 협찬 큰손", "b": "홍대 앞 핑크 네온 5층 플래그십", "m": []}]}, {"t": "해외 (K국에서 활동 중)", "items": [{"n": "BROWNIX(브라우닉스)", "d": "해외 최대 배우·감독 에이전시", "b": "여의도 고층 빌딩 35층 · 한강 전망", "m": ["레오 하트웰"]}, {"n": "BADGEN(배젠)", "d": "해외 대형 스튜디오. K국 합작에 돈을 댐. 뒷말이 많음", "b": "한남동 대저택 개조 사무실 · 금빛 장식과 유화", "m": ["모리스 펠"]}, {"n": "와라비보치 프로", "d": "해외 최대 아이돌 사무소", "b": "성수동 6층 · 규율표 붙은 연습실", "m": ["츠키시로 나기"]}, {"n": "GANACHA(가나차)", "d": "돈으로 판을 흔드는 해외 거대 미디어", "b": "삼성동 40층 타워 위층 전체 · 붉은 카펫", "m": ["쑤란이", "옌즈한"]}, {"n": "MERINGUA(머랭가)", "d": "모델 등용문인 해외 명품 하우스", "b": "청담동 하얀 곡선 5층 플래그십 · 꼭대기 아틀리에", "m": ["엘로디 바셰"]}]}, {"t": "소속 없음", "items": [{"n": "프리·개인", "d": "어느 조직에도 묶이지 않은 사람들", "b": "", "m": ["음다솜", "방석우", "민유나", "마리솔 크로스", "아델 로셰"]}]}];
+const GROUPS = [...new Set(CHARS.map(c => c.g))];
+const SIDES = ['순수','타락','중립','빌런'];
+const SIDE_C = {순수:'#f4f2ec',타락:'#000',중립:'#5a5852',빌런:'#6e1418'};
+const NUMS = [['01','평상 · 무표정 · 담담 · 업무 · 대화'],['02','냉담 · 경계 · 분노 · 위협'],['03','기쁨 · 호감 · 장난 · 여유'],['n01','유혹 · 도발 · 은근한 끌림'],['n02','관능 · 노출 · 정사']];
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let cur = null;
-const cnt = c => ONLY01.has(c) ? 1 : 5;
-{ const all = GROUPS.flatMap(g => g.chars); const tot = all.reduce((a, c) => a + cnt(c.c), 0);
-  document.getElementById('total').innerHTML = `인물 <b>${all.length}</b>명 · 이미지 총 <b>${tot}</b>장 <span style="color:#9c9890;font-size:13px">(🔞 모드 이미지 포함, 썸네일 제외)</span>`; }
+const byName = n => CHARS.find(c => c.n === n);
 
-/* tabs */
+/* ---------- tabs ---------- */
+let cur = null;
 function show(tab, push){
   const pv = tab === 'preview';
-  $('#intro').hidden = pv; $('#preview').hidden = !pv;
-  $('#t-intro').setAttribute('aria-selected', !pv);
-  $('#t-preview').setAttribute('aria-selected', pv);
+  $('#intro').hidden = pv; $('#preview').hidden = !pv; $('#subnav').hidden = pv;
+  $('#t-intro').setAttribute('aria-selected', !pv); $('#t-preview').setAttribute('aria-selected', pv);
   if (push) history.replaceState(null, '', pv ? '#preview' + (cur ? '-' + cur.c : '') : '#intro');
   window.scrollTo(0, 0);
 }
 $('#t-intro').onclick = () => show('intro', true);
 $('#t-preview').onclick = () => show('preview', true);
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'); if (t){ show(t.dataset.tab, true); return; }
+  const g = e.target.closest('[data-go]'); if (g){ document.querySelector(g.dataset.go).scrollIntoView({behavior:'smooth'}); }
+  const p = e.target.closest('[data-pv]'); if (p){ closeSheet(); pick(p.dataset.pv); show('preview', false); centerStrip(); history.replaceState(null,'','#preview-'+p.dataset.pv); }
+});
+/* subnav highlight */
+const secs = [...document.querySelectorAll('#intro section.s')];
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ document.querySelectorAll('#subnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const on = document.querySelector('#subnav a.on'); if (on) on.scrollIntoView({block:'nearest', inline:'center'}); } }), {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s => io.observe(s));
+$('#subnav').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); });
 
-/* picker */
-function renderPick(){
+/* ---------- jobs ---------- */
+const JOBS = [['🎬','배우','오디션과 촬영장, 그리고 대본 밖의 술자리.','이름 있는 배역'],['🎤','가수·아이돌','데뷔조, 컴백, 1위, 그리고 회장실 층 엘리베이터.','데뷔'],['🎙️','방송인','고정 자리 하나를 두고 벌이는 웃는 얼굴의 전쟁.','고정 프로그램 하나'],['📋','매니저','담당 연예인의 스케줄과 비밀이 당신 손에 있습니다.','담당 아티스트의 첫 고정 스케줄'],['📸','모델','런웨이와 앰버서더, 그리고 체중계.','브랜드 메인 모델 한 번'],['🎥','제작진(PD·작가)','캐스팅 권한이라는 가장 위험한 장난감.','내 이름이 걸린 첫 작품'],['📱','크리에이터','방송국 없이 조회수 하나로 크는 채널.','구독자 10만 또는 첫 협찬'],['📰','기자','남의 커리어를 올리고 끝내기도 하는 기사의 주인.','첫 단독 기사']];
+$('#jobs').innerHTML = JOBS.map(([i,t,d,g]) => `<div class="job"><div class="ic">${i}</div><h4>${t}</h4><p>${d}</p><div class="goal">${g}</div></div>`).join('');
+
+/* ---------- roll demo ---------- */
+const RAR = [{l:'FAIL',n:'실패',c:'#8b8b99',g:'rgba(139,139,153,.25)',bg:'linear-gradient(160deg,#2a2a33,#18181f)'},{l:'RARE',n:'소 성공',c:'#6aa8ff',g:'rgba(106,168,255,.45)',bg:'linear-gradient(160deg,#1c2a45,#121826)'},{l:'EPIC',n:'중 성공',c:'#b77cff',g:'rgba(183,124,255,.55)',bg:'linear-gradient(160deg,#2c1d45,#160f24)'},{l:'LEGEND',n:'대 성공',c:'#ffd45c',g:'rgba(255,212,92,.7)',bg:'linear-gradient(160deg,#4a3814,#1d1608)'}];
+const TIER_N = ['실패','소','중','대'];
+const tierOf = d => d <= 3 ? 0 : d <= 6 ? 1 : d <= 9 ? 2 : 3;
+const TB = ['#2a2a33','#1c2a45','#2c1d45','#4a3814'], TC = ['#b5b5c2','#8ebcff','#c9a0ff','#ffd45c'];
+$('#tiers').innerHTML = Array.from({length:10}, (_, i) => { const d = i + 1, t = tierOf(d); return `<div data-d="${d}" style="background:${TB[t]};color:${TC[t]}">${d}<small>${TIER_N[t]}</small></div>`; }).join('');
+let dice = [7,3,8], mod = 0;
+function renderRoll(){
+  const sum = dice.reduce((a,b) => a+b, 0), last = sum % 10 || 10;
+  const adj = Math.max(1, Math.min(10, last + mod*2)), bi = tierOf(last), fi = tierOf(adj), R = RAR[fi];
+  dice.forEach((n,i) => $('#d'+i).textContent = n);
+  $('#rCalc').innerHTML = `→ <b>${last}</b>` + (mod ? ` ${mod>0?'+2':'−2'} → <b>${adj}</b>` : '');
+  const f = $('#rFront'); f.style.background = R.bg; f.style.border = `1px solid ${R.c}`; f.style.boxShadow = `0 0 28px ${R.g}, inset 0 0 40px ${R.g}`;
+  $('#rWhat2').textContent = '◆ EAGLO 미니시리즈 오디션 · 연기';
+  const lb = $('#rLabel'); lb.textContent = R.l; lb.style.background = R.c;
+  const nm = $('#rName'); nm.textContent = R.n; nm.style.color = R.c; nm.style.textShadow = `0 0 18px ${R.g}`;
+  $('#rBase').textContent = `기본 ${TIER_N[bi]}` + (mod ? ` → ${mod>0?'▲ 강점':'▼ 약점'}` : '');
+  document.querySelectorAll('#tiers div').forEach(d => d.classList.toggle('hit', +d.dataset.d === adj));
+}
+const flip = $('#flip');
+flip.onclick = () => flip.classList.toggle('open');
+flip.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); flip.click(); } };
+$('#modSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; mod = +b.dataset.m; document.querySelectorAll('#modSeg button').forEach(x => x.classList.toggle('on', x === b)); renderRoll(); };
+$('#reroll').onclick = () => {
+  flip.classList.remove('open');
+  setTimeout(() => { dice = Array.from({length:3}, () => 1 + Math.floor(Math.random()*10)); renderRoll(); flip.classList.add('open'); }, 450);
+};
+renderRoll();
+
+/* ---------- scale demo ---------- */
+const BANDS = [
+  {k:'타락',min:-100,max:-61,bg:'#0b0b12',panel:'#15141f',line:'#2a2838',text:'#f4f1ea',acc:'#ff3d8b',tag:'BLACK',say:'검은 쪽이 당신을 반깁니다.'},
+  {k:'물듦',min:-60,max:-21,bg:'#1a1620',panel:'#241f2c',line:'#383042',text:'#efe9f3',acc:'#d0559e',tag:'DUSK',say:'손에 묻은 건 잘 지워지지 않습니다.'},
+  {k:'회색',min:-20,max:20,bg:'#3b3b44',panel:'#474752',line:'#5a5a66',text:'#f0f0f5',acc:'#c9c4e0',tag:'GREY',say:'아직 어느 쪽도 아닙니다.'},
+  {k:'결백',min:21,max:60,bg:'#f1f0f7',panel:'#ffffff',line:'#e0deec',text:'#34344a',acc:'#8d84cc',tag:'IVORY',say:'깨끗한 이름에는 그만큼 시선이 붙습니다.'},
+  {k:'순백',min:61,max:100,bg:'#fbf9ff',panel:'#ffffff',line:'#ece7f8',text:'#3b3a4f',acc:'#a48bdc',tag:'WHITE',say:'너무 흰 것은 더럽히고 싶어지는 법입니다.'}];
+function renderScale(v){
+  const B = BANDS.find(b => v >= b.min && v <= b.max), box = $('#scaleBox');
+  box.style.background = B.bg; box.style.color = B.text; box.style.borderColor = B.line;
+  box.style.setProperty('--acc', B.acc);
+  const ang = v / 100 * 14;
+  $('#beam').style.transform = `rotate(${ang}deg)`;
+  $('#panL').style.transform = `rotate(${-ang}deg)`; $('#panL').style.transformOrigin = '40px 40px';
+  $('#panR').style.transform = `rotate(${-ang}deg)`; $('#panR').style.transformOrigin = '280px 40px';
+  $('#pivot').setAttribute('fill', B.acc);
+  document.querySelectorAll('#bands span').forEach(s => s.classList.toggle('on', s.textContent === B.k));
+  $('#bandLine').textContent = `${B.k} ${v > 0 ? '+' + v : v} · ${B.say}`;
+  const ml = $('#miniLedger'); ml.style.background = B.panel; ml.style.border = `1px solid ${B.line}`; ml.style.color = B.text;
+  const dark = v <= 20; const lg = ml.querySelector('.lg'); lg.style.background = dark ? '#fff' : '#111118'; lg.style.color = dark ? '#111118' : '#fff';
+  const tg = $('#mlTag'); tg.textContent = `${B.tag} · ${B.k}`; tg.style.background = B.acc; tg.style.color = dark ? '#0b0b12' : '#fff';
+}
+$('#rng').oninput = e => renderScale(+e.target.value);
+renderScale(0);
+
+/* ---------- people ---------- */
+const cnt = {}; SIDES.forEach(s => cnt[s] = CHARS.filter(c => c.side === s).length);
+$('#pplCount').textContent = `총 ${CHARS.length}명`;
+$('#sexLine').innerHTML = `남자 <b>${CHARS.filter(c=>c.s==='남').length}</b>명 · 여자 <b>${CHARS.filter(c=>c.s==='여').length}</b>명`;
+$('#dist').innerHTML = SIDES.map(s => `<i style="width:${cnt[s]/CHARS.length*100}%;background:${SIDE_C[s]}${s==='순수'?'':''}"></i>`).join('');
+$('#distL').innerHTML = SIDES.map(s => `<span style="--c:${SIDE_C[s]};${s==='타락'?'':''}">${s} ${cnt[s]}명</span>`).join('');
+let pg = '전체', ps = '';
+function chipRow(el, items, on, extra){ el.innerHTML = items.map(([k,label,n]) => `<button class="fchip${k===on?' on':''}" data-k="${esc(k)}">${label}${n!=null?`<span class="n">${n}</span>`:''}</button>`).join(''); }
+function renderPeople(){
+  chipRow($('#pplGroups'), [['전체','전체',CHARS.length], ...GROUPS.map(g => [g,g,CHARS.filter(c=>c.g===g).length])], pg);
+  chipRow($('#pplSides'), [['','모든 성향'], ...SIDES.map(s => [s,s,cnt[s]])], ps);
+  const list = CHARS.filter(c => (pg==='전체'||c.g===pg) && (!ps||c.side===ps));
+  $('#people').innerHTML = list.length ? list.map(c => `<button class="pc" data-c="${c.c}"><img src="img/${c.c}_int.webp" alt="" loading="lazy"><span class="side-badge sb-${c.side}">${c.side}</span><div class="ov"><div class="nm">${esc(c.n)}</div><div class="st">${esc(c.seat)}</div></div></button>`).join('') : '<div class="empty">조건에 맞는 인물이 없습니다.</div>';
+}
+$('#pplGroups').onclick = e => { const b = e.target.closest('.fchip'); if (b){ pg = b.dataset.k; renderPeople(); } };
+$('#pplSides').onclick = e => { const b = e.target.closest('.fchip'); if (b){ ps = b.dataset.k; renderPeople(); } };
+$('#people').onclick = e => { const b = e.target.closest('.pc'); if (b) openSheet(b.dataset.c); };
+renderPeople();
+
+function openSheet(code){
+  const c = CHARS.find(x => x.c === code);
+  const orgs = ORGS.flatMap(g => g.items).filter(o => o.m.includes(c.n)).map(o => o.n);
+  $('#sheetRoot').innerHTML = `<div class="sheet-bg" id="sheetBg"><div class="sheet" role="dialog" aria-label="${esc(c.n)}">
+    <button class="x" aria-label="닫기">×</button>
+    <div class="sheet-top"><img src="img/${c.c}_int.webp" alt=""><div>
+      <h3>${esc(c.n)}</h3><div class="seat">${esc(c.seat)}</div>
+      <div class="chips"><span class="pill">${c.a}세 · ${c.s}</span><span class="pill sb-${c.side}" style="border:0">${c.side}</span><span class="pill">${esc(c.pref)}</span></div>
+      ${orgs.length ? `<div style="font-size:12px;color:var(--sub);margin-top:8px">소속 · ${orgs.map(esc).join(' · ')}</div>` : ''}
+    </div></div>
+    <div class="bd">
+      <div class="kv"><small>LOOK</small>${esc(c.look)}</div>
+      <div class="kv"><small>WHO</small>${esc(c.who)}</div>
+      <div class="kv"><small>REPUTATION</small>${esc(c.rep)}</div>
+      ${c.warn ? `<details class="wk"><summary>⚠ 주의 키워드</summary><div style="font-size:13px;margin-top:6px;color:#f4d9db">${esc(c.warn)}<div style="color:var(--sub);margin-top:2px">${esc(c.exp)}</div></div></details>` : ''}
+      <button class="btn pri" data-pv="${c.c}">이 인물 이미지 미리보기 (${c.k}장)</button>
+    </div></div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+function closeSheet(){ $('#sheetRoot').innerHTML = ''; document.body.style.overflow = ''; }
+$('#sheetRoot').addEventListener('click', e => { if (e.target.id === 'sheetBg' || e.target.closest('.x')) closeSheet(); });
+
+/* ---------- orgs ---------- */
+let oc = ORGS[0].t;
+const BLD = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>';
+function renderOrgs(){
+  chipRow($('#orgTabs'), ORGS.map(g => [g.t, g.t, g.items.length]), oc);
+  const g = ORGS.find(x => x.t === oc);
+  $('#orgs').innerHTML = g.items.map(o => `<div class="org"><h4>${esc(o.n)}</h4><div class="d">${esc(o.d)}</div>${o.b ? `<div class="bl">${BLD}<span>${esc(o.b)}</span></div>` : ''}${o.m.length ? `<div class="mem">${o.m.map(n => { const c = byName(n); const col = {순수:'#f4f2ec',타락:'#ff6fa5',중립:'#b9b3cf',빌런:'#ff6b6b'}[c?.side] || '#999'; return `<button data-sheet="${c?c.c:''}" style="color:${col};border:1px solid ${col}66">${esc(n)}</button>`; }).join('')}</div>` : ''}</div>`).join('');
+}
+$('#orgTabs').onclick = e => { const b = e.target.closest('.fchip'); if (b){ oc = b.dataset.k; renderOrgs(); } };
+$('#orgs').onclick = e => { const b = e.target.closest('[data-sheet]'); if (b && b.dataset.sheet) openSheet(b.dataset.sheet); };
+renderOrgs();
+
+/* ---------- ledger mock ---------- */
+const IC = {
+  status:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  plan:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  rel:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  wiki:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  world:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+  guide:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'};
+const LG = [['status','상태','지금 목표, 흑과 백, 인기도, 타이틀, 자질, 변수',['지금 목표','흑과 백','인기도','타이틀','자질','변수']],
+  ['plan','일정','메인·서브 스케줄과 진행 중인 사건',['메인 스케줄','서브 스케줄','사건']],
+  ['rel','관계','만난 사람과의 관계 단계, 그 사람이 당신을 보는 시선, 🔥',['증오','부정','중립','긍정','애정','🔥']],
+  ['wiki','인물',`${CHARS.length}명의 프로필을 그룹별로 보고 검색`,GROUPS],
+  ['world','세계','회사·조직, 건물, 소속 인물',ORGS.map(g => g.t)],
+  ['guide','가이드','사용법과 명령어 버튼',['사용법','명령어']]];
+let lt = 'status';
+function renderLedger(){
+  $('#lgTabs').innerHTML = LG.map(([k,t]) => `<button class="${k===lt?'on':''}" data-k="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>${t}</button>`).join('');
+  const [, t, d, items] = LG.find(x => x[0] === lt);
+  $('#lgPanel').innerHTML = `<h5>${t}</h5><div style="font-size:13px;color:#d4d4de;margin-bottom:10px">${esc(d)}</div><div class="chips">${items.map(i => `<span class="chip">${esc(i)}</span>`).join('')}</div>`;
+}
+$('#lgTabs').onclick = e => { const b = e.target.closest('button'); if (b){ lt = b.dataset.k; renderLedger(); } };
+renderLedger();
+
+/* ---------- commands ---------- */
+const CMDS = [['/점검','!C','직전 답의 문체를 점검합니다. 뒤에 지적할 내용을 붙여 보내도 됩니다.'],['/사건','!K','키워드로 지금 당장 일어날 사건 하나를 만듭니다. 뒤에 키워드를 붙여 보내세요.'],['/대형사건','!A','지금 판을 뒤흔들 가장 큰 사건을 터뜨립니다.'],['/보고서','!X','행위 보고서를 씁니다. 뒤에 인물 이름을 붙이면 그 사람, 없으면 지금 상대입니다.'],['/커뮤니티','!S','히터와 게시판에서 지금 오가는 대중 반응을 봅니다.'],['/가십','!P','근처에서 기사나 찌라시, 문서 한 건을 발견해 읽습니다.'],['/상태창복구','!R','상태창 형식을 바로잡고 이야기는 그대로 이어 갑니다. 뒤에 하고 싶은 말이나 행동을 붙여도 됩니다.']];
+$('#cmds').innerHTML = CMDS.map(([t,k,d]) => `<button class="cmd" data-cp="${k}"><b>${t}</b><code>${k}</code><span class="cp">복사</span><div>${d}</div></button>`).join('');
+$('#cmds').onclick = async e => {
+  const b = e.target.closest('.cmd'); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.cp); } catch(_) {}
+  b.classList.add('done'); b.querySelector('.cp').textContent = '복사됨'; setTimeout(() => { b.classList.remove('done'); b.querySelector('.cp').textContent = '복사'; }, 1400);
+};
+
+/* ---------- preview ---------- */
+const total = CHARS.reduce((a,c) => a + c.k, 0);
+$('#statImg').textContent = total;
+$('#total').innerHTML = `<span>인물 <b>${CHARS.length}</b>명</span><span>이미지 총 <b>${total}</b>장</span><span class="muted" style="font-size:12.5px">🔞 모드 이미지 포함, 썸네일 제외</span>`;
+let vg = '전체';
+function renderStrip(){
+  chipRow($('#pvGroups'), [['전체','전체',CHARS.length], ...GROUPS.map(g => [g,g,CHARS.filter(c=>c.g===g).length])], vg);
   const q = $('#q').value.trim();
-  let html = '', n = 0;
-  for (const g of GROUPS){
-    const list = g.chars.filter(c => !q || c.n.includes(q) || c.c.includes(q.toLowerCase()));
-    if (!list.length) continue;
-    n += list.length;
-    html += `<div class="grp"><div class="grp-t">${esc(g.g)} · ${list.length}명</div><div class="grid">` +
-      list.map(c => `<button class="th" data-c="${c.c}" aria-pressed="${cur && cur.c === c.c}"><img src="img/${c.c}_int.webp" alt="" loading="lazy"><span>${esc(c.n)}<small style="display:block;color:#9c9890;font-size:11px">${cnt(c.c)}장</small></span></button>`).join('') +
-      `</div></div>`;
-  }
-  $('#pick').innerHTML = n ? html : '<div class="empty">찾는 인물이 없습니다.</div>';
+  const list = CHARS.filter(c => (vg==='전체'||c.g===vg) && (!q || c.n.includes(q) || c.c.includes(q.toLowerCase())));
+  $('#strip').innerHTML = list.length ? list.map(c => `<button class="th" data-c="${c.c}" aria-pressed="${cur&&cur.c===c.c}"><img src="img/${c.c}_int.webp" alt="" loading="lazy"><span>${esc(c.n)}<small>${c.k}장</small></span></button>`).join('') : '<div class="empty">찾는 인물이 없습니다.</div>';
+  centerStrip();
 }
-function find(code){ for (const g of GROUPS) for (const c of g.chars) if (c.c === code) return c; return null; }
+function centerStrip(){ const st = $('#strip'), on = st.querySelector('[aria-pressed="true"]'); if (on) st.scrollLeft = on.offsetLeft - st.offsetLeft - (st.clientWidth - on.offsetWidth) / 2; }
 function renderStage(){
-  const st = $('#stage');
-  if (!cur){ st.hidden = true; return; }
-  const adult = $('#adult').checked;
-  const only = ONLY01.has(cur.c);
-  const nums = only ? NUMS.slice(0,1) : NUMS;
-  st.innerHTML = `<div class="st-h"><b>${esc(cur.n)}</b><code>${cur.c}</code><span style="color:#9c9890;font-size:13px">이미지 ${cnt(cur.c)}장</span></div>
-    <div class="st-r">${esc(cur.r)}${only ? ' · 이 인물은 01 이미지만 나옵니다' : ''}</div>
-    <div class="shots">` + nums.map(([k, f]) => {
-      if (k === 'n02' && !adult) return `<figure class="shot locked"><div class="lock">🔞 모드 이미지입니다.<br>위의 「🔞 모드 이미지 보기」를 켜면 보입니다.</div><figcaption><b>${k}</b>${f}</figcaption></figure>`;
+  if (!cur){ $('#stage').innerHTML = '<div class="empty">위 목록에서 인물을 고르세요.</div>'; return; }
+  const adult = $('#adult').checked, nums = cur.k === 1 ? NUMS.slice(0,1) : NUMS;
+  $('#stage').innerHTML = `<div class="st-h"><img src="img/${cur.c}_int.webp" alt=""><div><h3>${esc(cur.n)} <code>${cur.c}</code><span class="pill">이미지 ${cur.k}장</span></h3><div class="r">${esc(cur.seat)}${cur.k===1?' · 이 인물은 01 이미지만 나옵니다':''}</div></div></div>
+    <div class="shots">` + nums.map(([k,f]) => {
+      if (k === 'n02' && !adult) return `<figure class="shot"><div class="lock">🔞 모드 이미지입니다.<br>「🔞 모드 이미지 보기」를 켜면 보입니다.</div><figcaption><code>${k}</code>${f}</figcaption></figure>`;
       const src = `img/${cur.c}_${k}.webp`;
-      return `<figure class="shot"><button data-z="${src}" data-cap="${esc(cur.n)} · ${k}"><img src="${src}" alt="${esc(cur.n)} ${k}" loading="lazy"></button><figcaption><b>${k}</b>${f}</figcaption></figure>`;
-    }).join('') + `</div>`;
-  st.hidden = false;
+      return `<figure class="shot"><button data-z="${src}" data-cap="${esc(cur.n)} · ${k}"><img src="${src}" alt="${esc(cur.n)} ${k}" loading="lazy"></button><figcaption><code>${k}</code>${f}</figcaption></figure>`;
+    }).join('') + '</div>';
 }
-function pick(code, scroll){
-  cur = find(code);
-  renderStage(); renderPick();
+function pick(code){
+  cur = CHARS.find(c => c.c === code) || null;
+  if (cur && vg !== '전체' && cur.g !== vg) vg = '전체';
+  renderStrip(); renderStage();
   if (cur) history.replaceState(null, '', '#preview-' + cur.c);
-  if (cur && scroll) $('#stage').scrollIntoView({behavior:'smooth', block:'start'});
 }
-$('#pick').addEventListener('click', e => { const b = e.target.closest('.th'); if (b) pick(b.dataset.c, true); });
-$('#q').addEventListener('input', renderPick);
+$('#pvGroups').onclick = e => { const b = e.target.closest('.fchip'); if (b){ vg = b.dataset.k; renderStrip(); } };
+$('#strip').onclick = e => { const b = e.target.closest('.th'); if (b) pick(b.dataset.c); };
+document.querySelectorAll('.strip-nav').forEach(b => b.onclick = () => $('#strip').scrollBy({left: +b.dataset.d * $('#strip').clientWidth * .8, behavior:'smooth'}));
+$('#q').addEventListener('input', renderStrip);
 $('#adult').addEventListener('change', renderStage);
 
-/* lightbox */
 const lb = $('#lb');
-$('#stage').addEventListener('click', e => {
-  const b = e.target.closest('[data-z]'); if (!b) return;
-  lb.querySelector('img').src = b.dataset.z; lb.querySelector('p').textContent = b.dataset.cap; lb.hidden = false;
-});
+$('#stage').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; lb.querySelector('img').src = b.dataset.z; lb.querySelector('p').textContent = b.dataset.cap; lb.hidden = false; });
 lb.onclick = () => { lb.hidden = true; lb.querySelector('img').removeAttribute('src'); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) lb.onclick(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ if (!lb.hidden) lb.onclick(); else closeSheet(); } });
 
-/* start */
-renderPick();
+/* ---------- start ---------- */
 function fromHash(){
   const h = location.hash.slice(1);
-  if (h.startsWith('preview')){ const c = h.split('-')[1]; if (c && (!cur || cur.c !== c)) pick(c, false); show('preview', false); }
+  if (h.startsWith('preview')){ const c = h.split('-')[1]; pick(c || (cur ? cur.c : CHARS[0].c)); show('preview', false); centerStrip(); }
   else if (h === 'intro' || h === '') show('intro', false);
 }
 window.addEventListener('hashchange', fromHash);
+const h0 = location.hash;
+pick(CHARS[0].c); history.replaceState(null, '', location.pathname + h0);
 fromHash();
 </script>
 </body>
