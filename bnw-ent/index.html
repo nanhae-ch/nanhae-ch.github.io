@@ -660,7 +660,7 @@ document.addEventListener('click', e => {
 });
 /* subnav highlight */
 const secs = [...document.querySelectorAll('#intro section.s')];
-const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ document.querySelectorAll('#subnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const on = document.querySelector('#subnav a.on'); if (on) on.scrollIntoView({block:'nearest', inline:'center'}); } }), {rootMargin:'-45% 0px -50% 0px'});
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ document.querySelectorAll('#subnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const on = document.querySelector('#subnav a.on'), nv = $('#subnav'); if (on) nv.scrollTo({left: on.offsetLeft - nv.offsetLeft - (nv.clientWidth - on.offsetWidth) / 2, behavior:'smooth'}); } }), {rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s => io.observe(s));
 $('#subnav').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); });
 
