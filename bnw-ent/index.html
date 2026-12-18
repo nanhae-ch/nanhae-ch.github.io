@@ -22,6 +22,8 @@ body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',s
 /* preview */
 #preview{padding:22px 16px 60px}
 h2.pv{font-size:21px;margin:8px 0 12px;padding-left:11px;border-left:4px solid #ece9e2;letter-spacing:-.3px}
+#total{color:#ece9e2;font-size:14px;margin-bottom:6px}
+#total b{font-size:17px}
 .note{color:#9c9890;font-size:13px;line-height:1.7;margin:0 0 14px}
 .legend{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;background:#17171b;border:1px solid #2a2a30;border-radius:12px;padding:14px 16px;margin:0 0 14px;font-size:13px;line-height:1.6}
 .legend b{font-family:ui-monospace,Consolas,monospace;color:#f4f2ec}
@@ -133,6 +135,7 @@ h2.pv{font-size:21px;margin:8px 0 12px;padding-left:11px;border-left:4px solid #
 
 <section id="preview" class="wrap" role="tabpanel" aria-labelledby="t-preview" hidden>
   <h2 class="pv">이미지 미리보기</h2>
+  <p class="note" id="total"></p>
   <p class="note">대화 중 인물이 화면에 등장하면, 그 인물의 지금 감정에 가장 가까운 이미지가 함께 뜹니다. 인물을 눌러 어떤 이미지가 나오는지 미리 볼 수 있습니다.</p>
   <div class="legend">
     <b>01</b><span>평상 · 무표정 · 담담 · 업무 · 대화</span>
@@ -165,6 +168,9 @@ const NUMS = [
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let cur = null;
+const cnt = c => ONLY01.has(c) ? 1 : 5;
+{ const all = GROUPS.flatMap(g => g.chars); const tot = all.reduce((a, c) => a + cnt(c.c), 0);
+  document.getElementById('total').innerHTML = `인물 <b>${all.length}</b>명 · 이미지 총 <b>${tot}</b>장 <span style="color:#9c9890;font-size:13px">(🔞 모드 이미지 포함, 썸네일 제외)</span>`; }
 
 /* tabs */
 function show(tab, push){
@@ -187,7 +193,7 @@ function renderPick(){
     if (!list.length) continue;
     n += list.length;
     html += `<div class="grp"><div class="grp-t">${esc(g.g)} · ${list.length}명</div><div class="grid">` +
-      list.map(c => `<button class="th" data-c="${c.c}" aria-pressed="${cur && cur.c === c.c}"><img src="img/${c.c}_int.webp" alt="" loading="lazy"><span>${esc(c.n)}</span></button>`).join('') +
+      list.map(c => `<button class="th" data-c="${c.c}" aria-pressed="${cur && cur.c === c.c}"><img src="img/${c.c}_int.webp" alt="" loading="lazy"><span>${esc(c.n)}<small style="display:block;color:#9c9890;font-size:11px">${cnt(c.c)}장</small></span></button>`).join('') +
       `</div></div>`;
   }
   $('#pick').innerHTML = n ? html : '<div class="empty">찾는 인물이 없습니다.</div>';
@@ -199,7 +205,7 @@ function renderStage(){
   const adult = $('#adult').checked;
   const only = ONLY01.has(cur.c);
   const nums = only ? NUMS.slice(0,1) : NUMS;
-  st.innerHTML = `<div class="st-h"><b>${esc(cur.n)}</b><code>${cur.c}</code></div>
+  st.innerHTML = `<div class="st-h"><b>${esc(cur.n)}</b><code>${cur.c}</code><span style="color:#9c9890;font-size:13px">이미지 ${cnt(cur.c)}장</span></div>
     <div class="st-r">${esc(cur.r)}${only ? ' · 이 인물은 01 이미지만 나옵니다' : ''}</div>
     <div class="shots">` + nums.map(([k, f]) => {
       if (k === 'n02' && !adult) return `<figure class="shot locked"><div class="lock">🔞 모드 이미지입니다.<br>위의 「🔞 모드 이미지 보기」를 켜면 보입니다.</div><figcaption><b>${k}</b>${f}</figcaption></figure>`;
