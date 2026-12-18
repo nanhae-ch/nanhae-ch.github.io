@@ -648,7 +648,6 @@ function show(tab, push){
   const pv = tab === 'preview';
   $('#intro').hidden = pv; $('#preview').hidden = !pv; $('#subnav').hidden = pv;
   $('#t-intro').setAttribute('aria-selected', !pv); $('#t-preview').setAttribute('aria-selected', pv);
-  if (push) history.replaceState(null, '', pv ? '#preview' + (cur ? '-' + cur.c : '') : '#intro');
   window.scrollTo(0, 0);
 }
 $('#t-intro').onclick = () => show('intro', true);
@@ -656,7 +655,7 @@ $('#t-preview').onclick = () => show('preview', true);
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t){ show(t.dataset.tab, true); return; }
   const g = e.target.closest('[data-go]'); if (g){ document.querySelector(g.dataset.go).scrollIntoView({behavior:'smooth'}); }
-  const p = e.target.closest('[data-pv]'); if (p){ closeSheet(); pick(p.dataset.pv); show('preview', false); centerStrip(); history.replaceState(null,'','#preview-'+p.dataset.pv); }
+  const p = e.target.closest('[data-pv]'); if (p){ closeSheet(); pick(p.dataset.pv); show('preview', false); centerStrip(); }
 });
 /* subnav highlight */
 const secs = [...document.querySelectorAll('#intro section.s')];
@@ -837,7 +836,6 @@ function pick(code){
   cur = CHARS.find(c => c.c === code) || null;
   if (cur && vg !== '전체' && cur.g !== vg) vg = '전체';
   renderStrip(); renderStage();
-  if (cur) history.replaceState(null, '', '#preview-' + cur.c);
 }
 $('#pvGroups').onclick = e => { const b = e.target.closest('.fchip'); if (b){ vg = b.dataset.k; renderStrip(); } };
 $('#strip').onclick = e => { const b = e.target.closest('.th'); if (b) pick(b.dataset.c); };
@@ -855,10 +853,10 @@ function fromHash(){
   const h = location.hash.slice(1);
   if (h.startsWith('preview')){ const c = h.split('-')[1]; pick(c || (cur ? cur.c : CHARS[0].c)); show('preview', false); centerStrip(); }
   else if (h === 'intro' || h === '') show('intro', false);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 }
 window.addEventListener('hashchange', fromHash);
-const h0 = location.hash;
-pick(CHARS[0].c); history.replaceState(null, '', location.pathname + h0);
+pick(CHARS[0].c);
 fromHash();
 </script>
 </body>
