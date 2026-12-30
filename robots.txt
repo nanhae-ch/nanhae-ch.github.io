@@ -4,11 +4,16 @@
 # 일반 봇: 페이지는 열어 봐야 noindex 표시를 읽을 수 있어 열어 두고, 그림·글·글씨체·음악 파일은 막음
 User-agent: *
 Disallow: /letter/
+Disallow: /dustblood/img/
+Disallow: /bnw-ent/img/
+Disallow: /mushi/img/
+Disallow: /mushi/audio/
 Disallow: /fortune/img/
 Disallow: /fortune/data/
 Disallow: /fortune/fonts/
 Disallow: /fortune/audio/
 Allow: /fortune/img/og.jpg
+Allow: /mushi/img/title.webp
 
 # 이미지 수집, 보관, SEO 분석 봇
 User-agent: AhrefsBot
