@@ -73,7 +73,7 @@ async function charm(S,frame,{bare=false,k=1.5}={}){
     write(x,[S.amu.comment],{x:150,y:975,w:780,h:260},c,T.ink,{max:46,mid:true,center:true});sign(x,c,930,1310,T.ink);toward(x,S,150,1310);return x
   }
   const p=spot(S.theme,'amulet'),d=960,X=60,Y=40;x.save();x.shadowColor='#0007';x.shadowBlur=36*k;x.shadowOffsetY=12*k;const has=S.meta.amu.includes(S.amu.type);if(has&&p.disc){x.fillStyle=T.paper;x.beginPath();x.arc(X+d*p.cx,Y+d*p.cy,d*p.fill,0,7);x.fill()}else x.drawImage(await pic(D+'amulet.webp'),X,Y,d,d);x.restore();
-  await drawing(x,S,X+d*(p.cx||.5),Y+d*(p.cy||.5),d*(has?p.fill:p.r)*2,true);if(has)x.drawImage(await pic(D+'amulet-top.webp'),X,Y,d,d);
+  await drawing(x,S,X+d*(p.cx||.5),Y+d*(p.cy||.5),d*(has?p.fill:p.r)*2,true);if(has){const t=await pic(D+'amulet-top.webp'),fx=S.theme==='lineflower'&&c.id==='mushi'&&S.amu.type==='wealth';x.save();if(fx){x.translate(2*(X+d*p.cx),0);x.scale(-1,1)}x.drawImage(t,X,Y,d,d);x.restore()}/* 무시의 셋째 물고기가 오른쪽 아래라 꽃을 왼쪽으로 */
   x.save();x.shadowColor='#0007';x.shadowBlur=26*k;x.shadowOffsetY=8*k;x.fillStyle=T.paper;x.fillRect(90,1050,900,320);x.restore();x.strokeStyle=T.acc;x.lineWidth=2;x.strokeRect(104,1064,872,292);
   write(x,[S.amu.comment],{x:150,y:1084,w:780,h:200},c,T.ink,{max:44,mid:true,center:true});sign(x,c,944,1330,T.ink);toward(x,S,136,1330);return x
 }

@@ -207,49 +207,91 @@
 "name": "차영광",
 "z": 0.97,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "cassian",
 "name": "카시안 폰 아르셰나",
 "z": 0.95,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "albrecht",
 "name": "알브레히트",
 "z": 1.27,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "friedrich",
 "name": "프리드리히",
 "z": 1.02,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "mushi",
 "name": "무시",
 "z": 1.07,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "shinje",
 "name": "신제",
 "z": 1.27,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "genma",
 "name": "사카키 겐마",
 "z": 1.08,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "seomugeon",
@@ -360,49 +402,70 @@
 "name": "실리아",
 "z": 1.02,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
 },
 {
 "id": "maeve",
 "name": "메이브 로웰",
 "z": 1.12,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"health",
+"wealth"
+]
 },
 {
 "id": "iris",
 "name": "이리스 벨른",
 "z": 1.05,
 "img": 0,
-"amu": []
+"amu": [
+"omen",
+"work"
+]
 },
 {
 "id": "elian",
 "name": "엘리앙 세레트",
 "z": 0.92,
 "img": 0,
-"amu": []
+"amu": [
+"omen"
+]
 },
 {
 "id": "damian",
 "name": "다미안 카르베크",
 "z": 1.45,
 "img": 0,
-"amu": []
+"amu": [
+"omen"
+]
 },
 {
 "id": "ian",
 "name": "이안 드렉",
 "z": 0.94,
 "img": 0,
-"amu": []
+"amu": [
+"omen"
+]
 },
 {
 "id": "odelia",
 "name": "오델리아 셰르벡",
 "z": 0.95,
 "img": 0,
-"amu": []
+"amu": [
+"omen"
+]
 }
 ]
 }
