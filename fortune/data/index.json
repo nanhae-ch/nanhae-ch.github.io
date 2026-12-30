@@ -1,0 +1,408 @@
+{
+"keywords": [
+{
+"no": 1,
+"name": "네잎클로버",
+"branch": "행운"
+},
+{
+"no": 2,
+"name": "열린 문",
+"branch": "행운"
+},
+{
+"no": 3,
+"name": "도는 수레바퀴",
+"branch": "행운"
+},
+{
+"no": 4,
+"name": "큰 것이 온다",
+"branch": "행운"
+},
+{
+"no": 5,
+"name": "은빛 물고기",
+"branch": "행운"
+},
+{
+"no": 6,
+"name": "첫 별",
+"branch": "희망"
+},
+{
+"no": 7,
+"name": "봄을 만난 나무",
+"branch": "희망"
+},
+{
+"no": 8,
+"name": "무지개",
+"branch": "희망"
+},
+{
+"no": 9,
+"name": "동틀 녘",
+"branch": "희망"
+},
+{
+"no": 10,
+"name": "높이 든 축배",
+"branch": "희망"
+},
+{
+"no": 11,
+"name": "돛단배",
+"branch": "순풍"
+},
+{
+"no": 12,
+"name": "전차",
+"branch": "순풍"
+},
+{
+"no": 13,
+"name": "깃털 달린 화살",
+"branch": "순풍"
+},
+{
+"no": 14,
+"name": "사다리",
+"branch": "순풍"
+},
+{
+"no": 15,
+"name": "푸르게 자라는 나무",
+"branch": "순풍"
+},
+{
+"no": 16,
+"name": "창가의 새",
+"branch": "만남"
+},
+{
+"no": 17,
+"name": "기다리던 사람",
+"branch": "만남"
+},
+{
+"no": 18,
+"name": "주고받는 선물",
+"branch": "만남"
+},
+{
+"no": 19,
+"name": "둘러앉은 불",
+"branch": "만남"
+},
+{
+"no": 20,
+"name": "추억의 스노우볼",
+"branch": "만남"
+},
+{
+"no": 21,
+"name": "내려놓은 닻",
+"branch": "평온"
+},
+{
+"no": 22,
+"name": "알맞게 찬 물그릇",
+"branch": "평온"
+},
+{
+"no": 23,
+"name": "쉬어 가는 정원",
+"branch": "평온"
+},
+{
+"no": 24,
+"name": "불 켜진 집",
+"branch": "평온"
+},
+{
+"no": 25,
+"name": "오래 가는 걸음",
+"branch": "평온"
+},
+{
+"no": 26,
+"name": "원석",
+"branch": "내실"
+},
+{
+"no": 27,
+"name": "등불",
+"branch": "내실"
+},
+{
+"no": 28,
+"name": "손에 익은 망치",
+"branch": "내실"
+},
+{
+"no": 29,
+"name": "마르지 않는 우물",
+"branch": "내실"
+},
+{
+"no": 30,
+"name": "작은 돌탑",
+"branch": "내실"
+},
+{
+"no": 31,
+"name": "포근한 이불",
+"branch": "보살핌"
+},
+{
+"no": 32,
+"name": "따뜻한 한 그릇",
+"branch": "보살핌"
+},
+{
+"no": 33,
+"name": "까칠한 고양이",
+"branch": "보살핌"
+},
+{
+"no": 34,
+"name": "이끌어 주는 손",
+"branch": "보살핌"
+},
+{
+"no": 35,
+"name": "울타리",
+"branch": "보살핌"
+},
+{
+"no": 36,
+"name": "갈림길의 이정표",
+"branch": "전환"
+},
+{
+"no": 37,
+"name": "이사하는 황새",
+"branch": "전환"
+},
+{
+"no": 38,
+"name": "다시 감은 태엽",
+"branch": "전환"
+},
+{
+"no": 39,
+"name": "다른 각도의 사진",
+"branch": "전환"
+},
+{
+"no": 40,
+"name": "민들레 홀씨",
+"branch": "전환"
+}
+],
+"chars": [
+{
+"id": "yeonggwang",
+"name": "차영광",
+"z": 0.97,
+"img": 0,
+"amu": []
+},
+{
+"id": "cassian",
+"name": "카시안 폰 아르셰나",
+"z": 0.95,
+"img": 0,
+"amu": []
+},
+{
+"id": "albrecht",
+"name": "알브레히트",
+"z": 1.27,
+"img": 0,
+"amu": []
+},
+{
+"id": "friedrich",
+"name": "프리드리히",
+"z": 1.02,
+"img": 0,
+"amu": []
+},
+{
+"id": "mushi",
+"name": "무시",
+"z": 1.07,
+"img": 0,
+"amu": []
+},
+{
+"id": "shinje",
+"name": "신제",
+"z": 1.27,
+"img": 0,
+"amu": []
+},
+{
+"id": "genma",
+"name": "사카키 겐마",
+"z": 1.08,
+"img": 0,
+"amu": []
+},
+{
+"id": "seomugeon",
+"name": "서묵언",
+"z": 0.93,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "ohtaegyeong",
+"name": "오태경",
+"z": 1.01,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "cheonwoojin",
+"name": "천우진",
+"z": 1.01,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "valentin",
+"name": "발렌틴 모른",
+"z": 1.3,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "kael",
+"name": "카엘 로스카",
+"z": 1.01,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "declan",
+"name": "데클런 로크",
+"z": 1.04,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "ivern",
+"name": "이베른 크로프트",
+"z": 0.93,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "kaizan",
+"name": "카이잔 베르칸",
+"z": 0.96,
+"img": 0,
+"amu": [
+"omen",
+"health",
+"wealth",
+"love",
+"work"
+]
+},
+{
+"id": "silia",
+"name": "실리아",
+"z": 1.02,
+"img": 0,
+"amu": []
+},
+{
+"id": "maeve",
+"name": "메이브 로웰",
+"z": 1.12,
+"img": 0,
+"amu": []
+},
+{
+"id": "iris",
+"name": "이리스 벨른",
+"z": 1.05,
+"img": 0,
+"amu": []
+},
+{
+"id": "elian",
+"name": "엘리앙 세레트",
+"z": 0.92,
+"img": 0,
+"amu": []
+},
+{
+"id": "damian",
+"name": "다미안 카르베크",
+"z": 1.45,
+"img": 0,
+"amu": []
+},
+{
+"id": "ian",
+"name": "이안 드렉",
+"z": 0.94,
+"img": 0,
+"amu": []
+},
+{
+"id": "odelia",
+"name": "오델리아 셰르벡",
+"z": 0.95,
+"img": 0,
+"amu": []
+}
+]
+}

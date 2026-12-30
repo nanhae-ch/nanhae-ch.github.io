@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>새해 운세 뽑기</title>
+<meta name="claude:search" content="밤하늘 아래에서 새해 운세를 뽑는 페이지. 오미쿠지, 종이뽑기, 카드 가운데 하나를 고르고 캐릭터를 고르면 손글씨 편지와 부적을 받아 그림으로 저장한다. 별과 은하수, 등불이 있는 동화풍 화면. 오미쿠지, 오라클 카드, 포춘 카드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="밤하늘 아래에서 새해 운세를 뽑고, 손글씨 편지와 그림 부적을 받아 보세요.">
+<meta property="og:title" content="새해 운세 뽑기">
+<meta property="og:description" content="밤하늘 아래에서 새해 운세를 뽑고, 손글씨 편지와 그림 부적을 받아 보세요.">
+<meta property="og:image" content="https://nanhae-ch.github.io/fortune/img/og.jpg">
+<link rel="icon" href="img/t/cute/box.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="sky"></div><canvas id="fx" aria-hidden="true"></canvas>
+<header id="bar" hidden><button id="back" class="quiet">뒤로</button><ol id="dots" aria-hidden="true"></ol><button id="home" class="quiet">처음으로</button></header>
+<main id="app" tabindex="-1"></main>
+<div id="stage" hidden role="dialog" aria-modal="true" aria-label="뽑은 운세"></div>
+<button id="bgm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v11.5"/><ellipse cx="6.6" cy="18" rx="2.6" ry="2.1"/><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2.1"/><path class="x" d="M4 4l16 17"/></svg></button>
+<div id="say" role="status"></div>
+<script src="themes.js"></script>
+<script src="sheet.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+<script src="bgm.js"></script>
+</body></html>
