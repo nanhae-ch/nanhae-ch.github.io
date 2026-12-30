@@ -20,9 +20,9 @@ const back=()=>{if(!stage.hidden&&!S.locked){stage.hidden=true;return}const p=PR
 $('#back').onclick=back;$('#home').onclick=()=>go('home');addEventListener('popstate',back);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!stage.hidden&&!S.locked)stage.hidden=true});
 
-// 첫 화면 공지. data/index.json에 부적 그림이 다 차면 저절로 사라진다. 먼저 지우려면 NOTICE를 false로
+// 첫 화면 공지. 부적 목록은 data/index.json에 그림이 다 차면 저절로 사라지고 캐릭터 요청 줄은 남는다. 공지를 모두 지우려면 NOTICE를 false로
 const NOTICE=true,AMU={omen:'종합운',health:'건강운',wealth:'재물운',love:'인연운',work:'일·학업운'};
-const notice=()=>{const L=NOTICE?IDX.chars.map(c=>[c.name,Object.keys(AMU).filter(t=>!c.amu.includes(t)).map(t=>AMU[t])]).filter(x=>x[1].length):[];return L.length?`<section class="notice" aria-labelledby="nt"><h2 id="nt">공지: 그림 부적 준비 중</h2><p>아래 부적은 아직 그리는 중이에요. 편지와 다른 부적은 모두 받을 수 있어요.</p><ul>${L.map(([n,a])=>`<li><b>${n}</b><span>${a.map(t=>`<i>${t}</i>`).join(', ')}</span></li>`).join('')}</ul></section>`:''};
+const notice=()=>{if(!NOTICE)return'';const L=IDX.chars.map(c=>[c.name,Object.keys(AMU).filter(t=>!c.amu.includes(t)).map(t=>AMU[t])]).filter(x=>x[1].length);return`<section class="notice" aria-labelledby="nt"><h2 id="nt">공지</h2><p class="req">요청이 있으면 캐릭터를 추가합니다!</p>${L.length?`<h3>그림 부적 준비 중</h3><p>아래 부적은 아직 그리는 중이에요. 편지와 다른 부적은 모두 받을 수 있어요.</p><ul>${L.map(([n,a])=>`<li><b>${n}</b><span>${a.map(t=>`<i>${t}</i>`).join(', ')}</span></li>`).join('')}</ul>`:''}</section>`};
 
 const VIEWS={
 home(){const paint=()=>{$('.hero').innerHTML=[[1,-34],[7,34],[3,-17],[5,17]].map(([n,a])=>`<img class="cv" style="--a:${a}deg" src="${D()}c${n}.webp" alt="">`).join('')+`<img class="bx" src="${D()}box.webp" alt="">`};
