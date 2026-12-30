@@ -20,9 +20,13 @@ const back=()=>{if(!stage.hidden&&!S.locked){stage.hidden=true;return}const p=PR
 $('#back').onclick=back;$('#home').onclick=()=>go('home');addEventListener('popstate',back);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!stage.hidden&&!S.locked)stage.hidden=true});
 
+// 첫 화면 공지. data/index.json에 부적 그림이 다 차면 저절로 사라진다. 먼저 지우려면 NOTICE를 false로
+const NOTICE=true,AMU={omen:'종합운',health:'건강운',wealth:'재물운',love:'인연운',work:'일·학업운'};
+const notice=()=>{const L=NOTICE?IDX.chars.map(c=>[c.name,Object.keys(AMU).filter(t=>!c.amu.includes(t)).map(t=>AMU[t])]).filter(x=>x[1].length):[];return L.length?`<section class="notice" aria-labelledby="nt"><h2 id="nt">공지: 그림 부적 준비 중</h2><p>아래 부적은 아직 그리는 중이에요. 편지와 다른 부적은 모두 받을 수 있어요.</p><ul>${L.map(([n,a])=>`<li><b>${n}</b><span>${a.map(t=>`<i>${t}</i>`).join(', ')}</span></li>`).join('')}</ul></section>`:''};
+
 const VIEWS={
 home(){const paint=()=>{$('.hero').innerHTML=[[1,-34],[7,34],[3,-17],[5,17]].map(([n,a])=>`<img class="cv" style="--a:${a}deg" src="${D()}c${n}.webp" alt="">`).join('')+`<img class="bx" src="${D()}box.webp" alt="">`};
-  app.innerHTML=`<h1>새해 운세 뽑기</h1><div class="hero"></div>${nameBox('편지에 적을 이름')}<button class="go">운세 뽑으러 가기</button><div class="themes" role="group" aria-label="테마 고르기">${Object.entries(THEMES).map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===S.theme}"><img src="img/t/${k}/back.webp" alt="" loading="lazy">${t.name}</button>`).join('')}</div>`;paint();
+  app.innerHTML=`<h1>새해 운세 뽑기</h1><div class="hero"></div>${nameBox('편지에 적을 이름')}<button class="go">운세 뽑으러 가기</button>${notice()}<div class="themes" role="group" aria-label="테마 고르기">${Object.entries(THEMES).map(([k,t])=>`<button data-t="${k}" aria-pressed="${k===S.theme}"><img src="img/t/${k}/back.webp" alt="" loading="lazy">${t.name}</button>`).join('')}</div>`;paint();
   bindName();$('.go').onclick=()=>go('kind');$$('[data-t]').forEach(b=>b.onclick=()=>{theme(b.dataset.t);$$('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()})},
 kind(){const c=(n,x,a)=>`<img src="${D()}${n}.webp" style="--x:${x}px;--a:${a}deg" alt="">`,s=innerWidth<=760?.45:1;
   app.innerHTML=`<h2>어떻게 뽑아 볼까요?</h2><div class="kinds"><button data-k="kuji"><span class="art"><img class="bx" src="${D()}box.webp" alt=""></span><span><b>오미쿠지</b><span>통을 흔들어 막대 하나를 받아요</span></span></button><button data-k="paper"><span class="art">${c('c2',-52*s,-9)+c('c4',52*s,9)+c('c1',0,0)}</span><span><b>종이뽑기</b><span>마음에 드는 종이를 골라 뜯어요</span></span></button><button data-k="tarot"><span class="art">${c('back',-54*s,-12)+c('back',0,0)+c('back',54*s,12)}</span><span><b>운세 카드</b><span>펼친 카드에서 한 장을 뒤집어요</span></span></button></div>`;
