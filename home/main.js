@@ -67,7 +67,7 @@ $('newsh').innerHTML=head('소식',5);$('playh').innerHTML=head('놀거리',7);
 const face=(b,f,ms)=>{b.style.setProperty('--f',f);clearTimeout(b.t);b.t=setTimeout(()=>{b.style.setProperty('--f',0);b.t=0},ms)};
 document.addEventListener('click',e=>{const b=e.target.closest('.boo');if(!b)return;b.k=b.k?b.k%5+1:1+Math.random()*5|0;face(b,b.k,2600);b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')});
 setInterval(()=>{if(document.hidden)return;const a=[...document.querySelectorAll('.boo')].filter(b=>!b.t&&b.offsetParent),b=a[Math.random()*a.length|0];if(b)face(b,6,170)},900);
-let seen=true;setInterval(()=>{if(!seen||document.hidden||calm.matches||$('go').classList.contains('on'))return;n++;frame()},90);
+let seen=true,tk=0;setInterval(()=>{if(!seen||document.hidden||$('go').classList.contains('on')||calm.matches&&++tk%2)return;n++;frame()},90);
 const ro=new ResizeObserver(size);ro.observe(cv);const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(cv);
 
 
