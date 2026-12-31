@@ -418,7 +418,9 @@
 "amu": [
 "omen",
 "health",
-"wealth"
+"wealth",
+"love",
+"work"
 ]
 },
 {
@@ -428,6 +430,9 @@
 "img": 0,
 "amu": [
 "omen",
+"health",
+"wealth",
+"love",
 "work"
 ]
 },
@@ -437,7 +442,11 @@
 "z": 0.92,
 "img": 0,
 "amu": [
-"omen"
+"omen",
+"health",
+"wealth",
+"love",
+"work"
 ]
 },
 {
@@ -446,7 +455,11 @@
 "z": 1.45,
 "img": 0,
 "amu": [
-"omen"
+"omen",
+"health",
+"wealth",
+"love",
+"work"
 ]
 },
 {
@@ -455,7 +468,11 @@
 "z": 0.94,
 "img": 0,
 "amu": [
-"omen"
+"omen",
+"health",
+"wealth",
+"love",
+"work"
 ]
 },
 {
@@ -464,7 +481,11 @@
 "z": 0.95,
 "img": 0,
 "amu": [
-"omen"
+"omen",
+"health",
+"wealth",
+"love",
+"work"
 ]
 }
 ]
