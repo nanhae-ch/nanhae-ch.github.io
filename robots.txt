@@ -13,8 +13,11 @@ Disallow: /fortune/img/
 Disallow: /fortune/data/
 Disallow: /fortune/fonts/
 Disallow: /fortune/audio/
+Disallow: /bindery/data/
+Disallow: /bindery/img/
 Allow: /home/img/og.jpg
 Allow: /fortune/img/og.jpg
+Allow: /bindery/img/og.jpg
 Allow: /mushi/img/title.webp
 
 # 이미지 수집, 보관, SEO 분석 봇
